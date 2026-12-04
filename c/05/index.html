@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大学物理</title><style>
+@font-face{font-family:'PT Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../../assets/fonts/ptsans-400.woff2) format('woff2')}
+@font-face{font-family:'PT Sans';font-style:normal;font-weight:700;font-display:swap;src:url(../../assets/fonts/ptsans-700.woff2) format('woff2')}
+@font-face{font-family:'Heldane';font-style:normal;font-weight:300 400;font-display:swap;src:url(../../assets/fonts/HeldaneTextRegular.otf) format('opentype')}
+:root{--cardinal:#8c1515;--cardinal-dark:#6f1010;--ink:#2e2d29;--muted:#646464;--line:#d9d9d9;--wash:#f4f4f4;--link:#1750a0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#fff;color:var(--ink);font-family:"PT Sans","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:20%;background:var(--cardinal);color:#fff;padding:24px 30px;overflow-y:auto}
+.sidebar .brand{display:block;font-family:'Heldane',Georgia,serif;font-weight:400;font-size:34px;letter-spacing:.01em;word-spacing:.14em;line-height:1.15;color:#fff;text-decoration:none;white-space:nowrap}
+.sidebar .brand:hover{text-decoration:none;color:#fff}
+.sidebar .tagline{font-size:13px;color:#fff;margin-top:6px;line-height:1.4}
+.sidebar .meta{font-size:13px;color:#f3d9d9;margin-top:16px}
+.sidebar nav{margin-top:26px}
+.sidebar .grp{font-size:12px;color:#f0c9c9;margin:18px 0 4px}
+.sidebar a{display:block;color:#fff;font-size:15px;padding:3px 0 3px 2px;line-height:1.35}
+.sidebar a:hover{text-decoration:underline}
+.sidebar a.on{font-weight:700}
+.main{margin-left:20%;padding:26px 40px 70px}
+h1{font-family:"FangSong","仿宋",STFangsong,"Heldane",serif;font-size:31px;font-weight:700;text-align:right;margin:0 0 18px}
+h2{font-size:18px;font-weight:700;margin:30px 0 12px}
+p{margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;background:var(--wash);border:1px solid var(--line);padding:8px 10px}
+td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.num{text-align:right;white-space:nowrap;color:var(--muted)}
+.t2{white-space:nowrap;color:var(--muted)}
+.tree{font-size:15px}
+.tree details{margin:1px 0}
+.tree summary{cursor:pointer;padding:5px 0;list-style:none}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary .fn{font-weight:700}
+.tree summary .fn::before{content:"▸";display:inline-block;width:16px;color:var(--muted);font-weight:400}
+.tree details[open]>summary .fn::before{content:"▾"}
+.tree .cnt{color:var(--muted);font-size:12px;margin-left:8px;font-weight:400}
+.tree .kids{padding-left:16px;border-left:1px solid #eee;margin-left:6px}
+.tree a.file{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px solid #f5f5f5}
+.tree a.file:hover{background:var(--wash)}
+.tree a.file .fn{font-weight:400;color:var(--link)}
+.tree a.file .sz{color:var(--muted);font-size:13px;white-space:nowrap}
+@media(max-width:760px){.sidebar{position:static;width:auto;bottom:auto}.main{margin-left:0;padding:20px 16px 50px}}
+</style></head><body>
+<aside class="sidebar">
+<a class="brand" href="../../index.html">Dive Into EIS</a>
+</aside>
+<main class="main">
+<h1>大学物理</h1>
+<div class="tree"><a class="file" href="https://github.com/diveintoEIS/diveintoEIS.github.io/releases/tag/textbooks" target="_blank" rel="noopener"><span class="fn">大物A上.zip</span><span class="sz">34.0 MB</span></a><a class="file" href="https://github.com/diveintoEIS/diveintoEIS.github.io/releases/tag/textbooks" target="_blank" rel="noopener"><span class="fn">大物A下.zip</span><span class="sz">21.8 MB</span></a><a class="file" href="https://github.com/diveintoEIS/diveintoEIS.github.io/releases/tag/textbooks" target="_blank" rel="noopener"><span class="fn">大物实验报告(开源).zip</span><span class="sz">89.9 MB</span></a></div>
+</main></body></html>

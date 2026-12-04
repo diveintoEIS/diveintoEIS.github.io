@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微处理器</title><style>
+@font-face{font-family:'PT Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../../assets/fonts/ptsans-400.woff2) format('woff2')}
+@font-face{font-family:'PT Sans';font-style:normal;font-weight:700;font-display:swap;src:url(../../assets/fonts/ptsans-700.woff2) format('woff2')}
+@font-face{font-family:'Heldane';font-style:normal;font-weight:300 400;font-display:swap;src:url(../../assets/fonts/HeldaneTextRegular.otf) format('opentype')}
+:root{--cardinal:#8c1515;--cardinal-dark:#6f1010;--ink:#2e2d29;--muted:#646464;--line:#d9d9d9;--wash:#f4f4f4;--link:#1750a0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#fff;color:var(--ink);font-family:"PT Sans","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:20%;background:var(--cardinal);color:#fff;padding:24px 30px;overflow-y:auto}
+.sidebar .brand{display:block;font-family:'Heldane',Georgia,serif;font-weight:400;font-size:34px;letter-spacing:.01em;word-spacing:.14em;line-height:1.15;color:#fff;text-decoration:none;white-space:nowrap}
+.sidebar .brand:hover{text-decoration:none;color:#fff}
+.sidebar .tagline{font-size:13px;color:#fff;margin-top:6px;line-height:1.4}
+.sidebar .meta{font-size:13px;color:#f3d9d9;margin-top:16px}
+.sidebar nav{margin-top:26px}
+.sidebar .grp{font-size:12px;color:#f0c9c9;margin:18px 0 4px}
+.sidebar a{display:block;color:#fff;font-size:15px;padding:3px 0 3px 2px;line-height:1.35}
+.sidebar a:hover{text-decoration:underline}
+.sidebar a.on{font-weight:700}
+.main{margin-left:20%;padding:26px 40px 70px}
+h1{font-family:"FangSong","仿宋",STFangsong,"Heldane",serif;font-size:31px;font-weight:700;text-align:right;margin:0 0 18px}
+h2{font-size:18px;font-weight:700;margin:30px 0 12px}
+p{margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;background:var(--wash);border:1px solid var(--line);padding:8px 10px}
+td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.num{text-align:right;white-space:nowrap;color:var(--muted)}
+.t2{white-space:nowrap;color:var(--muted)}
+.tree{font-size:15px}
+.tree details{margin:1px 0}
+.tree summary{cursor:pointer;padding:5px 0;list-style:none}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary .fn{font-weight:700}
+.tree summary .fn::before{content:"▸";display:inline-block;width:16px;color:var(--muted);font-weight:400}
+.tree details[open]>summary .fn::before{content:"▾"}
+.tree .cnt{color:var(--muted);font-size:12px;margin-left:8px;font-weight:400}
+.tree .kids{padding-left:16px;border-left:1px solid #eee;margin-left:6px}
+.tree a.file{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px solid #f5f5f5}
+.tree a.file:hover{background:var(--wash)}
+.tree a.file .fn{font-weight:400;color:var(--link)}
+.tree a.file .sz{color:var(--muted);font-size:13px;white-space:nowrap}
+@media(max-width:760px){.sidebar{position:static;width:auto;bottom:auto}.main{margin-left:0;padding:20px 16px 50px}}
+</style></head><body>
+<aside class="sidebar">
+<a class="brand" href="../../index.html">Dive Into EIS</a>
+</aside>
+<main class="main">
+<h1>微处理器</h1>
+<div class="tree"><details><summary><span class="fn">PPT</span><span class="cnt">7</span></summary><div class="kids"><a class="file" href="https://github.com/diveintoEIS/diveintoEIS.github.io/releases/tag/textbooks" target="_blank" rel="noopener"><span class="fn">2微处理器与系统设计(第二章51单片机的结构和原理）202609.pdf</span><span class="sz">3.3 MB</span></a><a class="file" href="../../courses/%E5%A4%A7%E4%B8%89%E4%B8%8A%E5%AD%A6%E6%9C%9F/%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8/PPT/3%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1%28%E7%AC%AC%E4%B8%89%E7%AB%A051%E5%8D%95%E7%89%87%E6%9C%BA%E7%9A%84%E6%8C%87%E4%BB%A4%E7%B3%BB%E7%BB%9F%EF%BC%89202609.pdf" target="_blank" rel="noopener"><span class="fn">3微处理器与系统设计(第三章51单片机的指令系统）202609.pdf</span><span class="sz">1.7 MB</span></a><a class="file" href="../../courses/%E5%A4%A7%E4%B8%89%E4%B8%8A%E5%AD%A6%E6%9C%9F/%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8/PPT/4%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1%28%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%8D%95%E7%89%87%E6%9C%BA%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%EF%BC%89202609.pdf" target="_blank" rel="noopener"><span class="fn">4微处理器与系统设计(第四章 单片机程序设计）202609.pdf</span><span class="sz">1.2 MB</span></a><a class="file" href="../../courses/%E5%A4%A7%E4%B8%89%E4%B8%8A%E5%AD%A6%E6%9C%9F/%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8/PPT/5%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1%28%E7%AC%AC%E4%BA%94%E7%AB%A051%E5%8D%95%E7%89%87%E6%9C%BA%E7%9A%84%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%EF%BC%89202609.pdf" target="_blank" rel="noopener"><span class="fn">5微处理器与系统设计(第五章51单片机的中断系统）202609.pdf</span><span class="sz">1.3 MB</span></a><a class="file" href="../../courses/%E5%A4%A7%E4%B8%89%E4%B8%8A%E5%AD%A6%E6%9C%9F/%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8/PPT/6%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1%28%E7%AC%AC%E5%85%AD%E7%AB%A0%2051%E5%8D%95%E7%89%87%E6%9C%BA%E7%9A%84%E5%AE%9A%E6%97%B6%E8%AE%A1%E6%95%B0%E5%99%A8%EF%BC%89202609.pdf" target="_blank" rel="noopener"><span class="fn">6微处理器与系统设计(第六章 51单片机的定时计数器）202609.pdf</span><span class="sz">781 KB</span></a><a class="file" href="../../courses/%E5%A4%A7%E4%B8%89%E4%B8%8A%E5%AD%A6%E6%9C%9F/%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8/PPT/7%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1%28%E7%AC%AC%E4%B8%83%E7%AB%A0%2051%E5%8D%95%E7%89%87%E6%9C%BA%E7%9A%84%E4%B8%B2%E8%A1%8C%E5%8F%A3%EF%BC%89202609.pdf" target="_blank" rel="noopener"><span class="fn">7微处理器与系统设计(第七章 51单片机的串行口）202609.pdf</span><span class="sz">945 KB</span></a><a class="file" href="../../courses/%E5%A4%A7%E4%B8%89%E4%B8%8A%E5%AD%A6%E6%9C%9F/%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8/PPT/8.9%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1%28%E7%AC%AC%E5%85%AB%E4%B9%9D%E7%AB%A0%20%E5%8D%95%E7%89%87%E6%9C%BA%E7%B3%BB%E7%BB%9F%E6%89%A9%E5%B1%95%EF%BC%89202609.pdf" target="_blank" rel="noopener"><span class="fn">8.9微处理器与系统设计(第八九章 单片机系统扩展）202609.pdf</span><span class="sz">1.9 MB</span></a></div></details><details><summary><span class="fn">往年题</span><span class="cnt">4</span></summary><div class="kids"><a class="file" href="../../courses/%E5%A4%A7%E4%B8%89%E4%B8%8A%E5%AD%A6%E6%9C%9F/%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8/%E5%BE%80%E5%B9%B4%E9%A2%98/2022%E5%B9%B4%E5%8D%95%E7%89%87%E6%9C%BA%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7.docx" target="_blank" rel="noopener"><span class="fn">2022年单片机期末试卷.docx</span><span class="sz">275 KB</span></a><a class="file" href="../../courses/%E5%A4%A7%E4%B8%89%E4%B8%8A%E5%AD%A6%E6%9C%9F/%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8/%E5%BE%80%E5%B9%B4%E9%A2%98/2023%E5%B9%B4%E5%8D%95%E7%89%87%E6%9C%BA%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7.docx" target="_blank" rel="noopener"><span class="fn">2023年单片机期末试卷.docx</span><span class="sz">735 KB</span></a><a class="file" href="../../courses/%E5%A4%A7%E4%B8%89%E4%B8%8A%E5%AD%A6%E6%9C%9F/%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8/%E5%BE%80%E5%B9%B4%E9%A2%98/%E5%8D%95%E7%89%87%E6%9C%BA2020%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%E5%9B%9E%E5%BF%86%E7%89%88.docx" target="_blank" rel="noopener"><span class="fn">单片机2020期末试卷回忆版.docx</span><span class="sz">350 KB</span></a><a class="file" href="../../courses/%E5%A4%A7%E4%B8%89%E4%B8%8A%E5%AD%A6%E6%9C%9F/%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8/%E5%BE%80%E5%B9%B4%E9%A2%98/%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A82020-2023%E8%AF%95%E9%A2%98%E4%B8%8E%E8%A7%A3%E7%AD%94.pdf" target="_blank" rel="noopener"><span class="fn">微处理器2020-2023试题与解答.pdf</span><span class="sz">273 KB</span></a></div></details><a class="file" href="../../courses/%E5%A4%A7%E4%B8%89%E4%B8%8A%E5%AD%A6%E6%9C%9F/%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8/learn.c" target="_blank" rel="noopener"><span class="fn">learn.c</span><span class="sz">11 KB</span></a><a class="file" href="https://github.com/diveintoEIS/diveintoEIS.github.io/releases/tag/textbooks" target="_blank" rel="noopener"><span class="fn">个人笔记.pdf</span><span class="sz">3.2 MB</span></a></div>
+</main></body></html>

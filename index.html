@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiveIntoEIS</title><style>
+@font-face{font-family:'PT Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ptsans-400.woff2) format('woff2')}
+@font-face{font-family:'PT Sans';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/ptsans-700.woff2) format('woff2')}
+@font-face{font-family:'Heldane';font-style:normal;font-weight:300 400;font-display:swap;src:url(assets/fonts/HeldaneTextRegular.otf) format('opentype')}
+:root{--cardinal:#8c1515;--cardinal-dark:#6f1010;--ink:#2e2d29;--muted:#646464;--line:#d9d9d9;--wash:#f4f4f4;--link:#1750a0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#fff;color:var(--ink);font-family:"PT Sans","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:20%;background:var(--cardinal);color:#fff;padding:24px 30px;overflow-y:auto}
+.sidebar .brand{display:block;font-family:'Heldane',Georgia,serif;font-weight:400;font-size:34px;letter-spacing:.01em;word-spacing:.14em;line-height:1.15;color:#fff;text-decoration:none;white-space:nowrap}
+.sidebar .brand:hover{text-decoration:none;color:#fff}
+.sidebar .tagline{font-size:13px;color:#fff;margin-top:6px;line-height:1.4}
+.sidebar .meta{font-size:13px;color:#f3d9d9;margin-top:16px}
+.sidebar nav{margin-top:26px}
+.sidebar .grp{font-size:12px;color:#f0c9c9;margin:18px 0 4px}
+.sidebar a{display:block;color:#fff;font-size:15px;padding:3px 0 3px 2px;line-height:1.35}
+.sidebar a:hover{text-decoration:underline}
+.sidebar a.on{font-weight:700}
+.main{margin-left:20%;padding:26px 40px 70px}
+h1{font-family:"FangSong","仿宋",STFangsong,"Heldane",serif;font-size:31px;font-weight:700;text-align:right;margin:0 0 18px}
+h2{font-size:18px;font-weight:700;margin:30px 0 12px}
+p{margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;background:var(--wash);border:1px solid var(--line);padding:8px 10px}
+td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.num{text-align:right;white-space:nowrap;color:var(--muted)}
+.t2{white-space:nowrap;color:var(--muted)}
+.tree{font-size:15px}
+.tree details{margin:1px 0}
+.tree summary{cursor:pointer;padding:5px 0;list-style:none}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary .fn{font-weight:700}
+.tree summary .fn::before{content:"▸";display:inline-block;width:16px;color:var(--muted);font-weight:400}
+.tree details[open]>summary .fn::before{content:"▾"}
+.tree .cnt{color:var(--muted);font-size:12px;margin-left:8px;font-weight:400}
+.tree .kids{padding-left:16px;border-left:1px solid #eee;margin-left:6px}
+.tree a.file{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px solid #f5f5f5}
+.tree a.file:hover{background:var(--wash)}
+.tree a.file .fn{font-weight:400;color:var(--link)}
+.tree a.file .sz{color:var(--muted);font-size:13px;white-space:nowrap}
+@media(max-width:760px){.sidebar{position:static;width:auto;bottom:auto}.main{margin-left:0;padding:20px 16px 50px}}
+</style></head><body>
+<aside class="sidebar">
+<a class="brand" href="index.html">Dive Into EIS</a>
+</aside>
+<main class="main">
+<h1>课程</h1>
+<table><thead><tr><th style="width:52%">课程</th><th>学期</th><th class="num">文件</th><th class="num">大小</th></tr></thead>
+<tbody><tr><td><a href="c/01/index.html">数据结构与程序设计（C++）</a></td><td class="t2">大一上</td><td class="num">7</td><td class="num">15.1 MB</td></tr><tr><td><a href="c/02/index.html">电工实验</a></td><td class="t2">大一上</td><td class="num">165</td><td class="num">357.5 MB</td></tr><tr><td><a href="c/03/index.html">线性代数</a></td><td class="t2">大一上</td><td class="num">9</td><td class="num">27.4 MB</td></tr><tr><td><a href="c/04/index.html">高等数学</a></td><td class="t2">大一上 / 大一下</td><td class="num">4</td><td class="num">118.5 MB</td></tr><tr><td><a href="c/05/index.html">大学物理</a></td><td class="t2">大一下 / 大二上</td><td class="num">3</td><td class="num">145.7 MB</td></tr><tr><td><a href="c/06/index.html">数字系统基础</a></td><td class="t2">大一下</td><td class="num">5</td><td class="num">206.0 MB</td></tr><tr><td><a href="c/07/index.html">数据结构</a></td><td class="t2">大一下</td><td class="num">10</td><td class="num">24.4 MB</td></tr><tr><td><a href="c/08/index.html">工程随机数学</a></td><td class="t2">大二上</td><td class="num">1</td><td class="num">538 KB</td></tr><tr><td><a href="c/09/index.html">数学物理方法</a></td><td class="t2">大二上</td><td class="num">4</td><td class="num">5.1 MB</td></tr><tr><td><a href="c/10/index.html">电子线路</a></td><td class="t2">大二上</td><td class="num">2</td><td class="num">238.0 MB</td></tr><tr><td><a href="c/11/index.html">信号与系统</a></td><td class="t2">大二下</td><td class="num">14</td><td class="num">66.7 MB</td></tr><tr><td><a href="c/12/index.html">微机原理</a></td><td class="t2">大二下</td><td class="num">55</td><td class="num">57.9 MB</td></tr><tr><td><a href="c/13/index.html">电磁场理论</a></td><td class="t2">大二下</td><td class="num">40</td><td class="num">188.9 MB</td></tr><tr><td><a href="c/14/index.html">信号处理实验</a></td><td class="t2">大三上</td><td class="num">1</td><td class="num">9.2 MB</td></tr><tr><td><a href="c/15/index.html">信息论</a></td><td class="t2">大三上</td><td class="num">10</td><td class="num">213.7 MB</td></tr><tr><td><a href="c/16/index.html">微处理器</a></td><td class="t2">大三上</td><td class="num">13</td><td class="num">15.8 MB</td></tr><tr><td><a href="c/17/index.html">数字信号处理</a></td><td class="t2">大三上</td><td class="num">21</td><td class="num">127.3 MB</td></tr><tr><td><a href="c/18/index.html">通信原理</a></td><td class="t2">大三上</td><td class="num">19</td><td class="num">70.5 MB</td></tr><tr><td><a href="c/19/index.html">大数据分析与处理</a></td><td class="t2">跨专业选修</td><td class="num">10</td><td class="num">124.4 MB</td></tr><tr><td><a href="c/20/index.html">模式识别</a></td><td class="t2">跨专业选修</td><td class="num">8</td><td class="num">52.2 MB</td></tr></tbody></table>
+</main></body></html>
