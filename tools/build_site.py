@@ -187,6 +187,8 @@ td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
 .tree a.file:hover{background:var(--wash)}
 .tree a.file .fn{font-weight:400;color:var(--link)}
 .tree a.file .sz{color:var(--muted);font-size:13px;white-space:nowrap}
+.tree .file.off .fn{color:#9aa0a6}
+.tree .file.off .sz{color:#9aa0a6;font-size:13px;white-space:nowrap}
 @media(max-width:760px){.sidebar{position:static;width:auto;bottom:auto}.main{margin-left:0;padding:20px 16px 50px}}
 '''
 
@@ -229,9 +231,14 @@ def render_tree(node):
         out.append('<details><summary><span class="fn">%s</span><span class="cnt">%d</span></summary>'
                    '<div class="kids">%s</div></details>' % (esc(name), count_files(child), render_tree(child)))
     for f in sorted(node.get("__files__", []), key=lambda x: x["name"]):
-        out.append('<a class="file" href="%s" target="_blank" rel="noopener">'
-                   '<span class="fn">%s</span><span class="sz">%s</span></a>'
-                   % (f["url"], esc(f["name"]), f["sizeText"]))
+        if f.get("url"):
+            out.append('<a class="file" href="%s" target="_blank" rel="noopener">'
+                       '<span class="fn">%s</span><span class="sz">%s</span></a>'
+                       % (f["url"], esc(f["name"]), f["sizeText"]))
+        else:
+            out.append('<span class="file off"><span class="fn">%s</span>'
+                       '<span class="sz">%s</span></span>'
+                       % (esc(f["name"]), f["sizeText"]))
     return "".join(out)
 
 
@@ -264,7 +271,7 @@ def main():
             if why:
                 if why == "Releases":
                     big.append({"name": f, "course": course, "term": term, "size": size,
-                                "sizeText": fmt_size(size), "url": RELEASE_URL,
+                                "sizeText": fmt_size(size), "url": None,
                                 "path": rel.split(os.sep)[2:]})
                 continue
             dst = os.path.join(DST, rel)
