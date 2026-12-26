@@ -1,0 +1,485 @@
+\documentclass[11pt,a4paper,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\usepackage{amsmath,amssymb,bm,geometry,enumitem,fancyhdr,array}
+\usepackage{xcolor}
+\geometry{left=24mm,right=24mm,top=22mm,bottom=22mm,headheight=15pt}
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\allowdisplaybreaks
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{通信原理往年题汇编}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.4em,itemsep=18pt,topsep=8pt}
+\newcommand{\ans}{\par\smallskip\noindent\textbf{解答}\par}
+\newcommand{\blk}[1]{\fbox{\parbox[c][7mm][c]{0.12\textwidth}{\centering #1}}}
+\begin{document}
+\begin{center}{\zihao{2}\bfseries 通信原理往年题汇编}\end{center}
+\begin{enumerate}
+
+\item 什么是门限效应？为什么AM包络检波存在门限效应，而相干解调没有相同的门限效应？
+\ans 门限效应是输入信噪比下降到某一门限后，输出信噪比突然急剧恶化的现象。包络检波是非线性运算；高信噪比时包络近似为$A_c+m(t)+n_c(t)$，低信噪比时包络主要由窄带噪声决定，输出不再跟随消息。相干解调由乘法和低通滤波组成，对信号与噪声作线性变换，输出信噪比随输入信噪比连续变化，因而没有同样的突变门限。
+
+设接收信号的窄带噪声表示为
+\[
+n(t)=n_c(t)\cos\omega_ct-n_s(t)\sin\omega_ct,
+\]
+则包络检波器输入及其包络分别为
+\[
+\begin{aligned}
+r(t)&=[A_c+m(t)+n_c(t)]\cos\omega_ct-n_s(t)\sin\omega_ct,\\
+v(t)&=\sqrt{[A_c+m(t)+n_c(t)]^2+n_s^2(t)}.
+\end{aligned}
+\]
+当载波分量远大于噪声时，根号内可以近似展开，去掉直流后输出约为$m(t)+n_c(t)$。当噪声与载波相当时，上述近似不再成立，正交噪声$n_s(t)$也显著影响包络，因而出现门限效应。
+
+对于理想相干解调，将$r(t)$与$2\cos\omega_ct$相乘并低通，得到
+\[
+y(t)=A_c+m(t)+n_c(t).
+\]
+去掉直流后为$m(t)+n_c(t)$；噪声增大时输出质量连续下降。这里假定本地载波同步理想。
+
+\item 高斯广义平稳随机过程$n_i(t)$通过冲激响应为$h(t)$的线性时不变系统。求输出均值、自相关函数和功率谱密度，并分析输出概率分布。若输入为零均值高斯白噪声，写出输出功率谱和平均功率。
+\ans 由$n_o(t)=n_i(t)*h(t)$得
+\[
+m_o=m_iH(0),\qquad S_o(f)=|H(f)|^2S_i(f),\qquad
+R_o(\tau)=\mathcal F^{-1}\{S_o(f)\}.
+\]
+线性变换保持高斯性，稳定LTI系统也保持广义平稳性。若输入双边功率谱为$N_0/2$，则
+\[
+S_o(f)=\frac{N_0}{2}|H(f)|^2,\qquad
+P_o=R_o(0)=\frac{N_0}{2}\int_{-\infty}^{\infty}|H(f)|^2\,\mathrm df.
+\]
+上述结果可由卷积直接得到。设输入自相关函数为$R_i(\tau)$，则
+\[
+\begin{aligned}
+m_o&=\mathbb E\!\left[\int h(u)n_i(t-u)\,\mathrm du\right]
+=m_i\int h(u)\,\mathrm du,\\
+R_o(\tau)&=\iint h(u)h(v)R_i(\tau-u+v)\,\mathrm du\,\mathrm dv.
+\end{aligned}
+\]
+对自相关函数作傅里叶变换即得$S_o(f)=|H(f)|^2S_i(f)$。白噪声输入时$m_i=0$，故输出均值也为零；输出在任意时刻服从均值为零、方差为$P_o$的高斯分布。
+
+{\color{gray}
+\par\medskip\noindent\textbf{详细推导}\par
+设输入均值为$m_i$，自相关函数为$R_i(\tau)=\mathbb E[n_i(t)n_i(t+\tau)]$，功率谱密度为$S_i(f)$。系统输出是输入与冲激响应的卷积：
+\[
+n_o(t)=\int_{-\infty}^{\infty}h(u)n_i(t-u)\,\mathrm du.
+\]
+对上式取期望。因为输入广义平稳，$\mathbb E[n_i(t-u)]=m_i$与时刻无关，所以
+\[
+\begin{aligned}
+m_o&=\mathbb E[n_o(t)]
+=\int_{-\infty}^{\infty}h(u)\mathbb E[n_i(t-u)]\,\mathrm du\\
+&=m_i\int_{-\infty}^{\infty}h(u)\,\mathrm du
+=m_iH(0).
+\end{aligned}
+\]
+最后一步利用$H(f)=\int h(u)e^{-j2\pi fu}\,\mathrm du$，令$f=0$。
+
+输出在$t+\tau$时刻为
+\[
+n_o(t+\tau)=\int_{-\infty}^{\infty}h(v)n_i(t+\tau-v)\,\mathrm dv.
+\]
+把两个卷积式代入自相关定义，并将期望移入积分：
+\[
+\begin{aligned}
+R_o(\tau)
+&=\mathbb E[n_o(t)n_o(t+\tau)]\\
+&=\iint h(u)h(v)
+\mathbb E[n_i(t-u)n_i(t+\tau-v)]\,\mathrm du\,\mathrm dv\\
+&=\iint h(u)h(v)R_i(\tau+u-v)\,\mathrm du\,\mathrm dv.
+\end{aligned}
+\]
+最后一步中，输入两个时刻之差为$(t+\tau-v)-(t-u)=\tau+u-v$。结果只依赖$\tau$，因此在输出二阶矩有限的条件下，输出仍为广义平稳过程。
+
+根据维纳--辛钦定理，功率谱是自相关函数的傅里叶变换。对$\tau$变换，并用时移性质：
+\[
+\begin{aligned}
+S_o(f)
+&=S_i(f)\iint h(u)h(v)e^{j2\pi f(u-v)}\,\mathrm du\,\mathrm dv\\
+&=S_i(f)H^*(f)H(f)
+=|H(f)|^2S_i(f).
+\end{aligned}
+\]
+其中$h(t)$为实函数，故$\int h(u)e^{j2\pi fu}\mathrm du=H^*(f)$；自相关函数由逆变换求得：
+\[
+R_o(\tau)=\int_{-\infty}^{\infty}S_o(f)e^{j2\pi f\tau}\,\mathrm df.
+\]
+输出是高斯输入的线性组合的极限，因此任意有限个输出样值联合高斯，输出仍为高斯过程；每个时刻的均值是$m_o$，方差为$R_o(0)-m_o^2$。
+
+若输入为零均值白噪声，双边功率谱密度是$N_0/2$，则
+\[
+S_o(f)=\frac{N_0}{2}|H(f)|^2,\qquad
+R_o(\tau)=\frac{N_0}{2}\mathcal F^{-1}\{|H(f)|^2\}.
+\]
+平均功率按定义为$\mathbb E[n_o^2(t)]$，而自相关在$\tau=0$时恰为同一时刻的平方的期望，因此
+\[
+P_o=R_o(0)
+=\frac{N_0}{2}\int_{-\infty}^{\infty}|H(f)|^2\,\mathrm df.
+\]
+这里用的是双边功率谱密度，积分覆盖正、负全部频率。
+}
+
+\item 画出2FSK相干解调原理框图。若发送两频率时两支路信号抽样幅度为$a$，每支路噪声方差为$\sigma_n^2$，求两类条件错误概率及等概总误码率。
+\ans 相干解调框图为
+\[
+\begin{aligned}
+r(t)&\to\text{分路}\to\blk{$\times2\cos\omega_1t$}
+\to\blk{低通/匹配滤波}\to\blk{抽样$y_1$},\\
+r(t)&\to\text{分路}\to\blk{$\times2\cos\omega_2t$}
+\to\blk{低通/匹配滤波}\to\blk{抽样$y_2$},\\
+&\hspace{40mm}y_1\gtrless y_2\to\blk{比较判决}.
+\end{aligned}
+\]
+发送1时$(y_1,y_2)=(a+n_1,n_2)$；发送0时$(y_1,y_2)=(n_1,a+n_2)$。因$n_2-n_1\sim N(0,2\sigma_n^2)$，
+\[
+P(0|1)=P(1|0)=Q\!\left(\frac{a}{\sqrt2\sigma_n}\right)
+=\frac12\operatorname{erfc}\!\left(\frac{a}{2\sigma_n}\right).
+\]
+等概时总误码率等于上述条件错误概率。
+具体而言，发送1时接收端在$y_1<y_2$时出错，因此
+\[
+\begin{aligned}
+P(0|1)&=\Pr(n_2-n_1>a)\\
+&=\int_a^\infty\frac{1}{\sqrt{4\pi\sigma_n^2}}
+\exp\!\left(-\frac{x^2}{4\sigma_n^2}\right)\mathrm dx\\
+&=Q\!\left(\frac{a}{\sqrt2\sigma_n}\right).
+\end{aligned}
+\]
+发送0时同理得到$P(1|0)$。若发送概率分别为$P(1)$和$P(0)$，则总误码率为
+\[
+P_e=P(1)P(0|1)+P(0)P(1|0).
+\]
+
+\item 2FSK的$f_1=1000\,\mathrm{Hz}$、$f_2=1500\,\mathrm{Hz}$、$R_B=200\,\mathrm{Bd}$，噪声等效带宽$1600\,\mathrm{Hz}$，接收输入信噪比$6\,\mathrm{dB}$。求占用带宽，画相干解调框图并计算误码率。
+\ans 矩形码元第一谱零点带宽为
+\[
+B_{2\mathrm{FSK}}=|f_2-f_1|+2R_B=500+400=\boxed{900\,\mathrm{Hz}}.
+\]
+框图同题3。二进制系统中$R_b=R_B$，故
+\[
+\frac{E_b}{N_0}=\frac SN\frac{B_n}{R_b}
+=10^{6/10}\frac{1600}{200}=31.85.
+\]
+相干正交2FSK误码率
+\[
+P_e=Q\!\left(\sqrt{E_b/N_0}\right)=Q(5.643)
+\approx\boxed{8.33\times10^{-9}}.
+\]
+
+\item 证明$g(x)=x^4+x^3+x^2+1$可作为$(7,3)$循环码的生成多项式；写出生成矩阵；求$m(x)=x+1$对应的码多项式和7位码组。
+\ans 因
+\[
+\deg g=4=7-3,\qquad
+x^7+1=g(x)(x^3+x^2+1),
+\]
+故$g(x)$满足生成多项式条件。取$g,xg,x^2g$的系数：
+\[
+\begin{aligned}
+g(x)&=x^4+x^3+x^2+1,\\
+xg(x)&=x^5+x^4+x^3+x,\\
+x^2g(x)&=x^6+x^5+x^4+x^2.
+\end{aligned}
+\]
+按$x^6,x^5,\ldots,x,1$的顺序排列系数，三行依次取$x^2g(x),xg(x),g(x)$，得到
+\[
+G=\begin{bmatrix}1&1&1&0&1&0&0\\0&1&1&1&0&1&0\\0&0&1&1&1&0&1\end{bmatrix}.
+\]
+\[
+c(x)=(x+1)g(x)=x^5+x^2+x+1,
+\qquad \boxed{\bm c=0100111}.
+\]
+
+\item 分别画出利用伪随机序列测量误码率与传播时延的原理框图，并说明原理及特点。
+\ans 误码率测量：
+\[
+\blk{伪随机序列}\to\blk{被测系统}\to\blk{判决}
+\to\blk{与延时对齐的原序列异或}\to\blk{计数}.
+\]
+统计$N$个码元中的$N_e$个差错，$P_e=N_e/N$。时延测量：
+\[
+\blk{接收序列}\to\blk{与可变延时本地序列相关}\to\blk{峰值搜索}.
+\]
+相关峰位置给出传播时延。伪随机序列周期自相关峰尖锐，测量分辨率高且抗噪声能力强。
+
+\item 图像每帧含$10^5$个像素，每像素有256个等概状态，每秒25帧。求信息速率；若信噪比为$30\,\mathrm{dB}$，求理论最小带宽。
+\ans
+\[
+R_b=10^5\log_2 256\times25=2.0\times10^7\,\mathrm{bit/s}.
+\]
+$S/N=1000$，由$R_b=B\log_2(1+S/N)$得
+\[
+B_{\min}=\frac{2.0\times10^7}{\log_2(1001)}
+\approx\boxed{2.01\,\mathrm{MHz}}.
+\]
+
+\item $m$序列本原多项式的八进制表示为$(1021)_8$。写出二进制系数、特征多项式、递推关系和周期。
+\ans
+\[
+(1021)_8=(001\,000\,010\,001)_2=(1000010001)_2,
+\]
+\[
+f(x)=x^9+x^4+1,\qquad a_{k+9}=a_{k+4}\oplus a_k,
+\qquad \boxed{N=2^9-1=511}.
+\]
+
+\item $(7,4)$线性分组码的码字$\bm c=(a_6,\ldots,a_0)$满足
+\[
+\begin{aligned}
+a_6\oplus a_5\oplus a_4\oplus a_2&=0,\\
+a_6\oplus a_5\oplus a_3\oplus a_1&=0,\\
+a_6\oplus a_4\oplus a_3\oplus a_0&=0.
+\end{aligned}
+\]
+求编码效率、$G,H$、全部码组、最小码距及检错纠错能力，并说明校正子定位单错的方法。
+\ans 取$(a_6,a_5,a_4,a_3)$为信息位，$\eta=4/7$，
+\[
+G=\begin{bmatrix}1&0&0&0&1&1&1\\0&1&0&0&1&1&0\\0&0&1&0&1&0&1\\0&0&0&1&0&1&1\end{bmatrix},
+\quad
+H=\begin{bmatrix}1&1&1&0&1&0&0\\1&1&0&1&0&1&0\\1&0&1&1&0&0&1\end{bmatrix}.
+\]
+全部码组为
+\[
+\begin{array}{c|c@{\quad}c|c}
+0000&0000000&0001&0001011\\0010&0010101&0011&0011110\\
+0100&0100110&0101&0101101\\0110&0110011&0111&0111000\\
+1000&1000111&1001&1001100\\1010&1010010&1011&1011001\\
+1100&1100001&1101&1101010\\1110&1110100&1111&1111111
+\end{array}
+\]
+非零最小码重为3，故$d_{\min}=3$，能纠1位或检2位。校正子
+\[
+\bm S=\bm rH^{\mathrm T}.
+\]
+若$\bm S$等于$H$的第$j$列，则第$j$位出错；$\bm S=0$表示未检出错误。
+
+\item 2PSK信息速率为$2400\,\mathrm{bit/s}$。求矩形脉冲第一谱零点带宽；滚降系数$\alpha=0.4$时求带宽。若带宽不变而信息速率升至$7200\,\mathrm{bit/s}$，应采用何种调制？
+\ans 2PSK中$R_s=R_b$，
+\[
+B_0=2R_s=\boxed{4800\,\mathrm{Hz}},
+\qquad
+B=(1+\alpha)R_s=\boxed{3360\,\mathrm{Hz}}.
+\]
+带宽不变时
+\[
+3360=1.4\frac{7200}{\log_2M},
+\]
+得$\log_2M=3$，故采用$\boxed{8\mathrm{PSK}}$。
+
+\item 对$00001001$分别编写AMI码和HDB3码，规定第一个非零脉冲为正，并说明特点。
+\ans
+\[
+\text{AMI:}\quad0\ 0\ 0\ 0\ +\ 0\ 0\ -,
+\]
+\[
+\text{HDB3:}\quad +_B\ 0\ 0\ +_V\ -\ 0\ 0\ +.
+\]
+AMI非零脉冲正负交替、无直流，但长连零不利于定时。HDB3用$000V$或$B00V$替换四连零，使最大连零数不超过3，并用破坏脉冲$V$标记替换位置。
+
+\item 什么是伪随机序列？举例说明产生方法，画出$m$序列发生器一般框图，并比较$m$序列与真正随机序列。
+\ans 伪随机序列由确定算法产生，可重复，但在周期内具有近似随机统计性质。一般结构为
+\[
+\blk{模二反馈}\to\blk{$D_1$}\to\blk{$D_2$}\to\cdots\to\blk{$D_n$}\to\text{输出},
+\]
+抽头输出经模二加反馈到输入。反馈多项式为本原多项式、初态非全零时，周期为$2^n-1$。它具有近似均衡性、游程分布和尖锐自相关峰；与真正随机序列不同的是它可预测、可重复且周期有限。
+
+\item $R_s=1000\,\mathrm{Bd}$，三个峰值归一化三角形频率响应的截止频率分别为$500$、$1000$、$2000\,\mathrm{Hz}$。用无码间串扰的频域、时域条件判断并选择系统。
+\ans 频域条件为
+\[
+\sum_{k=-\infty}^{\infty}H\!\left(f-\frac{k}{T_s}\right)=\text{常数}.
+\]
+$500\,\mathrm{Hz}$时周期平移频谱之间有空缺，不满足；$1000\,\mathrm{Hz}$时相邻三角形互补，和为常数；$2000\,\mathrm{Hz}$时四个相邻谱之和也为常数。三角形谱对应
+\[
+h(t)=B\,\operatorname{sinc}^2(Bt).
+\]
+后两者均满足$h(nT_s)=0\ (n\ne0)$。综合占用带宽，选$\boxed{1000\,\mathrm{Hz}}$。
+
+\item 说明载波同步目的，画出平方环和Costas环框图，比较特点，并说明相位模糊及解决方法。
+\ans 载波同步恢复相干解调所需的同频同相载波。平方环：
+\[
+r(t)\to\blk{平方}\to\blk{提取$2f_c$}\to\blk{二分频}\to\cos\omega_ct.
+\]
+Costas环把输入分成I、Q两路，分别与VCO的正交输出相乘并低通，两路输出相乘形成鉴相误差，经环路滤波控制VCO。平方环简单；Costas环可同时载波恢复和相干解调。两者对2PSK均有$180^\circ$相位模糊，采用差分编码、差分译码消除影响。
+
+\item 什么是眼图？说明最佳抽样时刻、噪声容限、定时误差和过零失真的含义。
+\ans 把接收端均衡后的基带波形按$T_s$分段，由码元时钟触发并叠加显示，所得图形称为眼图。垂直开口最大处是最佳抽样时刻；该处轨迹到判决门限的最小垂直距离是噪声容限；水平开口宽度表示允许的定时误差；过零点的水平分散程度表示过零失真和定时抖动。
+
+\item 说明差错控制编码的目的，并写出最小码距与检错、纠错能力的关系。
+\ans 加入监督码元，使接收端检出或纠正差错。若最小码距为$d_{\min}$，则
+\[
+\begin{aligned}
+\text{检出 }e\text{ 位错误：}&\quad d_{\min}\ge e+1,\\
+\text{纠正 }t\text{ 位错误：}&\quad d_{\min}\ge2t+1,\\
+\text{纠 }t\text{ 位并检 }e\text{ 位：}&\quad d_{\min}\ge t+e+1.
+\end{aligned}
+\]
+线性分组码的$d_{\min}$等于非零码字的最小码重。
+
+\item 什么是正交编码？写出正交条件和阿达玛矩阵的递推构造，并说明主要性质。
+\ans
+\[
+\int_0^T s_i(t)s_j(t)\,\mathrm dt=0\quad(i\ne j)
+\]
+时两信号正交。二元码映射为$\pm1$后，$\rho=1-2d/N$，故正交等价于$d=N/2$。阿达玛矩阵满足
+\[
+H_NH_N^{\mathrm T}=NI_N,\qquad
+H_{2N}=\begin{bmatrix}H_N&H_N\\H_N&-H_N\end{bmatrix}.
+\]
+例如
+\[
+H_4=\begin{bmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{bmatrix}.
+\]
+各行互相关为零，便于相关检测、多址分离和同步；代价是码长、带宽增加，并要求严格同步。
+
+\item A律13折线PCM输入为$-95\Delta$。求8位码组、译码电平、量化误差和11位均匀量化幅度码。
+\ans 负极性，$C_1=0$；$95\Delta\in[64,128)\Delta$，故段落码为$011$。该段间隔$4\Delta$，
+\[
+j=\left\lfloor\frac{95-64}{4}\right\rfloor=7,
+\]
+段内码为$0111$，所以
+\[
+\boxed{00110111}.
+\]
+量化区间为$[92,96)\Delta$，译码电平$\widehat m=-94\Delta$。若$e_q=\widehat m-m_s$，则$e_q=+\Delta$；94的11位幅度码为$\boxed{00001011110}$。
+
+\item 图像每帧$2048\times1024$像素，每像素256个等概亮度等级，每秒30帧，信噪比$30\,\mathrm{dB}$。求最小带宽；压缩比为5时再求带宽。
+\ans
+\[
+R_b=2048\times1024\times8\times30=5.0331648\times10^8\,\mathrm{bit/s}.
+\]
+\[
+B_{\min}=\frac{R_b}{\log_2(1001)}
+\approx\boxed{50.5\,\mathrm{MHz}}.
+\]
+压缩比为5时，速率和带宽均除以5：
+\[
+\boxed{B_{\min}'\approx10.1\,\mathrm{MHz}}.
+\]
+
+\item A律13折线PCM码组为$01010011$，段内码采用自然二进制。求译码电平和11位均匀量化幅度码。
+\ans
+\[
+01010011=0\quad101\quad0011.
+\]
+负极性，第6段$[256,512)\Delta$，间隔$16\Delta$，段内序号$j=3$，故
+\[
+\widehat m=-\left[256+\left(3+\frac12\right)16\right]\Delta
+=\boxed{-312\Delta}.
+\]
+312的11位幅度码为$\boxed{00100111000}$。
+
+\item 用5级线性反馈移位寄存器产生$m$序列。证明$f(x)=x^5+x^2+1$为本原多项式，写出递推关系和周期，并画出单程误码率测量框图。
+\ans $f(0)=f(1)=1$，无一次因子。它除以次数2、3的三个不可约多项式
+\[
+x^2+x+1,\quad x^3+x+1,\quad x^3+x^2+1
+\]
+所得余式分别为$1,x,x^2+x$，故$f(x)$不可约。又$2^5-1=31$为素数，所以$f(x)$为本原多项式。
+\[
+a_{k+5}=a_{k+2}\oplus a_k,\qquad \boxed{N=31}.
+\]
+发生器为5级移位寄存器，第5级与第2级抽头模二反馈到输入，初态不得全零。误码测量框图：
+\[
+\blk{$m$序列}\to\blk{被测系统}\to\blk{判决}\to
+\blk{与延时原序列异或}\to\blk{误码计数}.
+\]
+
+\item 画平方环框图，并证明一般SSB信号
+\[
+s(t)=m(t)\cos\omega_ct+\widehat m(t)\sin\omega_ct
+\]
+不能用平方环直接恢复载波。
+\ans 平方环为“平方—提取$2f_c$—二分频”。信号平方得
+\[
+\begin{aligned}
+s^2(t)=&\frac12[m^2(t)+\widehat m^{\,2}(t)]\\
+&+\frac12[m^2(t)-\widehat m^{\,2}(t)]\cos2\omega_ct
++m(t)\widehat m(t)\sin2\omega_ct.
+\end{aligned}
+\]
+二倍频同相、正交系数均随消息变化，$2f_c$处一般没有相位稳定的离散载波谱线，因此不能滤出纯净$\cos2\omega_ct$并二分频恢复载波。
+
+\item 画点对点数字通信系统框图，并说明各部分作用。
+\ans
+\[
+\begin{aligned}
+\blk{信源}&\to\blk{信源编码}\to\blk{信道编码}
+\to\blk{数字调制}\to\blk{信道},\\
+\blk{信道}&\to\blk{数字解调}\to\blk{信道译码}
+\to\blk{信源译码}\to\blk{信宿}.
+\end{aligned}
+\]
+信源编码完成压缩及必要的模数转换；信道编码加入监督信息；调制把基带码元变成适合信道的波形；信道引入衰减、失真和噪声；接收端依次解调、检错纠错、恢复消息并送给信宿。
+
+\item 说明载波同步、码元同步和群同步的目的，并列出群同步主要指标。
+\ans 载波同步恢复相干载波；码元同步确定码元边界和最佳抽样时刻；群同步识别帧或码组的起止位置。群同步指标主要有
+\[
+\boxed{\text{平均建立时间、漏同步概率、假同步概率、同步保持能力}}.
+\]
+
+\item 五个符号概率为$\frac14,\frac18,\frac18,\frac3{16},\frac5{16}$，每秒发送1000个符号。求平均信息量和信息速率；若等概，再求信息速率。
+\ans
+\[
+H=-\sum p_i\log_2p_i\approx2.227\,\mathrm{bit}/\text{符号},
+\]
+\[
+R_b=1000H\approx\boxed{2.227\times10^3\,\mathrm{bit/s}}.
+\]
+等概时
+\[
+H_{\max}=\log_2 5\approx2.322\,\mathrm{bit}/\text{符号},
+\qquad
+R_{b,\max}\approx\boxed{2.322\times10^3\,\mathrm{bit/s}}.
+\]
+
+\item 每帧$1024\times800$像素；每像素有三个颜色参数和一个亮度参数，每个参数8个等概等级；每秒25帧。求信息速率；信噪比$30\,\mathrm{dB}$时求最小带宽；带宽$8\,\mathrm{MHz}$时求所需信噪比。
+\ans 每像素信息量$\log_2(8^4)=12$ bit，
+\[
+R_b=1024\times800\times12\times25
+=\boxed{2.4576\times10^8\,\mathrm{bit/s}}.
+\]
+\[
+B_{\min}=\frac{R_b}{\log_2(1001)}
+\approx\boxed{24.7\,\mathrm{MHz}}.
+\]
+$B=8\,\mathrm{MHz}$时
+\[
+\frac SN=2^{R_b/B}-1=2^{30.72}-1\approx1.77\times10^9,
+\]
+\[
+\left(\frac SN\right)_{\mathrm{dB}}\approx\boxed{92.5\,\mathrm{dB}}.
+\]
+
+\item 已知AM信号$s(t)=[7+3\cos\omega_mt]\cos\omega_ct$，负载$1\,\Omega$。求调制指数、载波功率、边带功率、总功率和效率；求满调幅效率，并说明能否包络检波。
+\ans
+\[
+\mu=\frac37,\qquad P_c=\frac{7^2}{2}=24.5\,\mathrm W.
+\]
+每边带幅度为$3/2$，故
+\[
+P_{\rm USB}=P_{\rm LSB}=\frac{(3/2)^2}{2}=1.125\,\mathrm W,
+\]
+\[
+P_{\rm SB}=2.25\,\mathrm W,\qquad P_T=26.75\,\mathrm W.
+\]
+\[
+\eta=\frac{P_{\rm SB}}{P_T}=\frac9{107}\approx\boxed{8.41\%}.
+\]
+满调幅$\mu=1$时$\eta_{\max}=1/3$。本题$\mu<1$，包络不越过零点，可以采用包络检波。
+
+\item 无线通信中造成信号衰落的主要原因是什么？对数字信号传输有何影响？
+\ans 无线电波经直射、反射、绕射和散射后沿多条路径到达接收端。各路径的衰减、时延和相位不同，叠加时可能相长，也可能相消；收发端或周围物体运动还会产生多普勒频移，使合成场强随时间变化。建筑物、山体等遮挡造成的阴影效应会形成较慢的功率起伏。因此，衰落的主要原因是
+\[
+\boxed{\text{多径传播、收发端运动引起的多普勒效应以及遮挡}}
+\]
+其影响如下：
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+\item 接收信号幅度和相位随机变化，深衰落时瞬时信噪比显著下降；
+\item 多径时延扩展使相邻码元波形重叠，产生码间串扰；
+\item 不同频率分量衰落程度不同时形成频率选择性衰落；
+\item 多普勒扩展使信道随时间变化，造成载波同步和码元同步困难；
+\item 最终使判决错误概率增大，误码率上升，严重时出现突发误码或通信中断。
+\end{enumerate}
+恒参信道的传输特性基本不随时间变化，如电缆、光纤；移动通信、短波电离层和散射信道属于随参信道，通常需要采用分集、均衡、信道估计和纠错编码减轻衰落影响。
+
+\end{enumerate}
+\end{document}

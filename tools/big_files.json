@@ -1,0 +1,2312 @@
+[
+ {
+  "asset": "f0209f36d82a4.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_attention\\attention-at-scale.html",
+  "size": 1404093,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_attention\\attention-at-scale.html"
+ },
+ {
+  "asset": "f0245f6f2e08a.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\02-bits-ints.pdf",
+  "size": 3268268,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\02-bits-ints.pdf"
+ },
+ {
+  "asset": "f046d8dfc53a1.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\08-memory-hierarchy.pdf",
+  "size": 3321613,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\08-memory-hierarchy.pdf"
+ },
+ {
+  "asset": "f069b36d5f98e.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第8章 文件管理2.pdf",
+  "size": 2849658,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第8章 文件管理2.pdf"
+ },
+ {
+  "asset": "f0785eddbdbc9.pdf",
+  "path": "跨专业选修参考\\大数据分析与处理_桂志鹏\\9 水利遥感大数据挖掘与分析关键技术及应用案例-张文-2026-课堂版.pdf",
+  "size": 21853720,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\大数据分析与处理_桂志鹏\\9 水利遥感大数据挖掘与分析关键技术及应用案例-张文-2026-课堂版.pdf"
+ },
+ {
+  "asset": "f0826f6583ef0.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\14-sparse-matrix.pdf",
+  "size": 1140126,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\14-sparse-matrix.pdf"
+ },
+ {
+  "asset": "f085a2d625d9b.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_attention\\queries-keys-values.html",
+  "size": 1235705,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_attention\\queries-keys-values.html"
+ },
+ {
+  "asset": "f09f7c9cd3a21.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\design-space.html",
+  "size": 1235157,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\design-space.html"
+ },
+ {
+  "asset": "f0a48ed1ffa58.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第6章 死锁.pdf",
+  "size": 1211250,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第6章 死锁.pdf"
+ },
+ {
+  "asset": "f0b214ecbaa63.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\05-machine-procedures.pdf",
+  "size": 3468557,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\05-machine-procedures.pdf"
+ },
+ {
+  "asset": "f0b6644049765.pdf",
+  "path": "大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\Lab：碰撞开关特性测试实验202008.pdf",
+  "size": 2605427,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\Lab：碰撞开关特性测试实验202008.pdf"
+ },
+ {
+  "asset": "f0c57e94c8ac0.zip",
+  "path": "大三上学期\\信号处理实验\\信号处理实验.zip",
+  "size": 9617541,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\信号处理实验\\信号处理实验.zip"
+ },
+ {
+  "asset": "f0c9ddfdcc0b6.pptx",
+  "path": "数理基础课\\电磁场理论\\PPT\\5电磁场理论（第二章 ）2023_2介质中麦克斯韦方程 - 副本.pptx",
+  "size": 6966960,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\PPT\\5电磁场理论（第二章 ）2023_2介质中麦克斯韦方程 - 副本.pptx"
+ },
+ {
+  "asset": "f0ce3c57efbe7.pdf",
+  "path": "大一下学期\\数据结构\\ppt\\第7章-栈与队列.pdf",
+  "size": 5037669,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一下学期\\数据结构\\ppt\\第7章-栈与队列.pdf"
+ },
+ {
+  "asset": "f0f3bee065800.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\Lecture09_Sampling_2026.pdf",
+  "size": 9918973,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\Lecture09_Sampling_2026.pdf"
+ },
+ {
+  "asset": "f0fb2ca9445a0.pdf",
+  "path": "跨专业选修参考\\大数据分析与处理_桂志鹏\\10 自然语言处理与知识图谱构建-李锐-2026.pdf",
+  "size": 6595183,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\大数据分析与处理_桂志鹏\\10 自然语言处理与知识图谱构建-李锐-2026.pdf"
+ },
+ {
+  "asset": "f115ab4e7c1db.pdf",
+  "path": "大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\2021版Lab汇总.pdf",
+  "size": 2832231,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\2021版Lab汇总.pdf"
+ },
+ {
+  "asset": "f116f53875aec.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_multilayer-perceptrons\\numerical-stability-and-init.html",
+  "size": 1097208,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_multilayer-perceptrons\\numerical-stability-and-init.html"
+ },
+ {
+  "asset": "f11f96b3fdfbf.pdf",
+  "path": "跨专业选修参考\\大数据分析与处理_桂志鹏\\7 降维处理-彭德华.pdf",
+  "size": 22077202,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\大数据分析与处理_桂志鹏\\7 降维处理-彭德华.pdf"
+ },
+ {
+  "asset": "f12021b893b22.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\05-程序的机器级表示.I (Mar.25) .pdf",
+  "size": 1649520,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\05-程序的机器级表示.I (Mar.25) .pdf"
+ },
+ {
+  "asset": "f12226ddd1f10.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\4.1_8_文件保护.pdf",
+  "size": 1330742,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\4.1_8_文件保护.pdf"
+ },
+ {
+  "asset": "f1258f1183dde.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_convolutional-neural-networks\\conv-layer.html",
+  "size": 1052628,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_convolutional-neural-networks\\conv-layer.html"
+ },
+ {
+  "asset": "f12d01815de86.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\gaussian-paths.html",
+  "size": 1290430,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\gaussian-paths.html"
+ },
+ {
+  "asset": "f14cf64d5bc50.pdf",
+  "path": "大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\Lab：红外传感器性能实验&Lab：测速传感器性能实验.pdf",
+  "size": 3709048,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\Lab：红外传感器性能实验&Lab：测速传感器性能实验.pdf"
+ },
+ {
+  "asset": "f169018490fae.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\06-machine-control.pdf",
+  "size": 4612588,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\06-machine-control.pdf"
+ },
+ {
+  "asset": "f16c3521a172e.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\11_directorycoherence.pdf",
+  "size": 8026851,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\11_directorycoherence.pdf"
+ },
+ {
+  "asset": "f181607aa70d7.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\12_snoopimpl.pdf",
+  "size": 9363458,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\12_snoopimpl.pdf"
+ },
+ {
+  "asset": "f184f33e0b924.svg",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_generative-adversarial-networks\\convergence-convergence-mode-coverage-on-25-gaussians-7-pytorch-1.svg",
+  "size": 1327646,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_generative-adversarial-networks\\convergence-convergence-mode-coverage-on-25-gaussians-7-pytorch-1.svg"
+ },
+ {
+  "asset": "f18c8665ee1ab.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_generative-adversarial-networks\\objectives.html",
+  "size": 1170897,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_generative-adversarial-networks\\objectives.html"
+ },
+ {
+  "asset": "f1900d1b3ca1e.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\03-cuda-parallelism-model.pdf",
+  "size": 2510264,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\03-cuda-parallelism-model.pdf"
+ },
+ {
+  "asset": "f19ce97fecbaf.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter8\\mllms.pdf",
+  "size": 9095267,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter8\\mllms.pdf"
+ },
+ {
+  "asset": "f1b4ceb834a9d.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\vision-transformer.html",
+  "size": 1402948,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\vision-transformer.html"
+ },
+ {
+  "asset": "f1c0241174bfd.pptx",
+  "path": "大三上学期\\信息论\\2026\\3信息论基础.pptx",
+  "size": 4609732,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\信息论\\2026\\3信息论基础.pptx"
+ },
+ {
+  "asset": "f1cb52c195cd4.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\17-feedforward-and-gradient-descent.pdf",
+  "size": 1779810,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\17-feedforward-and-gradient-descent.pdf"
+ },
+ {
+  "asset": "f1d531f3fe42e.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第3章 进程同步与通信2.pdf",
+  "size": 1752565,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第3章 进程同步与通信2.pdf"
+ },
+ {
+  "asset": "f1d943e175b59.pdf",
+  "path": "大二下学期\\微机原理\\刷题\\2006-2015.pdf",
+  "size": 4860434,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\刷题\\2006-2015.pdf"
+ },
+ {
+  "asset": "f1f6de0598291.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-calculus\\mdl-chain-rule-graphs.html",
+  "size": 1382242,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-calculus\\mdl-chain-rule-graphs.html"
+ },
+ {
+  "asset": "f1f7ea791910a.pdf",
+  "path": "跨专业选修参考\\模式识别_王玲玲\\模式识别 第1讲 绪论.pdf",
+  "size": 6458433,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\模式识别_王玲玲\\模式识别 第1讲 绪论.pdf"
+ },
+ {
+  "asset": "f1fc9ce00fa80.pptx",
+  "path": "大三上学期\\通信原理\\01 课程课件\\通信原理_总结 (1).pptx",
+  "size": 11713834,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\01 课程课件\\通信原理_总结 (1).pptx"
+ },
+ {
+  "asset": "f20570bff55d7.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\linear-recurrence.html",
+  "size": 1074656,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\linear-recurrence.html"
+ },
+ {
+  "asset": "f21499e5e205c.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\01-概述.pdf",
+  "size": 4320027,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\01-概述.pdf"
+ },
+ {
+  "asset": "f22258c1be370.pdf",
+  "path": "大一上学期\\c++PPT\\数据结构与程序设计-5.数组与字符串.pdf",
+  "size": 2198906,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\c++PPT\\数据结构与程序设计-5.数组与字符串.pdf"
+ },
+ {
+  "asset": "f226f26b831bd.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\10-optimization.pdf",
+  "size": 2319574,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\10-optimization.pdf"
+ },
+ {
+  "asset": "f22aef8ad4a34.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\Lecture04_DTFT_2026.pdf",
+  "size": 5117676,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\Lecture04_DTFT_2026.pdf"
+ },
+ {
+  "asset": "f22dd20769064.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\16_synchronization.pdf",
+  "size": 4525372,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\16_synchronization.pdf"
+ },
+ {
+  "asset": "f234faa7d26b7.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\06_progbasics.pdf",
+  "size": 2201439,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\06_progbasics.pdf"
+ },
+ {
+  "asset": "f238c06a6a052.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\18-cnn.pdf",
+  "size": 2017485,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\18-cnn.pdf"
+ },
+ {
+  "asset": "f250de821f7ca.pdf",
+  "path": "跨专业选修参考\\模式识别_王玲玲\\模式识别 第8讲 大语言模型.pdf",
+  "size": 24820570,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\模式识别_王玲玲\\模式识别 第8讲 大语言模型.pdf"
+ },
+ {
+  "asset": "f257ad65dedf2.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\custom-layers.html",
+  "size": 1931405,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\custom-layers.html"
+ },
+ {
+  "asset": "f25882674f0e9.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-calculus\\mdl-matrix-calculus.html",
+  "size": 1654647,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-calculus\\mdl-matrix-calculus.html"
+ },
+ {
+  "asset": "f25b1318deb3f.pdf",
+  "path": "大三上学期\\数字信号处理\\往年题原稿\\《数字信号处理》期中试卷.pdf",
+  "size": 2511696,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\往年题原稿\\《数字信号处理》期中试卷.pdf"
+ },
+ {
+  "asset": "f26c33c788968.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第4章 调度与死锁2.pdf",
+  "size": 2093540,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第4章 调度与死锁2.pdf"
+ },
+ {
+  "asset": "f277662282d94.pdf",
+  "path": "跨专业选修参考\\大数据分析与处理_桂志鹏\\1 数据挖掘导论-2026.pdf",
+  "size": 4820383,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\大数据分析与处理_桂志鹏\\1 数据挖掘导论-2026.pdf"
+ },
+ {
+  "asset": "f279caf60d9c2.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\16-machine-and-deep-learning.pdf",
+  "size": 1662966,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\16-machine-and-deep-learning.pdf"
+ },
+ {
+  "asset": "f27d867332ea2.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-classification\\generalization-classification.html",
+  "size": 1756181,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-classification\\generalization-classification.html"
+ },
+ {
+  "asset": "f2814489bf114.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\05-CUDA-programming.pdf",
+  "size": 8049197,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\05-CUDA-programming.pdf"
+ },
+ {
+  "asset": "f284871bb8550.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第6章 虚拟存储器.pdf",
+  "size": 3081074,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第6章 虚拟存储器.pdf"
+ },
+ {
+  "asset": "f287f31506a09.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第3章A 进程线程模型.pdf",
+  "size": 3613857,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第3章A 进程线程模型.pdf"
+ },
+ {
+  "asset": "f29326dba3412.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_attention\\positional-information.html",
+  "size": 1051581,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_attention\\positional-information.html"
+ },
+ {
+  "asset": "f294091e169f8.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\training-systems.html",
+  "size": 2520131,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\training-systems.html"
+ },
+ {
+  "asset": "f2ae0f433ed5c.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\19_virtualmemory.pdf",
+  "size": 1654402,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\19_virtualmemory.pdf"
+ },
+ {
+  "asset": "f2c4a718ccdd3.ppt",
+  "path": "数理基础课\\电磁场理论\\PPT\\2电磁场理论（第一章 坐标系）2023.ppt",
+  "size": 3087360,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\PPT\\2电磁场理论（第一章 坐标系）2023.ppt"
+ },
+ {
+  "asset": "f2c8c37666bd8.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\21-parallel_deep_learning_data_parallel.pdf",
+  "size": 3344958,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\21-parallel_deep_learning_data_parallel.pdf"
+ },
+ {
+  "asset": "f2ca73fed0066.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\1.1_1_操作系统的概念、功能.pdf",
+  "size": 3375957,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\1.1_1_操作系统的概念、功能.pdf"
+ },
+ {
+  "asset": "f2df6131228b9.png",
+  "path": "数理基础课\\电磁场理论\\往年\\extracted\\2023电磁场 (1)_p1_img1.png",
+  "size": 1143607,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\往年\\extracted\\2023电磁场 (1)_p1_img1.png"
+ },
+ {
+  "asset": "f2e5da2d34684.pdf",
+  "path": "大三上学期\\通信原理\\01 课程课件\\第四章 信道 - 副本.pdf",
+  "size": 3551074,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\01 课程课件\\第四章 信道 - 副本.pdf"
+ },
+ {
+  "asset": "f2fbaaa2b37bf.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\transformer-block.html",
+  "size": 1444305,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\transformer-block.html"
+ },
+ {
+  "asset": "f307f20636726.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\05-machine-basics.pdf",
+  "size": 1527101,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\05-machine-basics.pdf"
+ },
+ {
+  "asset": "f3101942828f0.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_convolutional-modern\\batch-norm.html",
+  "size": 1291940,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_convolutional-modern\\batch-norm.html"
+ },
+ {
+  "asset": "f3108534f9c8a.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\04-machine-control.pdf",
+  "size": 4302853,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\04-machine-control.pdf"
+ },
+ {
+  "asset": "f32e728c74459.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-calculus\\mdl-multivariable-calculus.html",
+  "size": 1556669,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-calculus\\mdl-multivariable-calculus.html"
+ },
+ {
+  "asset": "f3341e2124784.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\gpt.html",
+  "size": 1455917,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\gpt.html"
+ },
+ {
+  "asset": "f336a1c02f1eb.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\Lecture08A_LTIFreqAnal_2026.pdf",
+  "size": 7941976,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\Lecture08A_LTIFreqAnal_2026.pdf"
+ },
+ {
+  "asset": "f33d4213e3184.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\matrix-state.html",
+  "size": 1273282,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\matrix-state.html"
+ },
+ {
+  "asset": "f34087e03bc3e.ppt",
+  "path": "大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第7章 基本IO接口和可编程并行接口芯片8255A - 副本.ppt",
+  "size": 1456640,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第7章 基本IO接口和可编程并行接口芯片8255A - 副本.ppt"
+ },
+ {
+  "asset": "f34a4d4ffb9da.svg",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_generative-adversarial-networks\\convergence-convergence-mode-coverage-on-25-gaussians-7-jax-1.svg",
+  "size": 1328519,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_generative-adversarial-networks\\convergence-convergence-mode-coverage-on-25-gaussians-7-jax-1.svg"
+ },
+ {
+  "asset": "f37033c2d357c.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_computational-performance\\sharding.html",
+  "size": 1293520,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_computational-performance\\sharding.html"
+ },
+ {
+  "asset": "f37124a96ca61.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-classification\\environment-and-distribution-shift.html",
+  "size": 1422719,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-classification\\environment-and-distribution-shift.html"
+ },
+ {
+  "asset": "f394e1d745ada.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\Lecture03_DTSys_2026.pdf",
+  "size": 3510454,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\Lecture03_DTSys_2026.pdf"
+ },
+ {
+  "asset": "f396dda3b1d35.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\07-程序的机器级表示.III(Apr.8).pdf",
+  "size": 2537652,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\07-程序的机器级表示.III(Apr.8).pdf"
+ },
+ {
+  "asset": "f3a735c51d637.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-linear-algebra\\mdl-eigendecomposition.html",
+  "size": 1321279,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-linear-algebra\\mdl-eigendecomposition.html"
+ },
+ {
+  "asset": "f3a7d5b3a3c8f.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_computational-performance\\memory-precision.html",
+  "size": 1143730,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_computational-performance\\memory-precision.html"
+ },
+ {
+  "asset": "f3aac19fbaacf.pdf",
+  "path": "大三上学期\\微处理器\\个人笔记.pdf",
+  "size": 3310247,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\微处理器\\个人笔记.pdf"
+ },
+ {
+  "asset": "f3b8d8c23955b.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\01_whyparallelism.pdf",
+  "size": 7035480,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\01_whyparallelism.pdf"
+ },
+ {
+  "asset": "f3bf435d9d468.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-information-theory\\mdl-coding-compression.html",
+  "size": 1300699,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-information-theory\\mdl-coding-compression.html"
+ },
+ {
+  "asset": "f3e0c9e71f240.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_generative-adversarial-networks\\adversarial-losses.html",
+  "size": 1720119,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_generative-adversarial-networks\\adversarial-losses.html"
+ },
+ {
+  "asset": "f3fe1aaf317b5.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\Lecture05_DFT_2026.pdf",
+  "size": 7796017,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\Lecture05_DFT_2026.pdf"
+ },
+ {
+  "asset": "f405a11f7a52c.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\denoising.html",
+  "size": 1613824,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\denoising.html"
+ },
+ {
+  "asset": "f423f1605db5a.pdf",
+  "path": "大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\Lab：电子制作方法20210625.pdf",
+  "size": 1869674,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\Lab：电子制作方法20210625.pdf"
+ },
+ {
+  "asset": "f42acb95d6663.ppt",
+  "path": "大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第2章 微处理器与系统结构.ppt",
+  "size": 1563648,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第2章 微处理器与系统结构.ppt"
+ },
+ {
+  "asset": "f42ae948a4771.mp4",
+  "path": "大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\模拟循迹.mp4",
+  "size": 33960440,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\模拟循迹.mp4"
+ },
+ {
+  "asset": "f42f66a49c0f2.pptx",
+  "path": "大三上学期\\信息论\\2026\\4信息论基础.pptx",
+  "size": 7079223,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\信息论\\2026\\4信息论基础.pptx"
+ },
+ {
+  "asset": "f43c442f63b4c.pdf",
+  "path": "大三上学期\\通信原理\\01 课程课件\\13 第十三章 同步原理 - 副本.pdf",
+  "size": 4852416,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\01 课程课件\\13 第十三章 同步原理 - 副本.pdf"
+ },
+ {
+  "asset": "f4682fc725c96.pptx",
+  "path": "数理基础课\\电磁场理论\\PPT\\8电磁场理论（第四章）静态电磁场的解法.pptx",
+  "size": 73338926,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\PPT\\8电磁场理论（第四章）静态电磁场的解法.pptx"
+ },
+ {
+  "asset": "f47a2c90451d2.pptx",
+  "path": "数理基础课\\电磁场理论\\PPT\\12电磁场理论 （第八章 电磁辐射1）.pptx",
+  "size": 2353950,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\PPT\\12电磁场理论 （第八章 电磁辐射1）.pptx"
+ },
+ {
+  "asset": "f47cf3dbff536.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\developers-guide.html",
+  "size": 2488284,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\developers-guide.html"
+ },
+ {
+  "asset": "f47d4f6a25001.pdf",
+  "path": "大三上学期\\通信原理\\01 课程课件\\第五章 模拟调制系统 - 副本.pdf",
+  "size": 4993598,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\01 课程课件\\第五章 模拟调制系统 - 副本.pdf"
+ },
+ {
+  "asset": "f47dab0fdde4c.zip",
+  "path": "大二下学期\\微机原理\\刷题\\2006年-2019年微机原理期末试卷.zip",
+  "size": 16459786,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\刷题\\2006年-2019年微机原理期末试卷.zip"
+ },
+ {
+  "asset": "f47f20d96097b.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\5.1_1_IO设备的基本概念和分类.pdf",
+  "size": 1338221,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\5.1_1_IO设备的基本概念和分类.pdf"
+ },
+ {
+  "asset": "f47f820fd3085.pdf",
+  "path": "大三上学期\\数字信号处理\\数字信号处理习题集_tmp版.pdf",
+  "size": 1083689,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\数字信号处理习题集_tmp版.pdf"
+ },
+ {
+  "asset": "f480521c7655f.pdf",
+  "path": "大一上学期\\c++PPT\\数据结构与程序设计-3.数据类型、运算符与表达式.pdf",
+  "size": 2429018,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\c++PPT\\数据结构与程序设计-3.数据类型、运算符与表达式.pdf"
+ },
+ {
+  "asset": "f4983e96b2766.pptx",
+  "path": "数理基础课\\电磁场理论\\PPT\\9电磁场理论 （第五章）谐变电磁场2023.pptx",
+  "size": 4903022,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\PPT\\9电磁场理论 （第五章）谐变电磁场2023.pptx"
+ },
+ {
+  "asset": "f4993577c9659.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-linear-algebra\\mdl-spectra-in-practice.html",
+  "size": 1307131,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-linear-algebra\\mdl-spectra-in-practice.html"
+ },
+ {
+  "asset": "f49c97241bce9.svg",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_mdl-dynamics\\mdl-flow-matching-transport-score-matching-diffusion-flow-cfm-panels-mxnet-1.svg",
+  "size": 1125742,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_mdl-dynamics\\mdl-flow-matching-transport-score-matching-diffusion-flow-cfm-panels-mxnet-1.svg"
+ },
+ {
+  "asset": "f4a42f2c42172.pdf",
+  "path": "大一上学期\\c++PPT\\数据结构与程序设计-7.指针.pdf",
+  "size": 2045214,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\c++PPT\\数据结构与程序设计-7.指针.pdf"
+ },
+ {
+  "asset": "f4a460788eca3.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-information-theory\\mdl-divergences-distances.html",
+  "size": 1317162,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-information-theory\\mdl-divergences-distances.html"
+ },
+ {
+  "asset": "f4b3028ce34e2.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_optimization\\test-models.html",
+  "size": 1097664,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_optimization\\test-models.html"
+ },
+ {
+  "asset": "f4d0f3b98732f.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\Lecture01_Intro_2026.pdf",
+  "size": 14565404,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\Lecture01_Intro_2026.pdf"
+ },
+ {
+  "asset": "f4f244227fa8c.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第6章A 死锁.pdf",
+  "size": 1867814,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第6章A 死锁.pdf"
+ },
+ {
+  "asset": "f4fd8f24770c5.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\reproducibility-inspection.html",
+  "size": 1622131,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\reproducibility-inspection.html"
+ },
+ {
+  "asset": "f509d047e8387.pdf",
+  "path": "WHU_Course_Materials\\18 并行与分布式计算\\Parallel and Distributed Computing.pdf",
+  "size": 5663366,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\18 并行与分布式计算\\Parallel and Distributed Computing.pdf"
+ },
+ {
+  "asset": "f50d9d3b68f83.pdf",
+  "path": "大一下学期\\数字系统基础\\数电第二轮复习ppt（3days）\\24数电复习2.pdf",
+  "size": 3035363,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一下学期\\数字系统基础\\数电第二轮复习ppt（3days）\\24数电复习2.pdf"
+ },
+ {
+  "asset": "f523343733b46.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_computational-performance\\hardware.html",
+  "size": 1078918,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_computational-performance\\hardware.html"
+ },
+ {
+  "asset": "f5308f7cd758e.pptx",
+  "path": "数理基础课\\电磁场理论\\PPT\\9电磁场理论 （第六章）平面电磁波2023—修改.pptx",
+  "size": 48110153,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\PPT\\9电磁场理论 （第六章）平面电磁波2023—修改.pptx"
+ },
+ {
+  "asset": "f5331560dd5dc.zip",
+  "path": "数理基础课\\高等数学\\高数B下.zip",
+  "size": 25532187,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\高等数学\\高数B下.zip"
+ },
+ {
+  "asset": "f53e12c800df2.png",
+  "path": "数理基础课\\电磁场理论\\往年\\extracted\\2024电磁场 (1)_p1_img4.png",
+  "size": 1143552,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\往年\\extracted\\2024电磁场 (1)_p1_img4.png"
+ },
+ {
+  "asset": "f54bce4d16c22.pdf",
+  "path": "大二下学期\\微机原理\\刷题\\2006年-2019年微机原理期末试卷\\2006年-2018年微机原理期末试卷\\2006-2015.pdf",
+  "size": 4860434,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\刷题\\2006年-2019年微机原理期末试卷\\2006年-2018年微机原理期末试卷\\2006-2015.pdf"
+ },
+ {
+  "asset": "f54d08fb84c31.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\16-os-process.pdf",
+  "size": 1289627,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\16-os-process.pdf"
+ },
+ {
+  "asset": "f553b96d4588b.pdf",
+  "path": "大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\工程训练（电子工程综合实践）-课程介绍20210625.pdf",
+  "size": 2495489,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\工程训练（电子工程综合实践）-课程介绍20210625.pdf"
+ },
+ {
+  "asset": "f55f66dee93c2.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\10_cachecoherence.pdf",
+  "size": 12094088,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\10_cachecoherence.pdf"
+ },
+ {
+  "asset": "f5631e712a453.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\13-linking.pdf",
+  "size": 6782284,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\13-linking.pdf"
+ },
+ {
+  "asset": "f5757c58bab3a.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第7章 设备管理2.pdf",
+  "size": 1507105,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第7章 设备管理2.pdf"
+ },
+ {
+  "asset": "f57fc8d734841.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\chapter_appendix-tools-for-deep-learning\\d2l.html",
+  "size": 1571899,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\chapter_appendix-tools-for-deep-learning\\d2l.html"
+ },
+ {
+  "asset": "f59094e1f968e.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第7章 内存管理.pdf",
+  "size": 3129288,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第7章 内存管理.pdf"
+ },
+ {
+  "asset": "f5938591d3c4e.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter3\\dive_edit_0410.pdf",
+  "size": 3361016,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter3\\dive_edit_0410.pdf"
+ },
+ {
+  "asset": "f599daecf7b02.ppt",
+  "path": "大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第8章 中断与定时计数技术.ppt",
+  "size": 1156608,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第8章 中断与定时计数技术.ppt"
+ },
+ {
+  "asset": "f5a0d99d3c6d8.png",
+  "path": "数理基础课\\电磁场理论\\往年\\extracted\\2024电磁场 (1)_p2_img1.png",
+  "size": 1804172,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\往年\\extracted\\2024电磁场 (1)_p2_img1.png"
+ },
+ {
+  "asset": "f5a22d4648331.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\02-03-bits-ints.pdf",
+  "size": 3203459,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\02-03-bits-ints.pdf"
+ },
+ {
+  "asset": "f5a710618eb6d.pptx",
+  "path": "数理基础课\\电磁场理论\\PPT\\7电磁场理论（第三章 ）2023.pptx",
+  "size": 5719112,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\PPT\\7电磁场理论（第三章 ）2023.pptx"
+ },
+ {
+  "asset": "f5b408fda7ba0.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\integration.html",
+  "size": 1506553,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\integration.html"
+ },
+ {
+  "asset": "f5b60173ce635.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\mamba.html",
+  "size": 1067678,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\mamba.html"
+ },
+ {
+  "asset": "f5c6d5ef986f0.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-probability-statistics\\mdl-exponential-family.html",
+  "size": 1255810,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-probability-statistics\\mdl-exponential-family.html"
+ },
+ {
+  "asset": "f5e0075877db1.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-classification\\classification.html",
+  "size": 1550706,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-classification\\classification.html"
+ },
+ {
+  "asset": "f5e0d77ce5169.mp4",
+  "path": "大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\SmartCar 功能测试.mp4",
+  "size": 337340874,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\SmartCar 功能测试.mp4"
+ },
+ {
+  "asset": "f5ec82bf16332.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第3章 进程同步与通信1.pdf",
+  "size": 2315046,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第3章 进程同步与通信1.pdf"
+ },
+ {
+  "asset": "f5fce54eea923.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\16-vm-details.pdf",
+  "size": 1367242,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\16-vm-details.pdf"
+ },
+ {
+  "asset": "f60aad5690cf0.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第1章A 操作系统基础知识.pdf",
+  "size": 2565433,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第1章A 操作系统基础知识.pdf"
+ },
+ {
+  "asset": "f611ef6c2d258.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\12-scan.pdf",
+  "size": 1578583,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\12-scan.pdf"
+ },
+ {
+  "asset": "f619028b68e69.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_generative-adversarial-networks\\relativistic.html",
+  "size": 1165977,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_generative-adversarial-networks\\relativistic.html"
+ },
+ {
+  "asset": "f61c975cd59c7.zip",
+  "path": "数理基础课\\高等数学\\高数A上-期末.zip",
+  "size": 39990677,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\高等数学\\高数A上-期末.zip"
+ },
+ {
+  "asset": "f629df471ed1c.pdf",
+  "path": "数理基础课\\电磁场理论\\往年\\2024电磁场 (1).pdf",
+  "size": 6665664,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\往年\\2024电磁场 (1).pdf"
+ },
+ {
+  "asset": "f62de2623b21a.zip",
+  "path": "大三上学期\\通信原理\\02 往年试卷\\通信原理17-21年期末试卷.zip",
+  "size": 8676803,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\02 往年试卷\\通信原理17-21年期末试卷.zip"
+ },
+ {
+  "asset": "f6376f5674d56.pdf",
+  "path": "数理基础课\\线性代数\\PPT\\线性代数 (7).pdf",
+  "size": 8500095,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\线性代数\\PPT\\线性代数 (7).pdf"
+ },
+ {
+  "asset": "f63b1d7223289.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\19-gpu-in-pc-architecture.pdf",
+  "size": 1892509,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\19-gpu-in-pc-architecture.pdf"
+ },
+ {
+  "asset": "f644aa13657ca.png",
+  "path": "数理基础课\\电磁场理论\\往年\\extracted\\2024电磁场 (1)_p1_img1.png",
+  "size": 1804172,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\往年\\extracted\\2024电磁场 (1)_p1_img1.png"
+ },
+ {
+  "asset": "f64b2dc71d297.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_convolutional-modern\\convnext.html",
+  "size": 1157993,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_convolutional-modern\\convnext.html"
+ },
+ {
+  "asset": "f654c234eb0f1.pdf",
+  "path": "大二下学期\\信号与系统\\信号与系统 第二版 (艾伦V.奥本海姆) (Z-Library).pdf",
+  "size": 32327277,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\信号与系统\\信号与系统 第二版 (艾伦V.奥本海姆) (Z-Library).pdf"
+ },
+ {
+  "asset": "f65bb150f7a15.png",
+  "path": "数理基础课\\电磁场理论\\往年\\extracted\\2024电磁场 (1)_p1_img5.png",
+  "size": 1800379,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\往年\\extracted\\2024电磁场 (1)_p1_img5.png"
+ },
+ {
+  "asset": "f672ee0a17527.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter1\\dive-into-llm.pdf",
+  "size": 11474667,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter1\\dive-into-llm.pdf"
+ },
+ {
+  "asset": "f69f76dfda474.pdf",
+  "path": "大三上学期\\信息论\\信息论 基础理论与应用 第4版 (傅祖芸) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+  "size": 133935614,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\信息论\\信息论 基础理论与应用 第4版 (傅祖芸) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+ },
+ {
+  "asset": "f6a32ddb6721b.rar",
+  "path": "大三上学期\\信息论\\2026.rar",
+  "size": 43763365,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\信息论\\2026.rar"
+ },
+ {
+  "asset": "f6a3b92ca9025.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-regression\\weight-decay.html",
+  "size": 1189206,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-regression\\weight-decay.html"
+ },
+ {
+  "asset": "f6bb7d3ebc2d3.pdf",
+  "path": "大二下学期\\微机原理\\微机接口OK.pdf",
+  "size": 7725324,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\微机接口OK.pdf"
+ },
+ {
+  "asset": "f6cfd053f5798.pptx",
+  "path": "大三上学期\\信息论\\2026\\5信息论基础.pptx",
+  "size": 2514889,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\信息论\\2026\\5信息论基础.pptx"
+ },
+ {
+  "asset": "f6e6c8c6973a7.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-optimization\\mdl-stochastic-gradient-methods.html",
+  "size": 1253165,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-optimization\\mdl-stochastic-gradient-methods.html"
+ },
+ {
+  "asset": "f6ec00b7fa142.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\09_p_analysis.pdf",
+  "size": 10804692,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\09_p_analysis.pdf"
+ },
+ {
+  "asset": "f6ecc98b8fad9.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\06-machine-data.pdf",
+  "size": 2070848,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\06-machine-data.pdf"
+ },
+ {
+  "asset": "f6f106f1e71df.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第5章A 进程同步机制.pdf",
+  "size": 4318878,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第5章A 进程同步机制.pdf"
+ },
+ {
+  "asset": "f6fd1a9b90299.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\20_heterogeneity.pdf",
+  "size": 9337837,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\20_heterogeneity.pdf"
+ },
+ {
+  "asset": "f6fe89a94f93c.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_convolutional-neural-networks\\lenet.html",
+  "size": 1287617,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_convolutional-neural-networks\\lenet.html"
+ },
+ {
+  "asset": "f6ffd378f0448.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\gpus-devices-memory.html",
+  "size": 1193590,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\gpus-devices-memory.html"
+ },
+ {
+  "asset": "f7099776bc722.pdf",
+  "path": "大三上学期\\通信原理\\01 课程课件\\12-第12章 正交编码 - 副本.pdf",
+  "size": 4188104,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\01 课程课件\\12-第12章 正交编码 - 副本.pdf"
+ },
+ {
+  "asset": "f70b2ffafbba0.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第8章 文件系统.pdf",
+  "size": 4519023,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第8章 文件系统.pdf"
+ },
+ {
+  "asset": "f714e79f0db03.pdf",
+  "path": "跨专业选修参考\\大数据分析与处理_桂志鹏\\11.轨迹数据管理与分析-向隆刚-2026.pdf",
+  "size": 30424015,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\大数据分析与处理_桂志鹏\\11.轨迹数据管理与分析-向隆刚-2026.pdf"
+ },
+ {
+  "asset": "f7240a9b04cb8.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第4章 调度与死锁1.pdf",
+  "size": 1841450,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第4章 调度与死锁1.pdf"
+ },
+ {
+  "asset": "f7283f9aaa0d3.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\lstm.html",
+  "size": 1205979,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\lstm.html"
+ },
+ {
+  "asset": "f72b02bd13aab.ppt",
+  "path": "大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第1章 微型计算机的基础知识.ppt",
+  "size": 1058304,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第1章 微型计算机的基础知识.ppt"
+ },
+ {
+  "asset": "f72b2a192b3cc.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\utils.html",
+  "size": 2113360,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\utils.html"
+ },
+ {
+  "asset": "f72e7010dc259.ppt",
+  "path": "大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第9章 串行通信和可编程串行通信接口芯片8251.ppt",
+  "size": 1104384,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第9章 串行通信和可编程串行通信接口芯片8251.ppt"
+ },
+ {
+  "asset": "f72fb176673b3.pptx",
+  "path": "大三上学期\\信息论\\2026\\6信息论基础.pptx",
+  "size": 2100106,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\信息论\\2026\\6信息论基础.pptx"
+ },
+ {
+  "asset": "f7302d061bfdc.pdf",
+  "path": "跨专业选修参考\\模式识别_王玲玲\\模式识别 第5讲 人脸识别.pdf",
+  "size": 1859141,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\模式识别_王玲玲\\模式识别 第5讲 人脸识别.pdf"
+ },
+ {
+  "asset": "f737a58ea46a5.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter2\\dive-into-prompting.pdf",
+  "size": 8852639,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter2\\dive-into-prompting.pdf"
+ },
+ {
+  "asset": "f73f7a87b104b.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\model-serving.html",
+  "size": 2266068,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\model-serving.html"
+ },
+ {
+  "asset": "f74669f3512cd.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-information-theory\\mdl-scores.html",
+  "size": 1473295,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-information-theory\\mdl-scores.html"
+ },
+ {
+  "asset": "f748c36061b97.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\1.1_2_操作系统的特征.pdf",
+  "size": 1321983,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\1.1_2_操作系统的特征.pdf"
+ },
+ {
+  "asset": "f75458df5d423.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_multilayer-perceptrons\\mlp.html",
+  "size": 1065889,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_multilayer-perceptrons\\mlp.html"
+ },
+ {
+  "asset": "f75905ea75665.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_generative-adversarial-networks\\convergence.html",
+  "size": 1415035,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_generative-adversarial-networks\\convergence.html"
+ },
+ {
+  "asset": "f76dc91c598cb.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\20_specialization_csd.pdf",
+  "size": 1194242,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\20_specialization_csd.pdf"
+ },
+ {
+  "asset": "f78591764c578.pdf",
+  "path": "大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\器件数据手册\\SmartCar-器件datasheet\\STM32 F103.pdf",
+  "size": 1107577,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\器件数据手册\\SmartCar-器件datasheet\\STM32 F103.pdf"
+ },
+ {
+  "asset": "f78e717cc177d.pdf",
+  "path": "数理基础课\\线性代数\\PPT\\线性代数 (4).pdf",
+  "size": 2814006,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\线性代数\\PPT\\线性代数 (4).pdf"
+ },
+ {
+  "asset": "f794725c72854.rar",
+  "path": "大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\器件数据手册\\SmartCar-器件datasheet\\SmartCar-datasheet.rar",
+  "size": 4967189,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\器件数据手册\\SmartCar-器件datasheet\\SmartCar-datasheet.rar"
+ },
+ {
+  "asset": "f7a14330d6369.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\hosted-notebooks.html",
+  "size": 2283127,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\hosted-notebooks.html"
+ },
+ {
+  "asset": "f7abf67ad01c3.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第2章 进程与线程.pdf",
+  "size": 2449150,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第2章 进程与线程.pdf"
+ },
+ {
+  "asset": "f7c0fc13fd89d.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第8章 文件管理1.pdf",
+  "size": 2231345,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第8章 文件管理1.pdf"
+ },
+ {
+  "asset": "f7c7ead811eeb.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\discrete-diffusion.html",
+  "size": 1323163,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\discrete-diffusion.html"
+ },
+ {
+  "asset": "f7d23bd4f935f.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\10-processor-isa.pdf",
+  "size": 2643850,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\10-processor-isa.pdf"
+ },
+ {
+  "asset": "f7d5deca3070d.zip",
+  "path": "数理基础课\\高等数学\\高数A下.zip",
+  "size": 37302551,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\高等数学\\高数A下.zip"
+ },
+ {
+  "asset": "f7dd2c47d3da5.pptx",
+  "path": "大三上学期\\信息论\\2026\\1信息论基础.pptx",
+  "size": 18167663,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\信息论\\2026\\1信息论基础.pptx"
+ },
+ {
+  "asset": "f7e54054470a6.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第9章A 设备管理.pdf",
+  "size": 2481636,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第9章A 设备管理.pdf"
+ },
+ {
+  "asset": "f7ed908da3f0f.pdf",
+  "path": "跨专业选修参考\\模式识别_王玲玲\\模式识别 第6讲 时间序列预测.pdf",
+  "size": 2174563,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\模式识别_王玲玲\\模式识别 第6讲 时间序列预测.pdf"
+ },
+ {
+  "asset": "f7f032898ddcb.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第8章A 文件系统.pdf",
+  "size": 3015732,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第8章A 文件系统.pdf"
+ },
+ {
+  "asset": "f7fc0eb1881e2.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-classification\\image-classification-dataset.html",
+  "size": 1421388,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-classification\\image-classification-dataset.html"
+ },
+ {
+  "asset": "f7fc2958d3c60.pdf",
+  "path": "大一下学期\\数据结构\\ppt\\第11章-查找算法.pdf",
+  "size": 3206674,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一下学期\\数据结构\\ppt\\第11章-查找算法.pdf"
+ },
+ {
+  "asset": "f80252f42af79.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\09-程序的机器级表示.V(Apr.22).pdf",
+  "size": 3949537,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\09-程序的机器级表示.V(Apr.22).pdf"
+ },
+ {
+  "asset": "f807f2cba3550.pdf",
+  "path": "大一下学期\\数据结构\\ppt\\第5章-排序算法.pdf",
+  "size": 3255743,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一下学期\\数据结构\\ppt\\第5章-排序算法.pdf"
+ },
+ {
+  "asset": "f80e4226aad31.pdf",
+  "path": "数理基础课\\电磁场理论\\往年\\2023电磁场 (1).pdf",
+  "size": 3519553,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\往年\\2023电磁场 (1).pdf"
+ },
+ {
+  "asset": "f81318ef500ce.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\11-链接2 (May.6).pdf",
+  "size": 2137031,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\11-链接2 (May.6).pdf"
+ },
+ {
+  "asset": "f831de11b2bf0.pdf",
+  "path": "跨专业选修参考\\模式识别_王玲玲\\模式识别 第4讲 目标检测.pdf",
+  "size": 3521607,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\模式识别_王玲玲\\模式识别 第4讲 目标检测.pdf"
+ },
+ {
+  "asset": "f8393d4363c5f.pdf",
+  "path": "大二上学期\\电子线路\\模拟电子技术基础（第五版）高清版- 清华大学电子学教研组编、童诗白、华成英.pdf",
+  "size": 61870775,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二上学期\\电子线路\\模拟电子技术基础（第五版）高清版- 清华大学电子学教研组编、童诗白、华成英.pdf"
+ },
+ {
+  "asset": "f83bdf453455e.pdf",
+  "path": "大三上学期\\微处理器\\PPT\\8.9微处理器与系统设计(第八九章 单片机系统扩展）202609.pdf",
+  "size": 2026053,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\微处理器\\PPT\\8.9微处理器与系统设计(第八九章 单片机系统扩展）202609.pdf"
+ },
+ {
+  "asset": "f846ab5dfc5d4.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_exams\\ECE408-F16-exam2-solution.pdf",
+  "size": 1241358,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_exams\\ECE408-F16-exam2-solution.pdf"
+ },
+ {
+  "asset": "f86eb3eaf2a40.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter9\\GUIagent.pdf",
+  "size": 6713110,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter9\\GUIagent.pdf"
+ },
+ {
+  "asset": "f8710fefd6c77.pdf",
+  "path": "数理基础课\\线性代数\\PPT\\线性代数 (5).pdf",
+  "size": 2814707,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\线性代数\\PPT\\线性代数 (5).pdf"
+ },
+ {
+  "asset": "f879b0d15869c.pdf",
+  "path": "大二下学期\\信号与系统\\信号与系统-总PPT (1).pdf",
+  "size": 12748620,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\信号与系统\\信号与系统-总PPT (1).pdf"
+ },
+ {
+  "asset": "f8878039362f8.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\04_Compilers_and_AI_Compilers\\downloads\\cs143_lectures\\lecture08.pdf",
+  "size": 1082924,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\04_Compilers_and_AI_Compilers\\downloads\\cs143_lectures\\lecture08.pdf"
+ },
+ {
+  "asset": "f8b0572bf2b8d.pdf",
+  "path": "大一下学期\\数据结构\\ppt\\第9章-树与二叉树.pdf",
+  "size": 3380288,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一下学期\\数据结构\\ppt\\第9章-树与二叉树.pdf"
+ },
+ {
+  "asset": "f8c882932787d.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\Lecture07_zTrans_2026.pdf",
+  "size": 2805689,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\Lecture07_zTrans_2026.pdf"
+ },
+ {
+  "asset": "f8dae8219be1c.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第7章 设备管理1.pdf",
+  "size": 1800367,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第7章 设备管理1.pdf"
+ },
+ {
+  "asset": "f8dc95907b850.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\Lecture02_DTSig_2026.pdf",
+  "size": 16905339,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\Lecture02_DTSig_2026.pdf"
+ },
+ {
+  "asset": "f8e0366edfcdb.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-optimization\\mdl-gradient-based-optimization.html",
+  "size": 1271103,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-optimization\\mdl-gradient-based-optimization.html"
+ },
+ {
+  "asset": "f8f9c6a81c28f.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\hybrids.html",
+  "size": 1528523,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\hybrids.html"
+ },
+ {
+  "asset": "f90a77728725f.ppt",
+  "path": "大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第6章 存储器接口.ppt",
+  "size": 1403904,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第6章 存储器接口.ppt"
+ },
+ {
+  "asset": "f9199b98b53b8.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第1章 操作系统概论.pdf",
+  "size": 2602164,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第1章 操作系统概论.pdf"
+ },
+ {
+  "asset": "f9265390a2d74.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\07-machine-procedures.pdf",
+  "size": 2803724,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\07-machine-procedures.pdf"
+ },
+ {
+  "asset": "f92d131f3a990.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\Lecture12_Struct_2026.pdf",
+  "size": 5474393,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\Lecture12_Struct_2026.pdf"
+ },
+ {
+  "asset": "f942304510a3d.pdf",
+  "path": "跨专业选修参考\\模式识别_王玲玲\\模式识别 第3讲 语音识别.pdf",
+  "size": 5158727,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\模式识别_王玲玲\\模式识别 第3讲 语音识别.pdf"
+ },
+ {
+  "asset": "f95248ae4b88b.pdf",
+  "path": "大一下学期\\数字系统基础\\数字电子技术基础 第6版（已扫描）.pdf",
+  "size": 76069937,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一下学期\\数字系统基础\\数字电子技术基础 第6版（已扫描）.pdf"
+ },
+ {
+  "asset": "f95a98717e09d.pdf",
+  "path": "大三上学期\\通信原理\\01 课程课件\\第六章 数字基带传输 - 副本.pdf",
+  "size": 5220130,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\01 课程课件\\第六章 数字基带传输 - 副本.pdf"
+ },
+ {
+  "asset": "f961d5c7827b0.pdf",
+  "path": "跨专业选修参考\\模式识别_王玲玲\\模式识别 第2讲 图像识别.pdf",
+  "size": 7491531,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\模式识别_王玲玲\\模式识别 第2讲 图像识别.pdf"
+ },
+ {
+  "asset": "f96d99ebae7e8.zip",
+  "path": "数理基础课\\线性代数\\线性代数试题.zip",
+  "size": 7827995,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\线性代数\\线性代数试题.zip"
+ },
+ {
+  "asset": "f97c2b788b588.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\revision_exam1.pdf",
+  "size": 1279969,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\revision_exam1.pdf"
+ },
+ {
+  "asset": "f98125904113c.pdf",
+  "path": "大二上学期\\电子线路\\电子技术基础 模拟部分 第6版_康华光主编；陈大钦，张林副主编_北京：高等教育出版社 (20221022已删除密码且可进行文字查找).pdf",
+  "size": 187728987,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二上学期\\电子线路\\电子技术基础 模拟部分 第6版_康华光主编；陈大钦，张林副主编_北京：高等教育出版社 (20221022已删除密码且可进行文字查找).pdf"
+ },
+ {
+  "asset": "f98882e1116b9.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\08-machine-data (1).pdf",
+  "size": 1389838,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\08-machine-data (1).pdf"
+ },
+ {
+  "asset": "f98ccef66c7ef.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-optimization\\mdl-curvature-methods.html",
+  "size": 1296994,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-optimization\\mdl-curvature-methods.html"
+ },
+ {
+  "asset": "f9a503c0dd4af.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\Lecture11_FIR_2026.pdf",
+  "size": 7637985,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\Lecture11_FIR_2026.pdf"
+ },
+ {
+  "asset": "f9c3ac606fb19.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\parameters-state-memory.html",
+  "size": 2339588,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\parameters-state-memory.html"
+ },
+ {
+  "asset": "f9eb7e0f567df.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_multilayer-perceptrons\\dropout.html",
+  "size": 1066754,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_multilayer-perceptrons\\dropout.html"
+ },
+ {
+  "asset": "f9f9668200919.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第4章A 进程线程调度.pdf",
+  "size": 2332414,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第4章A 进程线程调度.pdf"
+ },
+ {
+  "asset": "fa007eb283961.pdf",
+  "path": "跨专业选修参考\\大数据分析与处理_桂志鹏\\2 回归分析-2026.pdf",
+  "size": 3062622,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\大数据分析与处理_桂志鹏\\2 回归分析-2026.pdf"
+ },
+ {
+  "asset": "fa05ea74c57da.png",
+  "path": "数理基础课\\电磁场理论\\往年\\extracted\\2023电磁场 (1)_p2_img1.png",
+  "size": 1143607,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\往年\\extracted\\2023电磁场 (1)_p2_img1.png"
+ },
+ {
+  "asset": "fa0d307f15e3b.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\08-程序的机器级表示.IV(Apr.15).pdf",
+  "size": 1816852,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\08-程序的机器级表示.IV(Apr.15).pdf"
+ },
+ {
+  "asset": "fa119002728ca.zip",
+  "path": "数理基础课\\高等数学\\高数B上.zip",
+  "size": 21453369,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\高等数学\\高数B上.zip"
+ },
+ {
+  "asset": "fa1dd96409f15.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-information-theory\\mdl-test-functions-transport.html",
+  "size": 1476169,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-information-theory\\mdl-test-functions-transport.html"
+ },
+ {
+  "asset": "fa1f4695b7175.pdf",
+  "path": "大三上学期\\通信原理\\01 课程课件\\第十一章 差错控制编码.pdf",
+  "size": 10978066,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\01 课程课件\\第十一章 差错控制编码.pdf"
+ },
+ {
+  "asset": "fa2a7fe0791a3.svg",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_diffusion-models\\denoising-denoising-sampling-with-a-score-1-jax-1.svg",
+  "size": 2154299,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_diffusion-models\\denoising-denoising-sampling-with-a-score-1-jax-1.svg"
+ },
+ {
+  "asset": "fa2d50c279a85.js",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\assets\\mathjax\\tex-svg-full.js",
+  "size": 2275113,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\assets\\mathjax\\tex-svg-full.js"
+ },
+ {
+  "asset": "fa3957b437aa7.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\hardware.html",
+  "size": 2004404,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\hardware.html"
+ },
+ {
+  "asset": "fa3d71857ba3d.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-probability-statistics\\mdl-concentration-generalization.html",
+  "size": 1207103,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-probability-statistics\\mdl-concentration-generalization.html"
+ },
+ {
+  "asset": "fa45aeddca022.zip",
+  "path": "数理基础课\\数学物理方法\\数学物理方法期末试卷重整理 by wweiyi.zip",
+  "size": 4148414,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\数学物理方法\\数学物理方法期末试卷重整理 by wweiyi.zip"
+ },
+ {
+  "asset": "fa4bd4889f2a6.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\01-overview.pdf",
+  "size": 1174949,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\English_Version\\01-overview.pdf"
+ },
+ {
+  "asset": "fa50066f0d193.mp4",
+  "path": "大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\SmartCar 安装指导.mp4",
+  "size": 91469539,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\SmartCar 安装指导.mp4"
+ },
+ {
+  "asset": "fa5ea1812ad87.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-classification\\softmax-regression-scratch.html",
+  "size": 1322663,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-classification\\softmax-regression-scratch.html"
+ },
+ {
+  "asset": "fa63364f2978f.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-calculus\\mdl-matrix-calculus-autodiff.html",
+  "size": 1925756,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-calculus\\mdl-matrix-calculus-autodiff.html"
+ },
+ {
+  "asset": "fa8a7474b0383.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\23-parallel_deep_learning_model_pipeline_parallel.pdf",
+  "size": 5448035,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\23-parallel_deep_learning_model_pipeline_parallel.pdf"
+ },
+ {
+  "asset": "fa91d4a9a169e.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\latent-diffusion.html",
+  "size": 1087693,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\latent-diffusion.html"
+ },
+ {
+  "asset": "fa93b0db28974.pptx",
+  "path": "数理基础课\\电磁场理论\\PPT\\3电磁场理论（第一章 “三度”）2023-2.pptx",
+  "size": 2340408,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\PPT\\3电磁场理论（第一章 “三度”）2023-2.pptx"
+ },
+ {
+  "asset": "fa9d281ca825a.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\3.1_1_内存的基础知识.pdf",
+  "size": 1338633,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\3.1_1_内存的基础知识.pdf"
+ },
+ {
+  "asset": "faa92595c75ca.pptx",
+  "path": "大三上学期\\信息论\\2026\\2信息论基础.pptx",
+  "size": 3345122,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\信息论\\2026\\2信息论基础.pptx"
+ },
+ {
+  "asset": "faaab9a8754d0.pdf",
+  "path": "大三上学期\\通信原理\\01 课程课件\\通信原理_总结 (1).pdf",
+  "size": 8053190,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\01 课程课件\\通信原理_总结 (1).pdf"
+ },
+ {
+  "asset": "faabc9b35ee12.pdf",
+  "path": "大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\SmartCar实验手册-SmartCar创新设计实践V1.2版 202008.pdf",
+  "size": 9205947,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\SmartCar实验手册-SmartCar创新设计实践V1.2版 202008.pdf"
+ },
+ {
+  "asset": "fab8fb57c2883.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-probability-statistics\\mdl-generalization-bounds.html",
+  "size": 1221604,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-probability-statistics\\mdl-generalization-bounds.html"
+ },
+ {
+  "asset": "fac089979de78.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\ssm.html",
+  "size": 1253965,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\ssm.html"
+ },
+ {
+  "asset": "fac24e787ac5e.pdf",
+  "path": "大二下学期\\信号与系统\\信号与系统引论 (1).pdf",
+  "size": 18352593,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\信号与系统\\信号与系统引论 (1).pdf"
+ },
+ {
+  "asset": "fad1e222fd194.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\01-introduction.pdf",
+  "size": 2577109,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\01-introduction.pdf"
+ },
+ {
+  "asset": "fad85f167d5e5.pdf",
+  "path": "数理基础课\\电磁场理论\\往年\\25电磁场(1).pdf",
+  "size": 1852875,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\往年\\25电磁场(1).pdf"
+ },
+ {
+  "asset": "fad8b9ad02bb9.pdf",
+  "path": "大三上学期\\微处理器\\PPT\\4微处理器与系统设计(第四章 单片机程序设计）202609.pdf",
+  "size": 1274948,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\微处理器\\PPT\\4微处理器与系统设计(第四章 单片机程序设计）202609.pdf"
+ },
+ {
+  "asset": "fadbf7976f9e7.pptx",
+  "path": "大三上学期\\信息论\\2026\\7信息论基础.pptx",
+  "size": 4765916,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\信息论\\2026\\7信息论基础.pptx"
+ },
+ {
+  "asset": "fb0006fbcefa4.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter10\\dive-into-safety.pdf",
+  "size": 8058251,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter10\\dive-into-safety.pdf"
+ },
+ {
+  "asset": "fb0c0b0c61d35.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\03_basicarch.pdf",
+  "size": 9789440,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\03_basicarch.pdf"
+ },
+ {
+  "asset": "fb11951bbbc30.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\encoders-decoders.html",
+  "size": 1651759,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\encoders-decoders.html"
+ },
+ {
+  "asset": "fb13589fb0a58.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第5章 存储器管理.pdf",
+  "size": 3135169,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\刘华俊PPT\\第5章 存储器管理.pdf"
+ },
+ {
+  "asset": "fb1c40dcb77b0.zip",
+  "path": "数理基础课\\大学物理\\大物实验报告(开源).zip",
+  "size": 94281036,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\大学物理\\大物实验报告(开源).zip"
+ },
+ {
+  "asset": "fb22c0c829a8b.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_computational-performance\\compilation.html",
+  "size": 1049186,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_computational-performance\\compilation.html"
+ },
+ {
+  "asset": "fb23ec2fb107c.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第9章 设备管理.pdf",
+  "size": 2625326,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第9章 设备管理.pdf"
+ },
+ {
+  "asset": "fb28ebff80228.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-calculus\\mdl-expectation-gradients.html",
+  "size": 1592257,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-calculus\\mdl-expectation-gradients.html"
+ },
+ {
+  "asset": "fb2cb97a9f975.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\02-cuda-introduction.pdf",
+  "size": 1437114,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\02-cuda-introduction.pdf"
+ },
+ {
+  "asset": "fb2cf3f5ca937.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\cloud-instances.html",
+  "size": 2279126,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\cloud-instances.html"
+ },
+ {
+  "asset": "fb32cf94fe941.zip",
+  "path": "数理基础课\\大学物理\\大物A上.zip",
+  "size": 35672066,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\大学物理\\大物A上.zip"
+ },
+ {
+  "asset": "fb3eace302624.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\software-ecosystem.html",
+  "size": 2561519,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\software-ecosystem.html"
+ },
+ {
+  "asset": "fb593f5453755.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-dynamics\\mdl-neural-odes.html",
+  "size": 1172174,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-dynamics\\mdl-neural-odes.html"
+ },
+ {
+  "asset": "fb5e2440ebe68.png",
+  "path": "数理基础课\\电磁场理论\\往年\\extracted\\2024电磁场 (1)_p2_img5.png",
+  "size": 1800379,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\往年\\extracted\\2024电磁场 (1)_p2_img5.png"
+ },
+ {
+  "asset": "fb6f4471db847.ppt",
+  "path": "大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第10章 模数和数模转换接口.ppt",
+  "size": 1640448,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第10章 模数和数模转换接口.ppt"
+ },
+ {
+  "asset": "fb732b29c978a.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\15-sparse-matrix-part2.pdf",
+  "size": 1318600,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\15-sparse-matrix-part2.pdf"
+ },
+ {
+  "asset": "fb83410a70c74.pdf",
+  "path": "大三上学期\\微处理器\\PPT\\3微处理器与系统设计(第三章51单片机的指令系统）202609.pdf",
+  "size": 1769013,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\微处理器\\PPT\\3微处理器与系统设计(第三章51单片机的指令系统）202609.pdf"
+ },
+ {
+  "asset": "fb83f65c4daf7.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第2章A 操作系统的运行环境和运行机制.pdf",
+  "size": 2216266,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第2章A 操作系统的运行环境和运行机制.pdf"
+ },
+ {
+  "asset": "fb8625dd5064d.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_attention\\windowed-linear-attention.html",
+  "size": 1242964,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_attention\\windowed-linear-attention.html"
+ },
+ {
+  "asset": "fb879ada20b75.svg",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_mdl-dynamics\\mdl-flow-matching-transport-score-matching-diffusion-flow-cfm-panels-pytorch-1.svg",
+  "size": 1125806,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_mdl-dynamics\\mdl-flow-matching-transport-score-matching-diffusion-flow-cfm-panels-pytorch-1.svg"
+ },
+ {
+  "asset": "fb8f231ce2e35.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter6\\dive-Jailbreak.pdf",
+  "size": 8228913,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter6\\dive-Jailbreak.pdf"
+ },
+ {
+  "asset": "fba2dde26298c.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\seq2seq.html",
+  "size": 1433473,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\seq2seq.html"
+ },
+ {
+  "asset": "fbb74a97fa29d.pdf",
+  "path": "大一下学期\\数据结构\\ppt\\第2章1-C++编程基础.pdf",
+  "size": 3193455,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一下学期\\数据结构\\ppt\\第2章1-C++编程基础.pdf"
+ },
+ {
+  "asset": "fbb8590f3df82.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\few-step.html",
+  "size": 1369940,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\few-step.html"
+ },
+ {
+  "asset": "fbbcca8331784.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\21-tensor-operations.pdf",
+  "size": 1567053,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\21-tensor-operations.pdf"
+ },
+ {
+  "asset": "fbc7dd72769cc.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-classification\\softmax-regression.html",
+  "size": 1511257,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-classification\\softmax-regression.html"
+ },
+ {
+  "asset": "fbcef79c4f33a.pptx",
+  "path": "数理基础课\\电磁场理论\\PPT\\4电磁场理论（第二章 ）2023_1真空中麦克斯韦方程.pptx",
+  "size": 2744355,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\PPT\\4电磁场理论（第二章 ）2023_1真空中麦克斯韦方程.pptx"
+ },
+ {
+  "asset": "fbdf6af77602b.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\Lecture10_IIR_2026.pdf",
+  "size": 4825012,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\Lecture10_IIR_2026.pdf"
+ },
+ {
+  "asset": "fbe5e771a2c66.pdf",
+  "path": "大一下学期\\数据结构\\ppt\\第10章-图.pdf",
+  "size": 3024694,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一下学期\\数据结构\\ppt\\第10章-图.pdf"
+ },
+ {
+  "asset": "fbf025aa50d86.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_computational-performance\\fast-transformer.html",
+  "size": 1113864,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_computational-performance\\fast-transformer.html"
+ },
+ {
+  "asset": "fbfe56a647f5b.pdf",
+  "path": "跨专业选修参考\\大数据分析与处理_桂志鹏\\5 聚类分析-2026.pdf",
+  "size": 21516367,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\大数据分析与处理_桂志鹏\\5 聚类分析-2026.pdf"
+ },
+ {
+  "asset": "fbff3bc7e7e71.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\4.1_7_文件共享.pdf",
+  "size": 1345440,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\4.1_7_文件共享.pdf"
+ },
+ {
+  "asset": "fc08d2fcdbccf.docx",
+  "path": "大三上学期\\数字信号处理\\往年题原稿\\2024年数字信号处理期末试卷.docx",
+  "size": 1256612,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\往年题原稿\\2024年数字信号处理期末试卷.docx"
+ },
+ {
+  "asset": "fc09d2f209493.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\17_lockfree.pdf",
+  "size": 5674826,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\17_lockfree.pdf"
+ },
+ {
+  "asset": "fc2c648601628.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\10-链接 (Apr.29).pdf",
+  "size": 1614783,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\10-链接 (Apr.29).pdf"
+ },
+ {
+  "asset": "fc3d79fa610d4.pdf",
+  "path": "跨专业选修参考\\大数据分析与处理_桂志鹏\\8 空间社会网络分析_2026-秦昆.pdf",
+  "size": 12170018,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\大数据分析与处理_桂志鹏\\8 空间社会网络分析_2026-秦昆.pdf"
+ },
+ {
+  "asset": "fc4a2aa5c5511.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\3.2_2_请求分页管理方式.pdf",
+  "size": 1242134,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\王道考研PPT\\3.2_2_请求分页管理方式.pdf"
+ },
+ {
+  "asset": "fc4d70f9cdefc.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\Lecture08B_LTIFreqAnal_2026.pdf",
+  "size": 8866556,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\Lecture08B_LTIFreqAnal_2026.pdf"
+ },
+ {
+  "asset": "fc5353d93966f.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\18_transactionalmem.pdf",
+  "size": 15338526,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\18_transactionalmem.pdf"
+ },
+ {
+  "asset": "fc624f9195208.pdf",
+  "path": "大一下学期\\数字系统基础\\电子技术基础 数字部分 第六版 (康华光, 华中科技大学. 电子技术课程组) (z-lib.org).pdf",
+  "size": 133768557,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一下学期\\数字系统基础\\电子技术基础 数字部分 第六版 (康华光, 华中科技大学. 电子技术课程组) (z-lib.org).pdf"
+ },
+ {
+  "asset": "fc6740ef709d6.pdf",
+  "path": "大一上学期\\c++PPT\\数据结构与程序设计-4.程序流程控制.pdf",
+  "size": 2473828,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\c++PPT\\数据结构与程序设计-4.程序流程控制.pdf"
+ },
+ {
+  "asset": "fc676b46c22cb.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-probability-statistics\\mdl-joint-distributions.html",
+  "size": 1932324,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-probability-statistics\\mdl-joint-distributions.html"
+ },
+ {
+  "asset": "fc67d0e5c4fea.pdf",
+  "path": "大三上学期\\通信原理\\01 课程课件\\第十章 信源编码.pdf",
+  "size": 6593797,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\01 课程课件\\第十章 信源编码.pdf"
+ },
+ {
+  "asset": "fc789c744235a.pdf",
+  "path": "大三上学期\\通信原理\\01 课程课件\\第七章 数字带通传输 - 副本.pdf",
+  "size": 5119838,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\01 课程课件\\第七章 数字带通传输 - 副本.pdf"
+ },
+ {
+  "asset": "fca0c6a4b2b5f.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\22-alternatives-to-cuda.pdf",
+  "size": 1731370,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\02_Parallel_Computing_and_GPU_Kernels\\downloads\\ece408_slides\\22-alternatives-to-cuda.pdf"
+ },
+ {
+  "asset": "fca4777fce056.pdf",
+  "path": "大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\Lab：电机基础实验202008.pdf",
+  "size": 1168735,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\电工实验\\E302《工程训练（电子工程综合实践）》- 学生资料-2022年\\课件+演示视频+实验说明文档\\Lab：电机基础实验202008.pdf"
+ },
+ {
+  "asset": "fcaf4851f087e.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\saving-loading.html",
+  "size": 2387469,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\saving-loading.html"
+ },
+ {
+  "asset": "fcb8e9fbb9d2d.pdf",
+  "path": "大一下学期\\数据结构\\ppt\\第8章-数组与广义表.pdf",
+  "size": 1414463,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一下学期\\数据结构\\ppt\\第8章-数组与广义表.pdf"
+ },
+ {
+  "asset": "fcc7553edd247.svg",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_diffusion-models\\denoising-denoising-sampling-with-a-score-1-pytorch-1.svg",
+  "size": 2154622,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_diffusion-models\\denoising-denoising-sampling-with-a-score-1-pytorch-1.svg"
+ },
+ {
+  "asset": "fcdd8ac04d373.pdf",
+  "path": "跨专业选修参考\\大数据分析与处理_桂志鹏\\4 分类挖掘-2026.pdf",
+  "size": 3808384,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\大数据分析与处理_桂志鹏\\4 分类挖掘-2026.pdf"
+ },
+ {
+  "asset": "fcddd89ecc673.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\image-diffusion.html",
+  "size": 1484162,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_diffusion-models\\image-diffusion.html"
+ },
+ {
+  "asset": "fce97fa14d0e5.pdf",
+  "path": "大一下学期\\数据结构\\ppt\\第6章-线性表.pdf",
+  "size": 1886961,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一下学期\\数据结构\\ppt\\第6章-线性表.pdf"
+ },
+ {
+  "asset": "fce9fc187776c.svg",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_mdl-dynamics\\mdl-flow-matching-transport-score-matching-diffusion-flow-cfm-panels-jax-1.svg",
+  "size": 1125670,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_mdl-dynamics\\mdl-flow-matching-transport-score-matching-diffusion-flow-cfm-panels-jax-1.svg"
+ },
+ {
+  "asset": "fcebf34d91f4b.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\15_interconnects.pdf",
+  "size": 8634511,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\15_interconnects.pdf"
+ },
+ {
+  "asset": "fcecaf8def7a0.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\scaling-laws.html",
+  "size": 1089457,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\scaling-laws.html"
+ },
+ {
+  "asset": "fd00635204bb0.pptx",
+  "path": "大三上学期\\信息论\\2026\\8信息论基础.pptx",
+  "size": 3783161,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\信息论\\2026\\8信息论基础.pptx"
+ },
+ {
+  "asset": "fd007b5a633b3.zip",
+  "path": "大三上学期\\通信原理\\02 往年试卷\\2024年通信原理期末试卷.zip",
+  "size": 6895760,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\02 往年试卷\\2024年通信原理期末试卷.zip"
+ },
+ {
+  "asset": "fd026461bef44.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\moe.html",
+  "size": 1316947,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\moe.html"
+ },
+ {
+  "asset": "fd1b01ee80842.pdf",
+  "path": "大一下学期\\数字系统基础\\数电第二轮复习ppt（3days）\\24数电复习3.pdf",
+  "size": 2189760,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一下学期\\数字系统基础\\数电第二轮复习ppt（3days）\\24数电复习3.pdf"
+ },
+ {
+  "asset": "fd1e7720918bd.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\17-os-ecf.pdf",
+  "size": 1242404,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\17-os-ecf.pdf"
+ },
+ {
+  "asset": "fd216505d7b50.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-probability-statistics\\mdl-latent-em-elbo.html",
+  "size": 1097876,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-probability-statistics\\mdl-latent-em-elbo.html"
+ },
+ {
+  "asset": "fd556e09b19f6.pdf",
+  "path": "大三上学期\\通信原理\\02 往年试卷\\2025年数字信号处理期末试卷.pdf",
+  "size": 8360103,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\02 往年试卷\\2025年数字信号处理期末试卷.pdf"
+ },
+ {
+  "asset": "fd5fabf3eabed.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\15-vm-concepts.pdf",
+  "size": 1378299,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\15-vm-concepts.pdf"
+ },
+ {
+  "asset": "fd6ba21ce43fe.pdf",
+  "path": "WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第7章A 内存管理.pdf",
+  "size": 4268802,
+  "src": "D:\\Desktop\\new_learn\\WHU_Course_Materials\\09 操作系统A\\课件资源\\蔡朝晖PPT\\第7章A 内存管理.pdf"
+ },
+ {
+  "asset": "fd7ac35a34396.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\06-程序的机器级表示.II (Apr.1).pdf",
+  "size": 1865572,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\06-程序的机器级表示.II (Apr.1).pdf"
+ },
+ {
+  "asset": "fd806caf2f747.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\02-信息的表示和处理.pdf",
+  "size": 3712979,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\whu_csapp_slides\\02-信息的表示和处理.pdf"
+ },
+ {
+  "asset": "fd8fa995a6cf2.pptx",
+  "path": "数理基础课\\电磁场理论\\PPT\\6电磁场理论（第二章 ）2023_3边界条件.pptx",
+  "size": 1576537,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\PPT\\6电磁场理论（第二章 ）2023_3边界条件.pptx"
+ },
+ {
+  "asset": "fd96b41fca3d9.pdf",
+  "path": "跨专业选修参考\\大数据分析与处理_桂志鹏\\3 关联挖掘-2026.pdf",
+  "size": 4152037,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\大数据分析与处理_桂志鹏\\3 关联挖掘-2026.pdf"
+ },
+ {
+  "asset": "fd9ec5050bc7c.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\20_consistency.pdf",
+  "size": 2404774,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\20_consistency.pdf"
+ },
+ {
+  "asset": "fda10b40e6140.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-dynamics\\mdl-odes-solvers.html",
+  "size": 1314738,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-dynamics\\mdl-odes-solvers.html"
+ },
+ {
+  "asset": "fda828edda53e.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\numerics.html",
+  "size": 1971161,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\numerics.html"
+ },
+ {
+  "asset": "fdb391fdb10bd.png",
+  "path": "数理基础课\\电磁场理论\\往年\\extracted\\2024电磁场 (1)_p2_img4.png",
+  "size": 1143552,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\往年\\extracted\\2024电磁场 (1)_p2_img4.png"
+ },
+ {
+  "asset": "fdb4a589d2c13.pdf",
+  "path": "大二下学期\\微机原理\\刷题\\24-25电信微机原理与接口技术期末试卷.pdf",
+  "size": 2541379,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\刷题\\24-25电信微机原理与接口技术期末试卷.pdf"
+ },
+ {
+  "asset": "fdc291586f418.pdf",
+  "path": "数理基础课\\线性代数\\PPT\\线性代数 (6).pdf",
+  "size": 1637922,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\线性代数\\PPT\\线性代数 (6).pdf"
+ },
+ {
+  "asset": "fde52f937bd41.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\chapter_appendix-tools-for-deep-learning\\utils.html",
+  "size": 1049414,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\chapter_appendix-tools-for-deep-learning\\utils.html"
+ },
+ {
+  "asset": "fde90ab047476.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter11\\RLHF.pdf",
+  "size": 2128065,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter11\\RLHF.pdf"
+ },
+ {
+  "asset": "fdec1c47a891e.zip",
+  "path": "大三上学期\\数字信号处理\\往年题原稿\\2023年数字信号处理期末试卷.zip",
+  "size": 1673543,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\往年题原稿\\2023年数字信号处理期末试卷.zip"
+ },
+ {
+  "asset": "fdf3e8fed5b9f.ppt",
+  "path": "大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第5章 IO端口地址译码技术.ppt",
+  "size": 1407488,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第5章 IO端口地址译码技术.ppt"
+ },
+ {
+  "asset": "fdf4dd5622798.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-probability-statistics\\mdl-maximum-likelihood.html",
+  "size": 1193356,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-probability-statistics\\mdl-maximum-likelihood.html"
+ },
+ {
+  "asset": "fdfb4b643c62f.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\Lecture06_FFT_2026.pdf",
+  "size": 5929149,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\Lecture06_FFT_2026.pdf"
+ },
+ {
+  "asset": "fe02cadfbfc5b.pdf",
+  "path": "大三上学期\\微处理器\\PPT\\5微处理器与系统设计(第五章51单片机的中断系统）202609.pdf",
+  "size": 1321726,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\微处理器\\PPT\\5微处理器与系统设计(第五章51单片机的中断系统）202609.pdf"
+ },
+ {
+  "asset": "fe0fea6c9838a.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\07_progperf1.pdf",
+  "size": 1406355,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\07_progperf1.pdf"
+ },
+ {
+  "asset": "fe177d611dfbd.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_multilayer-perceptrons\\backprop.html",
+  "size": 1215065,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_multilayer-perceptrons\\backprop.html"
+ },
+ {
+  "asset": "fe1f2a0dc8ea8.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter4\\math.pdf",
+  "size": 4273337,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter4\\math.pdf"
+ },
+ {
+  "asset": "fe207c9dac342.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\14-processor-pipeline-implementation.pdf",
+  "size": 2902182,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\14-processor-pipeline-implementation.pdf"
+ },
+ {
+  "asset": "fe37011324abf.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\model-construction.html",
+  "size": 1737633,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\model-construction.html"
+ },
+ {
+  "asset": "fe4acde80fd68.pdf",
+  "path": "大三上学期\\数字信号处理\\digital-signal-processing.pdf",
+  "size": 5500937,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\digital-signal-processing.pdf"
+ },
+ {
+  "asset": "fe602ef5ca7f4.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-linear-algebra\\mdl-linear-maps.html",
+  "size": 1137743,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-linear-algebra\\mdl-linear-maps.html"
+ },
+ {
+  "asset": "fe89b77eafc73.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-dynamics\\mdl-numerical-solvers.html",
+  "size": 1125801,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-dynamics\\mdl-numerical-solvers.html"
+ },
+ {
+  "asset": "fe9578147f8fc.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-regression\\linear-regression-scratch.html",
+  "size": 1304438,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-regression\\linear-regression-scratch.html"
+ },
+ {
+  "asset": "fea32af936d6d.pdf",
+  "path": "数理基础课\\线性代数\\PPT\\线性代数 (3).pdf",
+  "size": 3111688,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\线性代数\\PPT\\线性代数 (3).pdf"
+ },
+ {
+  "asset": "fea9bb196c839.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\08_progperf2.pdf",
+  "size": 3642772,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\08_progperf2.pdf"
+ },
+ {
+  "asset": "feca6aacef022.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\02_ilp.pdf",
+  "size": 2204533,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\02_ilp.pdf"
+ },
+ {
+  "asset": "feda93c6168a3.svg",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_mdl-dynamics\\mdl-flow-matching-transport-score-matching-diffusion-flow-cfm-panels-tensorflow-1.svg",
+  "size": 1125748,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\outputs\\chapter_mdl-dynamics\\mdl-flow-matching-transport-score-matching-diffusion-flow-cfm-panels-tensorflow-1.svg"
+ },
+ {
+  "asset": "fee0b75761c63.ppt",
+  "path": "数理基础课\\电磁场理论\\PPT\\11电磁场理论（第七章）电波传播.ppt",
+  "size": 21774848,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\PPT\\11电磁场理论（第七章）电波传播.ppt"
+ },
+ {
+  "asset": "feee9d9170e06.pptx",
+  "path": "数理基础课\\电磁场理论\\PPT\\3电磁场理论（第一章 “三度”）2023_1.pptx",
+  "size": 2991670,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\PPT\\3电磁场理论（第一章 “三度”）2023_1.pptx"
+ },
+ {
+  "asset": "fef39197e48bd.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter5\\watermark.pdf",
+  "size": 3102193,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\dive-into-llms\\documents\\chapter5\\watermark.pdf"
+ },
+ {
+  "asset": "fef515e9ce7ff.ppt",
+  "path": "数理基础课\\电磁场理论\\PPT\\1电磁场理论（绪论）.ppt",
+  "size": 6320640,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\电磁场理论\\PPT\\1电磁场理论（绪论）.ppt"
+ },
+ {
+  "asset": "fef6453baccd5.pdf",
+  "path": "跨专业选修参考\\模式识别_王玲玲\\模式识别 第7讲 图像生成.pdf",
+  "size": 3286824,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\跨专业选修参考\\模式识别_王玲玲\\模式识别 第7讲 图像生成.pdf"
+ },
+ {
+  "asset": "fef7f35edc913.pdf",
+  "path": "大三上学期\\通信原理\\03 整理资料\\principle-of-communication.pdf",
+  "size": 4183474,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\03 整理资料\\principle-of-communication.pdf"
+ },
+ {
+  "asset": "fefbc12929df2.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\12-processor-sequential.pdf",
+  "size": 1897051,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\12-processor-sequential.pdf"
+ },
+ {
+  "asset": "ff0433a0d7cc7.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-optimization\\mdl-adaptive-stochastic-methods.html",
+  "size": 1500525,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-optimization\\mdl-adaptive-stochastic-methods.html"
+ },
+ {
+  "asset": "ff0cf2d7a5a50.pdf",
+  "path": "大三上学期\\通信原理\\01 课程课件\\第八章 新型数字调制.pdf",
+  "size": 4906008,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\01 课程课件\\第八章 新型数字调制.pdf"
+ },
+ {
+  "asset": "ff0d1b9ba656e.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\01-overview-class-rules.pdf",
+  "size": 5446363,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\01-overview-class-rules.pdf"
+ },
+ {
+  "asset": "ff18089179954.ppt",
+  "path": "大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第9章 串行通信和可编程串行通信接口芯片8251 [自动保存的].ppt",
+  "size": 1068544,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\茹国宝+微机原理PPT\\茹国宝+微机原理PPT\\第9章 串行通信和可编程串行通信接口芯片8251 [自动保存的].ppt"
+ },
+ {
+  "asset": "ff1a44d802fa4.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\15-os-ostep.pdf",
+  "size": 1744671,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\15-os-ostep.pdf"
+ },
+ {
+  "asset": "ff3675ae2d6f1.zip",
+  "path": "数理基础课\\大学物理\\大物A下.zip",
+  "size": 22824018,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\数理基础课\\大学物理\\大物A下.zip"
+ },
+ {
+  "asset": "ff3818832ce22.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\kv-cache.html",
+  "size": 1442024,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_transformers\\kv-cache.html"
+ },
+ {
+  "asset": "ff461fe3aa381.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\interactive-development.html",
+  "size": 2157089,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_appendix-tools-for-deep-learning\\interactive-development.html"
+ },
+ {
+  "asset": "ff49cf023f815.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\04_progmodels.pdf",
+  "size": 12440553,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\05_HPC_and_Collective_Communication\\downloads\\15-418_slides\\04_progmodels.pdf"
+ },
+ {
+  "asset": "ff4cb122cdc5c.png",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\cat-dog-train.png",
+  "size": 1418479,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\cat-dog-train.png"
+ },
+ {
+  "asset": "ff53646953de1.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\deltanet.html",
+  "size": 1304037,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_recurrent-modern\\deltanet.html"
+ },
+ {
+  "asset": "ff577b8f443b8.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-regression\\oo-design.html",
+  "size": 1270929,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_linear-regression\\oo-design.html"
+ },
+ {
+  "asset": "ff6b72e9cc97c.pdf",
+  "path": "大三上学期\\通信原理\\01 课程课件\\通信原理习题.pdf",
+  "size": 1052448,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\通信原理\\01 课程课件\\通信原理习题.pdf"
+ },
+ {
+  "asset": "ff70955b49681.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-optimization\\mdl-lagrangian-duality.html",
+  "size": 1336411,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-optimization\\mdl-lagrangian-duality.html"
+ },
+ {
+  "asset": "ff72dd760770c.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-linear-algebra\\mdl-geometry-linear-algebraic-ops.html",
+  "size": 1206406,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_mdl-linear-algebra\\mdl-geometry-linear-algebraic-ops.html"
+ },
+ {
+  "asset": "ff84242ef2d61.pdf",
+  "path": "大一上学期\\c++PPT\\数据结构与程序设计-2.计算机语言与C++入门.pdf",
+  "size": 2917432,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\c++PPT\\数据结构与程序设计-2.计算机语言与C++入门.pdf"
+ },
+ {
+  "asset": "ff939ca0dffee.pdf",
+  "path": "大三上学期\\数字信号处理\\PPT\\DSP_2026_总复习.pdf",
+  "size": 20803680,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\数字信号处理\\PPT\\DSP_2026_总复习.pdf"
+ },
+ {
+  "asset": "ffae1d1d2e1e3.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\03-machine-basics.pdf",
+  "size": 4337788,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\03-machine-basics.pdf"
+ },
+ {
+  "asset": "ffb20baa84666.pdf",
+  "path": "大一上学期\\c++PPT\\数据结构与程序设计-6.函数.pdf",
+  "size": 2830469,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大一上学期\\c++PPT\\数据结构与程序设计-6.函数.pdf"
+ },
+ {
+  "asset": "ffc116225064c.pdf",
+  "path": "大二下学期\\微机原理\\刷题\\23-24电信微机原理与接口技术期末试卷.pdf",
+  "size": 1065728,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\微机原理\\刷题\\23-24电信微机原理与接口技术期末试卷.pdf"
+ },
+ {
+  "asset": "ffcb06b4627a1.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_computational-performance\\multi-gpu-practice.html",
+  "size": 1365962,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_computational-performance\\multi-gpu-practice.html"
+ },
+ {
+  "asset": "ffcdc07eee1ed.pdf",
+  "path": "大三上学期\\微处理器\\PPT\\2微处理器与系统设计(第二章51单片机的结构和原理）202609.pdf",
+  "size": 3442911,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大三上学期\\微处理器\\PPT\\2微处理器与系统设计(第二章51单片机的结构和原理）202609.pdf"
+ },
+ {
+  "asset": "ffe160d249e8c.pdf",
+  "path": "大二下学期\\信号与系统\\题\\2023年信号与系统期末试卷.pdf",
+  "size": 2473200,
+  "src": "D:\\Desktop\\Desktop\\课内课程\\大二下学期\\信号与系统\\题\\2023年信号与系统期末试卷.pdf"
+ },
+ {
+  "asset": "ffe23578624cb.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\09-cache-memories.pdf",
+  "size": 4122908,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\09-cache-memories.pdf"
+ },
+ {
+  "asset": "ffe53a87f1d00.pdf",
+  "path": "High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\13-processor-pipeline-principle.pdf",
+  "size": 3422191,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\01_Computer_Systems_CSAPP\\downloads\\xjtu_ics_slides\\13-processor-pipeline-principle.pdf"
+ },
+ {
+  "asset": "ffebf34b19e6a.png",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\field-visual.png",
+  "size": 3156727,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\img\\field-visual.png"
+ },
+ {
+  "asset": "fff88b25a5908.html",
+  "path": "High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\init.html",
+  "size": 1547442,
+  "src": "D:\\Desktop\\new_learn\\High_Performance_AI_Systems_Roadmap\\03_Deep_Learning_Systems\\downloads\\d2l_html\\slides\\pytorch\\chapter_builders-guide\\init.html"
+ }
+]

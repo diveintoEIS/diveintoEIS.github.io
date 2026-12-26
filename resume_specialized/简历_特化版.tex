@@ -1,0 +1,149 @@
+% !TeX program = xelatex
+% 刘一玮 · 特化简历（嵌入式软件方向 · 一页版）
+% 编译：xelatex 简历_特化版.tex
+% 英文/数字：D:/Desktop/Fonts/Apple Garamond/AppleGaramond.ttf
+% 中文：STSong（系统宋体）
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=1.2cm,right=1.2cm,top=0.9cm,bottom=0.9cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{hidelinks,pdftitle={Liu Yiwei - Resume},pdfauthor={Liu Yiwei}}
+
+% ---------- 字体 ----------
+\setmainfont[Path=D:/Desktop/Fonts/Apple Garamond/,Extension=.ttf,
+  BoldFont=AppleGaramond,AutoFakeBold=1.8]{AppleGaramond}
+\newCJKfontfamily\heiti[Path=C:/Windows/Fonts/,Extension=.ttf,BoldFont=simhei,AutoFakeBold=1.0]{simhei}
+\setCJKmainfont[Path=C:/Windows/Fonts/,Extension=.ttf,
+  BoldFont=STSONG,AutoFakeBold=1.5]{STSONG}
+
+% ---------- 版式 ----------
+\definecolor{ink}{RGB}{0,0,0}
+\definecolor{muted}{RGB}{85,85,85}
+\definecolor{rule}{RGB}{205,205,205}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.1}
+\setlength{\emergencystretch}{2em}
+\pagestyle{empty}
+
+\newlength{\labelw}\setlength{\labelw}{1.8cm}
+\newlength{\gapw}\setlength{\gapw}{0.4cm}
+
+\newcommand{\cvtitle}[1]{{\fontsize{10}{12}\selectfont #1}}
+\newcommand{\cvhead}[2]{\noindent{\bfseries\heiti\fontsize{9.6}{11.6}\selectfont #1}\hfill{\color{muted}\fontsize{8.4}{11}\selectfont #2}\par}
+
+\newenvironment{cvsection}[1]{%
+  \par\vspace{0.3em}%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{\dimexpr\labelw+\gapw\relax}%
+    \setlength{\labelwidth}{\labelw}%
+    \setlength{\labelsep}{\gapw}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\listparindent}{0pt}%
+    \setlength{\topsep}{0pt}\setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{0pt}%
+  }%
+  \item[{\parbox[t]{\labelw}{\cvtitle{#1}}}]%
+  \ignorespaces
+}{%
+  \end{list}%
+}
+
+\setlist[enumerate]{leftmargin=1.4em,labelsep=0.3em,itemsep=0.2pt,topsep=0.6pt,parsep=0pt,partopsep=0pt,label=\arabic*.}
+
+\begin{document}
+\fontsize{9.1}{10.9}\selectfont
+
+% ================= 页眉 =================
+\noindent
+\begin{minipage}[b]{\linewidth}
+  {\bfseries\fontsize{20}{23}\selectfont 刘一玮}\hspace{0.45em}{\fontsize{13}{16}\selectfont Yiwei Liu}\par
+  \vspace{1pt}
+  {\color{muted}\fontsize{8.6}{11}\selectfont 求职方向：嵌入式软件 / 机器人与智能系统}\par
+  \vspace{1pt}
+  {\fontsize{8.8}{11}\selectfont\underline{\href{mailto:afterrainnn@outlook.com}{afterrainnn@outlook.com}}}\hfill{\fontsize{8.8}{11}\selectfont\href{https://github.com/afterRain-2005}{github.com/afterRain-2005}}\par
+\end{minipage}\par
+\vspace{0.22em}
+{\color{rule}\hrule height 0.5pt}
+\vspace{0.15em}
+
+% ================= 教育经历 =================
+\begin{cvsection}{教育经历}%
+  \noindent{\bfseries\fontsize{9.6}{11.6}\selectfont 武汉大学 · 电子信息学院 · 通信工程}\hfill{\color{muted}\fontsize{8.4}{10.6}\selectfont 2024 级 · 本科在读}\par
+  \noindent\hfill{\color{muted}\fontsize{8.4}{10.6}\selectfont GPA 3.88/4.00（前 10\%）}\par
+  \noindent\hfill{\color{muted}\fontsize{8.4}{10.6}\selectfont CET-6 523 分}\par
+\end{cvsection}
+
+% ================= 项目经历 =================
+\begin{cvsection}{项目经历}%
+  \cvhead{三相 SPWM 逆变电源（STM32F103ZET6）}{电源组训练项目}
+  \begin{enumerate}[label=\arabic*.]
+    \item 基于 FreeRTOS 设计，划分任务：SPWM 刷新（最高优先级）、ADC/RMS 计算、红外解码、菜单引擎、TFT 刷新、Flash 保存（最低）；TIM5 中断发送任务通知，队列传键值与保存请求，互斥量保护共享参数；采取抢占式调度、1 kHz tick，SPWM 任务周期执行。
+    \item 三相 SPWM 生成：TIM3 三通道输出约 50 kHz 载波（ARR=2240），TIM5 定时中断按「每基波周期 360 点」查表刷新占空比；三路在同一正弦表上取 0$^\circ$/120$^\circ$/240$^\circ$ 相位偏移，保证三相严格互差 120$^\circ$。
+    \item 调频与调压：频率由 ARR = 112 MHz/(360$\cdot$f) $-$ 1 实时重算，台阶数恒定使变频时波形不变形；通过调制比 Amp/100 缩放正弦幅度，线性调节输出基波幅值，预留约 9\% 裕量避免过调制。
+    \item 采样与测量：ADC1 四通道扫描 + DMA1 循环搬运，TIM3 每个 PWM 周期硬件触发转换，TIM5 中断内完成 RMS 计算；配合中值滤波、滑动平均与采样电阻（Rs=0.221 $\Omega$）及校准系数完成工程量纲换算。
+    \item 人机界面与参数管理：SSD1963 TFT 驱动 + 中英字库 + 开机画面；红外遥控解码 + 表驱动菜单引擎（名称/指针/小数位/范围/回调）；参数写入片内 Flash（510 KB 偏移）掉电保存，上电自动装载。
+  \end{enumerate}
+
+  \vspace{0.24em}
+  \cvhead{无源电流表设计（MSPM0G3507 / MSPM0G3519）}{湖北省大学生电子设计竞赛}
+  \begin{enumerate}[label=\arabic*.]
+    \item 互感器特性分析与选型：推导空载时励磁电流增大导致磁饱和、波形失真，重载时近似满足安匝平衡，据此确定测量时重载、取电时轻载的设计原则；手工绕制互感器。
+    \item 充/测切换电路：整流桥经 100 $\Omega$ 电阻与二极管给 1 mF/100 V 电容充电；NMOS 导通后采样电阻接入，二极管反偏使储能电容与测量支路隔离，实现取电与测量解耦。将 NMOS 放在低端（S 端接地），避免关断时高压窜入调理电路；采样端加 3V3/GND 双向二极管钳位。
+    \item 低功耗启动与电源管理：SY8303 同步 Buck 将电容高压降至 5 V，利用 EN 分压网络设置 1.2 V 启动 / 0.9 V 关断阈值；MCU 主频降至 2.25 MHz，在 STOP2/RUN 间切换，降低总功耗。
+    \item 采样与计量：MOS 导通后延时 400 ms 等待瞬态稳定，ADC+DMA 连续采集 10 个工频周期 $\times$ 40 点，DMA 搬运 0.2 s 期间 CPU 休眠；片内 OPA 配置程控增益放大弱小信号，12 位 ADC 采样覆盖电流动态范围。
+  \end{enumerate}
+
+  \vspace{0.24em}
+  \cvhead{基于 FPGA 与 MSPM0 的数字示波器（EP4CE6F17C8 + MSPM0G3519）}{仪器组训练项目}
+  \begin{enumerate}[label=\arabic*.]
+    \item 设计 TLV2462 与 OPA2365 三路调理电路、TLV3501 比较器、ADS805（12bit、20MSPS）与 TS12A4514 采样保持前端；
+    \item FPGA 侧用 Verilog 实现等精度频率计、20MHz 实时采样控制、200MHz PLL 驱动的 5ns 步进等效采样（200MSa/s）、1024 点双端口 RAM、边沿触发以及峰值、RMS、周期计算；
+    \item 定义 AA55 与 BB55 帧头加异或校验的 UART 协议；
+    \item MCU 侧用 GPIO 模拟 8080 时序驱动 SSD1963（800$\times$480），实现波形绘制、4$\times$4 键盘菜单和 AUTO 自动量程与时基算法。
+    \item 完成从模拟调理、FPGA 采集处理到 MCU 显示交互的全链路联调，测频范围 0.1Hz 至 1MHz，等效采样率 200MSa/s。
+  \end{enumerate}
+
+  \vspace{0.24em}
+  \cvhead{实时多音色音乐合成系统（高云 Tang Mega 60K FPGA）}{全国大学生嵌入式系统与芯片设计竞赛}
+  \begin{enumerate}[label=\arabic*.]
+    \item 设计 SS49E、ADG732 与板载 SAR ADC 的 32 路采集状态机，采用双阈值迟滞和基线校准实现力度检测；
+    \item 完成 32 个旋律声部与 12 个鼓声部的 DDS 波表和 ADSR 实时合成，钢琴采用 32 分量模态合成；
+    \item 以 50MHz、1024 拍每帧统一调度，实现 Schroeder 混响、延迟与合唱的定点流水线，满负载帧耗时 11.54 微秒；
+    \item 自主完成 PCB 设计打板、3D 打印琴体、HDMI 菜单与蓝牙 ADPCM 录音回传。
+  \end{enumerate}
+\end{cvsection}
+
+% ================= 竞赛经历 =================
+\newcommand{\awrow}[4]{%
+  \noindent\makebox[5.85cm][l]{#1}\makebox[4.0cm][l]{#2}\makebox[4.0cm][l]{#3}\hfill{\color{muted}#4}\par\vspace{0.26em}}
+\begin{cvsection}{竞赛经历}%
+  \awrow{全国大学生嵌入式系统与芯片设计竞赛}{国家级三等奖（队长）}{Verilog HDL、PCB 设计}{2026.11}
+  \awrow{湖北省大学生电子设计竞赛（B 题）}{湖北省三等奖（队长）}{硬件设计、MCU 软件开发}{2026.08}
+  \awrow{全国大学生光电设计竞赛（创意赛道）}{中部赛区二等奖}{数据分析}{2026.05}
+  \awrow{全国大学生数学建模竞赛}{湖北省二等奖（队长）}{建模 / 编程}{2025.11}
+  \vspace{0.02em}
+  \noindent 武汉大学优秀学生奖学金\hfill{\color{muted}2025.10\quad 2026.10}\par
+  \vspace{0.08em}
+  \noindent ICASSP XACLE Challenge 2026\hfill{\color{muted}2026.09--12}\par
+  \vspace{0.08em}
+  \noindent IEEE DCASE Challenge 2026 Task 6\hfill{\color{muted}2026.04--06}\par
+\end{cvsection}
+
+% ================= 专业技能 =================
+\begin{cvsection}{专业技能}%
+  \begin{enumerate}[leftmargin=1.3em,labelsep=0.3em,itemsep=0.3pt,topsep=1pt,parsep=0pt,partopsep=0pt,label=\arabic*.]
+    \item 熟悉 C / Python 嵌入式开发，熟悉 Arm 平台的单片机程序设计，会阅读芯片手册。
+    \item 能运用 FreeRTOS 进行嵌入式系统设计，理解优先级设计、调度、任务通知、队列、信号量与互斥量等概念；了解 ROS 2，熟练使用 Linux 操作系统。
+    \item 熟悉 UART、I2C、SPI、I2S、USB 接口，熟悉 AD/DA 接口开发，了解 CAN 总线。
+    \item 擅长使用 Codex 辅助研发，设立验收标准，审查和调试。
+    \item 理解常见机器学习和深度学习算法，有过模型的 FPGA 部署经验。
+  \end{enumerate}
+\end{cvsection}
+
+\end{document}

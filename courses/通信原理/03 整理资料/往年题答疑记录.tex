@@ -1,0 +1,4833 @@
+\documentclass[11pt,a4paper,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{geometry,booktabs,longtable,array,enumitem,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric,decorations.pathreplacing,decorations.pathmorphing}
+\geometry{left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=15pt}
+\linespread{1.18}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=2em}
+\allowdisplaybreaks
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{通信原理往年题答疑记录}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\ctexset{
+  section={format=\normalsize\bfseries,beforeskip=10pt,afterskip=6pt},
+  subsection={format=\normalsize\bfseries,beforeskip=8pt,afterskip=4pt},
+  subsubsection={format=\normalsize\bfseries,beforeskip=6pt,afterskip=3pt}
+}
+\tikzset{
+  block/.style={draw,rectangle,minimum height=8mm,minimum width=21mm,align=center,inner sep=3pt},
+  smallblock/.style={draw,rectangle,minimum height=7mm,minimum width=17mm,align=center,inner sep=2pt},
+  sum/.style={draw,circle,minimum size=7mm,inner sep=0pt},
+  branch/.style={circle,fill=black,inner sep=1.2pt},
+  line/.style={-Latex,thick},
+  plain/.style={thick}
+}
+\newcommand{\figbox}[2]{%
+  \par\medskip\noindent
+  \begin{minipage}{\linewidth}
+  \centering
+  \resizebox{0.90\linewidth}{!}{#1}\par
+  \smallskip #2
+  \end{minipage}
+  \par\medskip
+}
+\newcommand{\defeq}{\mathrel{\triangleq}}
+
+\begin{document}
+
+\section{2020年第2题：有线信道的传输失真}
+
+\subsection{幅频失真和相频失真}
+
+设信道频率响应为
+\[
+H(\omega)=|H(\omega)|e^{j\varphi(\omega)}.
+\]
+无失真传输要求
+\[
+H(\omega)=Ke^{-j\omega t_d},
+\qquad
+|H(\omega)|=K,
+\qquad
+\varphi(\omega)=-\omega t_d.
+\]
+
+\subsubsection{幅频失真}
+
+在信号频带内
+\[
+|H(\omega)|\neq K,
+\]
+表示不同频率分量受到的衰减不同。产生原因包括线路电阻、电感和电容的频率选择性、集肤效应、变压器和滤波器的幅频响应不平坦以及信道带宽有限。其后果是输出频谱的幅度比例改变，数字脉冲边沿变缓并在时间上展宽，产生码间串扰，导致误码率升高。
+
+幅度均衡器的目标是
+\[
+|H_e(\omega)|\approx \frac{K}{|H_c(\omega)|}.
+\]
+模拟系统可采用桥式T型网络、格形网络、有源RC网络和多段可调衰减网络；数字系统可采用FIR、IIR或频域均衡器。
+
+\subsubsection{相频失真}
+
+在信号频带内
+\[
+\varphi(\omega)\neq-\omega t_d+\varphi_0,
+\]
+等价于群时延
+\[
+\tau_g(\omega)=-\frac{d\varphi(\omega)}{d\omega}
+\]
+不是常数。其原因包括电感、电容等储能元件、滤波器和耦合网络的非线性相频特性以及信道色散。不同频率分量到达接收端的时间不同，造成波形展宽、拖尾和振铃。
+
+相位均衡器的目标是
+\[
+\varphi_e(\omega)+\varphi_c(\omega)
+\approx-\omega t_d+\varphi_0.
+\]
+模拟系统常采用全通网络；数字系统常采用一阶或二阶全通节以及自适应横向均衡器。
+
+\subsection{幅度均衡器和相位均衡器的实现}
+
+在信道后串联均衡器，使
+\[
+H_c(\omega)H_e(\omega)\approx Ke^{-j\omega t_d},
+\qquad
+H_e(\omega)\approx\frac{Ke^{-j\omega t_d}}{H_c(\omega)}.
+\]
+
+无源幅度均衡器通常把衰减较小的频段进一步衰减，使各频段接近同一衰减，再由放大器恢复总增益。有源均衡器可以直接提高衰减严重频段的相对增益。
+
+一阶模拟全通环节为
+\[
+H_{\mathrm{ap}}(s)=\frac{a-s}{a+s},\qquad
+|H_{\mathrm{ap}}(j\omega)|=1,\qquad
+\tau_g(\omega)=\frac{2a}{a^2+\omega^2}.
+\]
+一阶数字全通环节为
+\[
+H_{\mathrm{ap}}(z)=\frac{z^{-1}-a}{1-az^{-1}},
+\qquad |a|<1.
+\]
+
+实际数字通信通常使用横向均衡器同时补偿幅频失真和相频失真：
+\[
+y[n]=\sum_{k=-K_1}^{K_2}c_k r[n-k].
+\]
+自适应均衡器利用训练序列调整抽头系数。LMS算法的基本更新式为
+\[
+\bm c[n+1]=\bm c[n]+\mu e[n]\bm r^*[n].
+\]
+
+\section{2020年第3题：眼图}
+
+\subsection{眼图的形成}
+
+眼图是把接收端数字基带信号按码元周期 \(T_B\) 分段，并把大量波形片段反复重叠显示后形成的图形。示波器由码元同步时钟触发，每隔 \(T_B\) 重新扫描一次。不同前后码元组合产生的轨迹叠加后形成类似眼睛的图形。
+
+\figbox{
+\begin{tikzpicture}[x=1.2cm,y=1.0cm]
+  \draw[->] (-3.4,0)--(3.6,0) node[right] {$t$};
+  \draw[->] (0,-2.2)--(0,2.3) node[above] {$r(t)$};
+  \draw[gray,dashed] (0,-2)--(0,2);
+  \draw[very thick] plot[smooth] coordinates {(-3,1.6)(-2.2,1.5)(-1.2,1.0)(0,0.1)(1.2,-1.0)(2.2,-1.5)(3,-1.6)};
+  \draw[very thick] plot[smooth] coordinates {(-3,1.45)(-2.2,1.4)(-1.2,0.9)(0,-0.1)(1.2,-0.9)(2.2,-1.4)(3,-1.45)};
+  \draw[very thick] plot[smooth] coordinates {(-3,-1.6)(-2.2,-1.5)(-1.2,-1.0)(0,-0.1)(1.2,1.0)(2.2,1.5)(3,1.6)};
+  \draw[very thick] plot[smooth] coordinates {(-3,-1.45)(-2.2,-1.4)(-1.2,-0.9)(0,0.1)(1.2,0.9)(2.2,1.4)(3,1.45)};
+  \draw[very thick] plot[smooth] coordinates {(-3,1.5)(-1.6,1.55)(0,1.45)(1.6,1.55)(3,1.5)};
+  \draw[very thick] plot[smooth] coordinates {(-3,-1.5)(-1.6,-1.55)(0,-1.45)(1.6,-1.55)(3,-1.5)};
+  \draw[<->] (0.15,-1.42)--(0.15,1.42) node[midway,right]{垂直开口};
+  \draw[<->] (-1.25,0.38)--(1.25,0.38) node[midway,above]{水平开口};
+  \node[below] at (0,-2.1) {最佳抽样时刻};
+\end{tikzpicture}
+}{眼图各参数的示意}
+
+\subsection{眼图中各参数的含义}
+
+\begin{enumerate}
+\item 最佳抽样时刻：眼图垂直开口最大的位置。此时“1”和“0”的轨迹距离最远，判决错误概率最小。
+\item 噪声容限：由最佳抽样时刻处的垂直开口表示。若判决门限为 \(V_T\)，上下轨迹最靠近门限的电平为 \(V_H,V_L\)，则
+\[
+N_{\mathrm{margin}}
+=\min\{V_H-V_T,\;V_T-V_L\}.
+\]
+\item 定时误差：实际抽样时刻相对于最佳抽样时刻的提前或滞后。眼图水平方向的开口越宽，系统允许的定时误差越大。
+\item 过零失真：跳变轨迹通过零电平或判决门限的时刻发生分散。交叉区域的水平宽度越大，过零失真和定时抖动越严重。
+\end{enumerate}
+
+\section{2020年第4题：差错控制编码与最小码距}
+
+两个等长二进制码组对应位置不同的个数称为汉明距离：
+\[
+d(\bm c_1,\bm c_2)=w(\bm c_1\oplus\bm c_2).
+\]
+任意两个不同合法码字之间码距的最小值称为最小码距：
+\[
+d_{\min}
+=\min_{\bm c_i\ne\bm c_j}d(\bm c_i,\bm c_j).
+\]
+
+\subsection{检错和纠错关系}
+
+检测最多 \(e\) 位错误，应满足
+\[
+\boxed{d_{\min}\ge e+1},
+\qquad
+e_{\max}=d_{\min}-1.
+\]
+一个合法码字发生不超过 \(e\) 位错误后不可能变成另一个合法码字，因此接收端能够发现错误。
+
+纠正最多 \(t\) 位错误，应满足
+\[
+\boxed{d_{\min}\ge2t+1},
+\qquad
+t_{\max}=\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor.
+\]
+以不同合法码字为中心、半径为 \(t\) 的纠错范围不能重叠，因此两个合法码字之间至少相隔 \(t+t+1\) 位。
+
+同时纠正 \(t\) 位错误并检测 \(e\) 位错误，且 \(e>t\) 时，应满足
+\[
+\boxed{d_{\min}\ge t+e+1}.
+\]
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+\(d_{\min}\)&最大检错位数&最大纠错位数\\
+\midrule
+2&1&0\\
+3&2&1\\
+4&3&1\\
+5&4&2\\
+7&6&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{2020年第5题：数字带通调制与解调框图}
+
+\subsection{统一理解}
+
+数字带通调制是用数字信息控制正弦载波的某个参量：
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+方式&被控制的载波参量&每个码元携带的比特数\\
+\midrule
+2ASK&振幅&1\\
+2FSK&频率&1\\
+2PSK&绝对相位&1\\
+2DPSK&相邻码元的相位差&1\\
+QPSK&四种绝对相位&2\\
+DQPSK&相邻码元的四种相位差&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{2ASK}
+
+令单极性码元 \(a_n\in\{0,1\}\)，码元波形为 \(g(t)\)，则
+\[
+s_{\mathrm{2ASK}}(t)
+=A\sum_n a_ng(t-nT_b)\cos\omega_ct.
+\]
+
+\subsubsection{补充：什么是NRZ映射}
+
+NRZ是Non-Return-to-Zero的缩写，中文称为不归零码。NRZ映射就是把抽象的二进制数字 \(0,1\) 变成能够实际传输或参与运算的电平，并且该电平在整个码元周期 \(T_b\) 内保持不变，中途不回到零电平。
+
+单个NRZ矩形脉冲可写为
+\[
+g_{\mathrm{NRZ}}(t)=
+\begin{cases}
+1,&0\le t<T_b,\\
+0,&\text{其他}.
+\end{cases}
+\]
+映射后的基带波形为
+\[
+m(t)=\sum_n a_ng_{\mathrm{NRZ}}(t-nT_b).
+\]
+
+单极性NRZ映射为
+\[
+1\mapsto A,\qquad 0\mapsto0.
+\]
+例如，信息序列 \(10110\) 被映射为
+\[
+A,\ 0,\ A,\ A,\ 0.
+\]
+该映射用于2ASK：码元为1时，NRZ电平为 \(A\)，乘以载波后发送载波；码元为0时，NRZ电平为0，乘以载波后不发送载波。
+
+双极性NRZ映射为
+\[
+1\mapsto +A,\qquad 0\mapsto-A.
+\]
+同一信息序列 \(10110\) 被映射为
+\[
++A,\ -A,\ +A,\ +A,\ -A.
+\]
+该映射用于2PSK：\(+A\) 乘载波得到 \(+A\cos\omega_ct\)，\(-A\) 乘载波得到
+\[
+-A\cos\omega_ct=A\cos(\omega_ct+\pi),
+\]
+因此两种电平对应相差 \(\pi\) 的两种载波相位。
+
+NRZ中的“不归零”只描述一个码元周期内的波形形状，不表示信息0必须映射为零。单极性NRZ把0映射为零电平，双极性NRZ把0映射为负电平。与NRZ相对的是RZ码；RZ码在一个码元尚未结束时就回到零电平。
+
+\subsubsection{补充：单极性映射与双极性映射的例子}
+
+取信息序列
+\[
+1\quad0\quad1\quad1\quad0,
+\]
+并令电平幅度 \(A=1\,\mathrm{V}\)。
+
+单极性映射只使用零电平和一个方向的非零电平：
+\[
+1\mapsto +1\,\mathrm{V},\qquad
+0\mapsto 0\,\mathrm{V}.
+\]
+因此
+\[
+10110
+\quad\longmapsto\quad
++1,\ 0,\ +1,\ +1,\ 0\ \mathrm{V}.
+\]
+它的所有电平都不小于零，所以称为单极性。
+
+双极性映射使用正、负两个方向的电平：
+\[
+1\mapsto +1\,\mathrm{V},\qquad
+0\mapsto -1\,\mathrm{V}.
+\]
+因此
+\[
+10110
+\quad\longmapsto\quad
++1,\ -1,\ +1,\ +1,\ -1\ \mathrm{V}.
+\]
+它同时出现正电平和负电平，所以称为双极性。
+
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+信息比特&1&0&1&1&0\\
+\midrule
+单极性映射&\( +A \)&\(0\)&\( +A \)&\( +A \)&\(0\)\\
+双极性映射&\( +A \)&\( -A \)&\( +A \)&\( +A \)&\( -A \)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+在2ASK中采用单极性映射，并将映射结果乘以载波：
+\[
+\begin{aligned}
+1&\mapsto A\cos\omega_ct,\\
+0&\mapsto0.
+\end{aligned}
+\]
+因此1对应“有载波”，0对应“无载波”。
+
+在2PSK中采用双极性映射：
+\[
+\begin{aligned}
+1&\mapsto +A\cos\omega_ct,\\
+0&\mapsto -A\cos\omega_ct
+=A\cos(\omega_ct+\pi).
+\end{aligned}
+\]
+因此1和0对应相差 \(\pi\) 的两种载波相位。
+
+这里的“双极性映射”是指 \(1\mapsto+A,\ 0\mapsto-A\) 的极性NRZ映射，不应与AMI码混淆。AMI码中，信息1交替映射为 \(+A,-A\)，而信息0仍映射为0。
+
+\subsubsection{2ASK调制}
+
+\figbox{
+\begin{tikzpicture}[node distance=13mm]
+  \node[block] (src) {二进制\\信息};
+  \node[block,right=of src] (map) {单极性\\NRZ映射};
+  \node[sum,right=of map] (mul) {$\times$};
+  \node[block,below=10mm of mul] (osc) {载波\\$\cos\omega_ct$};
+  \node[block,right=of mul] (out) {2ASK\\信号};
+  \draw[line] (src)--(map);
+  \draw[line] (map)--(mul);
+  \draw[line] (osc)--(mul);
+  \draw[line] (mul)--(out);
+\end{tikzpicture}
+}{2ASK乘法调制框图}
+
+信息“1”时发送载波，信息“0”时不发送载波，因此2ASK也称通断键控OOK。
+
+\subsubsection{2ASK相干解调}
+
+\figbox{
+\begin{tikzpicture}[node distance=11mm]
+  \node[block] (in) {接收\\2ASK};
+  \node[block,right=of in] (bpf) {带通\\滤波器};
+  \node[sum,right=of bpf] (mul) {$\times$};
+  \node[block,below=9mm of mul] (osc) {同步载波\\$\cos\omega_ct$};
+  \node[block,right=of mul] (lpf) {低通\\滤波器};
+  \node[block,right=of lpf] (sample) {抽样\\判决};
+  \node[block,right=of sample] (out) {信息\\序列};
+  \draw[line] (in)--(bpf)--(mul);
+  \draw[line] (osc)--(mul);
+  \draw[line] (mul)--(lpf)--(sample)--(out);
+\end{tikzpicture}
+}{2ASK相干解调框图}
+
+\subsection{2FSK}
+
+令发送“1”和“0”时分别使用频率 \(f_1,f_2\)，则
+\[
+s_{\mathrm{2FSK}}(t)=
+\begin{cases}
+A\cos(2\pi f_1t+\phi_1),&\text{发送1},\\
+A\cos(2\pi f_2t+\phi_2),&\text{发送0}.
+\end{cases}
+\]
+
+\subsubsection{2FSK键控调制}
+
+\figbox{
+\begin{tikzpicture}[node distance=13mm]
+  \node[block] (src) {二进制\\信息};
+  \node[block,right=of src] (sw) {电子开关\\频率选择};
+  \node[block,above left=8mm and 14mm of sw] (o1) {振荡器1\\$\cos\omega_1t$};
+  \node[block,below left=8mm and 14mm of sw] (o2) {振荡器2\\$\cos\omega_2t$};
+  \node[block,right=of sw] (out) {2FSK\\信号};
+  \draw[line] (src)--(sw);
+  \draw[line] (o1.east)--(sw.west);
+  \draw[line] (o2.east)--(sw.west);
+  \draw[line] (sw)--(out);
+\end{tikzpicture}
+}{2FSK键控调制框图}
+
+键控法直接在两个独立振荡器之间切换，实现简单，但切换时可能产生相位不连续。
+
+\subsubsection{2FSK模拟调频法}
+
+\figbox{
+\begin{tikzpicture}[node distance=15mm]
+  \node[block] (src) {二进制\\信息};
+  \node[block,right=of src] (map) {双极性\\电平变换};
+  \node[block,right=of map] (vco) {压控振荡器\\VCO};
+  \node[block,right=of vco] (out) {连续相位\\2FSK};
+  \draw[line] (src)--(map)--(vco)--(out);
+\end{tikzpicture}
+}{2FSK模拟调频法}
+
+模拟调频法用一个压控振荡器产生两种瞬时频率，载波相位通常连续，但频率稳定度和控制线性度取决于VCO。
+
+\subsubsection{2FSK相干解调}
+
+\figbox{
+\begin{tikzpicture}
+  \node[block] (in) at (0,0) {接收\\2FSK};
+  \node[branch] (p) at (1.8,0) {};
+  \node[sum] (m1) at (3.6,1.3) {$\times$};
+  \node[sum] (m2) at (3.6,-1.3) {$\times$};
+  \node[smallblock] (o1) at (3.6,2.5) {$\cos\omega_1t$};
+  \node[smallblock] (o2) at (3.6,-2.5) {$\cos\omega_2t$};
+  \node[smallblock] (l1) at (5.3,1.3) {LPF};
+  \node[smallblock] (l2) at (5.3,-1.3) {LPF};
+  \node[block] (cmp) at (7.3,0) {抽样比较\\判决};
+  \node[block] (out) at (9.2,0) {信息\\序列};
+  \draw[line] (in)--(p);
+  \draw[line] (p)|-(m1);
+  \draw[line] (p)|-(m2);
+  \draw[line] (o1)--(m1);
+  \draw[line] (o2)--(m2);
+  \draw[line] (m1)--(l1);
+  \draw[line] (m2)--(l2);
+  \draw[line] (l1)-|(cmp);
+  \draw[line] (l2)-|(cmp);
+  \draw[line] (cmp)--(out);
+\end{tikzpicture}
+}{2FSK相干解调框图}
+
+两支路分别检测 \(f_1\) 和 \(f_2\) 的相关输出，抽样时比较两支路输出，较大者对应所发送的频率。
+
+\subsection{2PSK}
+
+令双极性码元 \(b_n\in\{+1,-1\}\)，则
+\[
+s_{\mathrm{2PSK}}(t)
+=A\sum_n b_ng(t-nT_b)\cos\omega_ct.
+\]
+两种码元对应相位 \(0\) 和 \(\pi\)。
+
+\subsubsection{2PSK调制}
+
+\figbox{
+\begin{tikzpicture}[node distance=13mm]
+  \node[block] (src) {二进制\\信息};
+  \node[block,right=of src] (map) {双极性映射\\$0/1\mapsto+1/-1$};
+  \node[sum,right=of map] (mul) {$\times$};
+  \node[block,below=10mm of mul] (osc) {载波\\$\cos\omega_ct$};
+  \node[block,right=of mul] (out) {2PSK\\信号};
+  \draw[line] (src)--(map)--(mul);
+  \draw[line] (osc)--(mul);
+  \draw[line] (mul)--(out);
+\end{tikzpicture}
+}{2PSK调制框图}
+
+\subsubsection{2PSK相干解调}
+
+\figbox{
+\begin{tikzpicture}[node distance=11mm]
+  \node[block] (in) {接收\\2PSK};
+  \node[block,right=of in] (bpf) {带通\\滤波器};
+  \node[sum,right=of bpf] (mul) {$\times$};
+  \node[block,below=9mm of mul] (osc) {同步载波\\$\cos\omega_ct$};
+  \node[block,right=of mul] (lpf) {低通\\滤波器};
+  \node[block,right=of lpf] (sample) {抽样判决\\门限为0};
+  \node[block,right=of sample] (out) {信息\\序列};
+  \draw[line] (in)--(bpf)--(mul);
+  \draw[line] (osc)--(mul);
+  \draw[line] (mul)--(lpf)--(sample)--(out);
+\end{tikzpicture}
+}{2PSK相干解调框图}
+
+2PSK必须获得与接收载波同频同相的本地载波。若恢复载波存在 \(\pi\) 相位模糊，全部比特可能发生倒置。
+
+\subsection{2DPSK}
+
+2DPSK用相邻码元载波的相位变化表示信息。取一种常用约定：
+\[
+\text{信息0：相位不变},\qquad
+\text{信息1：相位改变}\ \pi.
+\]
+差分编码关系为
+\[
+b_n=a_n\oplus b_{n-1}.
+\]
+
+\subsubsection{2DPSK调制}
+
+\figbox{
+\begin{tikzpicture}[node distance=12mm]
+  \node[block] (src) {信息序列\\$a_n$};
+  \node[block,right=of src] (diff) {差分编码\\$b_n=a_n\oplus b_{n-1}$};
+  \node[block,right=of diff] (map) {双极性\\映射};
+  \node[sum,right=of map] (mul) {$\times$};
+  \node[block,below=9mm of mul] (osc) {载波\\$\cos\omega_ct$};
+  \node[block,right=of mul] (out) {2DPSK\\信号};
+  \draw[line] (src)--(diff)--(map)--(mul);
+  \draw[line] (osc)--(mul);
+  \draw[line] (mul)--(out);
+\end{tikzpicture}
+}{2DPSK调制框图}
+
+\subsubsection{2DPSK相干解调加码反变换}
+
+\figbox{
+\begin{tikzpicture}[node distance=10mm]
+  \node[block] (in) {接收\\2DPSK};
+  \node[block,right=of in] (coh) {2PSK\\相干解调};
+  \node[block,right=of coh] (dec) {抽样判决\\得到$\hat b_n$};
+  \node[block,right=of dec] (diff) {差分译码\\$\hat a_n=\hat b_n\oplus\hat b_{n-1}$};
+  \node[block,right=of diff] (out) {信息\\序列};
+  \draw[line] (in)--(coh)--(dec)--(diff)--(out);
+\end{tikzpicture}
+}{2DPSK相干解调加差分译码}
+
+\subsubsection{2DPSK差分相干解调}
+
+\figbox{
+\begin{tikzpicture}
+  \node[block] (in) at (0,0) {接收\\2DPSK};
+  \node[branch] (p) at (1.7,0) {};
+  \node[smallblock] (delay) at (3.4,-1.2) {延迟$T_b$};
+  \node[sum] (mul) at (5.1,0) {$\times$};
+  \node[block] (int) at (6.8,0) {积分器};
+  \node[block] (sample) at (8.6,0) {抽样\\判决};
+  \node[block] (out) at (10.4,0) {信息\\序列};
+  \draw[line] (in)--(p);
+  \draw[line] (p)--(mul);
+  \draw[line] (p)|-(delay);
+  \draw[line] (delay)-|(mul);
+  \draw[line] (mul)--(int)--(sample)--(out);
+\end{tikzpicture}
+}{2DPSK差分相干解调框图}
+
+差分相干解调把当前码元与前一码元相乘，以前一码元作为相位参考，不需要绝对相位正确的同步载波，但一次判决涉及两个相邻码元。
+
+\subsection{QPSK}
+
+QPSK每个码元携带2 bit。令同相、正交支路码元 \(I_n,Q_n\in\{+1,-1\}\)，则
+\[
+s_{\mathrm{QPSK}}(t)
+=A I_n g(t-nT_s)\cos\omega_ct
+-A Q_n g(t-nT_s)\sin\omega_ct.
+\]
+也可写为
+\[
+s_i(t)=A_s\cos(\omega_ct+\phi_i),
+\qquad
+\phi_i\in
+\left\{\frac{\pi}{4},\frac{3\pi}{4},
+\frac{5\pi}{4},\frac{7\pi}{4}\right\}.
+\]
+
+\subsubsection{QPSK调制}
+
+\figbox{
+\begin{tikzpicture}
+  \node[block] (src) at (0,0) {二进制\\信息};
+  \node[block] (sp) at (2,0) {串并\\变换};
+  \node[smallblock] (imap) at (4,1.3) {I路双极性\\映射};
+  \node[smallblock] (qmap) at (4,-1.3) {Q路双极性\\映射};
+  \node[sum] (mi) at (6.1,1.3) {$\times$};
+  \node[sum] (mq) at (6.1,-1.3) {$\times$};
+  \node[smallblock] (cos) at (6.1,2.5) {$\cos\omega_ct$};
+  \node[smallblock] (sin) at (6.1,-2.5) {$-\sin\omega_ct$};
+  \node[sum] (add) at (8.2,0) {$+$};
+  \node[block] (out) at (10,0) {QPSK\\信号};
+  \draw[line] (src)--(sp);
+  \draw[line] (sp)|-(imap);
+  \draw[line] (sp)|-(qmap);
+  \draw[line] (imap)--(mi);
+  \draw[line] (qmap)--(mq);
+  \draw[line] (cos)--(mi);
+  \draw[line] (sin)--(mq);
+  \draw[line] (mi)-|(add);
+  \draw[line] (mq)-|(add);
+  \draw[line] (add)--(out);
+\end{tikzpicture}
+}{QPSK正交调制框图}
+
+\subsubsection{QPSK相干解调}
+
+\figbox{
+\begin{tikzpicture}
+  \node[block] (in) at (0,0) {接收\\QPSK};
+  \node[branch] (p) at (1.7,0) {};
+  \node[sum] (mi) at (3.5,1.3) {$\times$};
+  \node[sum] (mq) at (3.5,-1.3) {$\times$};
+  \node[smallblock] (cos) at (3.5,2.5) {$\cos\omega_ct$};
+  \node[smallblock] (sin) at (3.5,-2.5) {$-\sin\omega_ct$};
+  \node[smallblock] (li) at (5.1,1.3) {LPF};
+  \node[smallblock] (lq) at (5.1,-1.3) {LPF};
+  \node[smallblock] (di) at (6.8,1.3) {抽样判决};
+  \node[smallblock] (dq) at (6.8,-1.3) {抽样判决};
+  \node[block] (ps) at (8.8,0) {并串\\变换};
+  \node[block] (out) at (10.6,0) {信息\\序列};
+  \draw[line] (in)--(p);
+  \draw[line] (p)|-(mi);
+  \draw[line] (p)|-(mq);
+  \draw[line] (cos)--(mi);
+  \draw[line] (sin)--(mq);
+  \draw[line] (mi)--(li)--(di);
+  \draw[line] (mq)--(lq)--(dq);
+  \draw[line] (di)-|(ps);
+  \draw[line] (dq)-|(ps);
+  \draw[line] (ps)--(out);
+\end{tikzpicture}
+}{QPSK相干解调框图}
+
+QPSK可以看成两个正交载波上的并行2PSK系统。I、Q两支路分别判决后，再通过并串变换恢复原始比特流。
+
+\subsection{DQPSK}
+
+DQPSK又称四进制差分相移键控。每个码元携带2 bit，但信息由相邻码元之间的相位差表示。常用映射可取
+\[
+00\mapsto0,\qquad
+01\mapsto\frac{\pi}{2},\qquad
+11\mapsto\pi,\qquad
+10\mapsto\frac{3\pi}{2}.
+\]
+若前一码元绝对相位为 \(\theta_{n-1}\)，则
+\[
+\theta_n=\theta_{n-1}+\Delta\theta_n\pmod{2\pi}.
+\]
+
+\subsubsection{DQPSK调制}
+
+\figbox{
+\begin{tikzpicture}[node distance=10mm]
+  \node[block] (src) {二进制\\信息};
+  \node[block,right=of src] (sp) {串并变换\\每2 bit一组};
+  \node[block,right=of sp] (diff) {差分相位编码\\产生$\theta_n$};
+  \node[block,right=of diff] (qpsk) {QPSK\\正交调制器};
+  \node[block,right=of qpsk] (out) {DQPSK\\信号};
+  \draw[line] (src)--(sp)--(diff)--(qpsk)--(out);
+\end{tikzpicture}
+}{DQPSK调制框图}
+
+\subsubsection{DQPSK相干解调加差分译码}
+
+\figbox{
+\begin{tikzpicture}[node distance=9mm]
+  \node[block] (in) {接收\\DQPSK};
+  \node[block,right=of in] (qpsk) {QPSK\\相干解调};
+  \node[block,right=of qpsk] (phase) {判决当前\\相位$\hat\theta_n$};
+  \node[block,right=of phase] (diff) {差分译码\\$\hat\theta_n-\hat\theta_{n-1}$};
+  \node[block,right=of diff] (map) {相位差\\映射为2 bit};
+  \node[block,right=of map] (out) {信息\\序列};
+  \draw[line] (in)--(qpsk)--(phase)--(diff)--(map)--(out);
+\end{tikzpicture}
+}{DQPSK相干解调加差分译码}
+
+\subsubsection{DQPSK差分解调}
+
+\figbox{
+\begin{tikzpicture}
+  \node[block] (in) at (0,0) {接收\\DQPSK};
+  \node[branch] (p) at (1.7,0) {};
+  \node[smallblock] (delay) at (3.3,-1.2) {延迟$T_s$};
+  \node[block] (corr) at (5.2,0) {正交相关\\求相位差};
+  \node[block] (decision) at (7.4,0) {四区域\\判决};
+  \node[block] (map) at (9.4,0) {映射为\\2 bit};
+  \node[block] (out) at (11.2,0) {信息\\序列};
+  \draw[line] (in)--(p);
+  \draw[line] (p)--(corr);
+  \draw[line] (p)|-(delay);
+  \draw[line] (delay)-|(corr);
+  \draw[line] (corr)--(decision)--(map)--(out);
+\end{tikzpicture}
+}{DQPSK差分解调框图}
+
+\subsection{六种调制方式的比较}
+
+\begin{longtable}{p{18mm}p{25mm}p{21mm}p{55mm}}
+\toprule
+方式&信息所在参量&相干载波要求&主要特点\\
+\midrule
+\endhead
+2ASK&振幅&相干解调需要&实现简单，抗噪声性能较差，包络不恒定\\
+2FSK&频率&非相干时不需要&包络恒定，抗衰落能力较好，占用带宽较宽\\
+2PSK&绝对相位&需要&二进制相干调制中误码性能较好，但存在载波相位模糊\\
+2DPSK&相位差&差分解调不需要绝对相位&解决绝对相位模糊，误码性能略差于2PSK\\
+QPSK&四种绝对相位&需要&每码元2 bit，频带利用率是同码元速率2PSK的两倍\\
+DQPSK&四种相位差&差分解调不需要绝对相位&避免绝对相位模糊，频带利用率高，误码性能略差于QPSK\\
+\bottomrule
+\end{longtable}
+
+\subsection{第五题的原始考试要求}
+
+原题要求画出2FSK键控调制框图和2FSK相干解调框图。答题时至少应画出：
+
+\[
+\boxed{\text{两个振荡器}\rightarrow\text{电子开关}\rightarrow\text{2FSK}}
+\]
+
+以及
+
+\[
+\boxed{\text{两路相关解调}\rightarrow\text{低通}\rightarrow\text{抽样比较判决}}.
+\]
+
+本节补充的2ASK、2PSK、2DPSK、QPSK和DQPSK框图用于建立统一认识，并为后续年份的调制框图题做准备。
+
+\section{2020年第7题答疑：无码间串扰的条件}
+设码元间隔为 \(T\)，整个基带传输系统对一个单位码元的响应为 \(h(t)\)，其傅里叶变换为 \(H(f)\)，频率 \(f\) 以 Hz 计。取当前码元的最佳抽样时刻为时间原点，并令 \(h(0)=1\)。
+
+\subsection{时域条件}
+\[
+h(kT)=\begin{cases}1,&k=0,\\0,&k=\pm1,\pm2,\ldots.\end{cases}
+\]
+例如，在 \(t=T\) 判决第二个码元时，第一个码元的贡献为 \(a_0h(T)=0\)，第二个码元的贡献为 \(a_1h(0)=a_1\)。其余码元的贡献也都为零。波形在两个抽样时刻之间可以重叠。
+
+\subsection{频域条件（奈奎斯特第一准则）}
+\[
+\sum_{m=-\infty}^{\infty} H\!\left(f-\frac{m}{T}\right)=T.
+\]
+把总频响 \(H(f)\) 每隔一个码元速率 \(1/T\) 平移一份，再逐点相加，所得曲线应为高度 \(T\) 的水平直线。叠加结果以 \(1/T\) 为周期，只需检查 \(|f|\le 1/(2T)\)。升余弦频响的相邻副本在滚降区恰好互补，因而满足这个条件。
+
+\subsection{宽度为 \(T\) 的矩形脉冲的频谱}
+设脉冲在 \(-T/2\le t<T/2\) 内的幅度为 \(A\)，其余时间为零。频率 \(f\) 以 Hz 为单位，其傅里叶变换为
+\[
+P(f)=A\int_{-T/2}^{T/2}e^{-j2\pi ft}\,dt
+=A\frac{\sin(\pi fT)}{\pi f}
+=AT\,\mathrm{sinc}(fT),
+\qquad \mathrm{sinc}(u)=\frac{\sin(\pi u)}{\pi u}.
+\]
+零频处取极限 \(P(0)=AT\)，等于脉冲面积。两侧零点为 \(f=\pm k/T\)，其中 \(k=1,2,\ldots\)。从中心到第一个正频率零点的距离为 \(1/T\)，整个主瓣从 \(-1/T\) 延伸到 \(1/T\)，宽度为 \(2/T\)。
+若脉冲从 \(t=0\) 开始，持续到 \(T\)，它相当于向右平移 \(T/2\)，频谱多出相位因子 \(e^{-j\pi fT}\)，幅度谱和零点位置保持相同。
+
+按课件记号，\(\mathrm{Sa}(x)=\sin(x)/x\)。与上文的归一化定义对照，有
+\[
+\mathrm{sinc}(u)=\mathrm{Sa}(\pi u),\qquad
+P(f)=AT\,\mathrm{Sa}(\pi fT).
+\]
+用角频率 \(\omega=2\pi f\) 表示，同一频谱写成 \(AT\,\mathrm{Sa}(\omega T/2)\)。
+
+\section{2020年第7题答疑：升余弦滚降}
+
+\subsection{为什么引入升余弦滚降}
+
+码元周期为 \(T\)，码元速率为
+\[
+R_B=\frac{1}{T}.
+\]
+理想低通系统取
+\[
+H_{\mathrm{ideal}}(f)=
+\begin{cases}
+T,& |f|\le \dfrac{1}{2T},\\
+0,& |f|>\dfrac{1}{2T}.
+\end{cases}
+\]
+它的基带单边带宽为
+\[
+f_N=\frac{1}{2T}=\frac{R_B}{2},
+\]
+称为奈奎斯特带宽。对应的冲激响应为
+\[
+h_{\mathrm{ideal}}(t)=\mathrm{Sa}\!\left(\frac{\pi t}{T}\right).
+\]
+因为
+\[
+h_{\mathrm{ideal}}(kT)=\mathrm{Sa}(k\pi)=0,\qquad k=\pm1,\pm2,\ldots,
+\]
+所以它满足抽样点无码间串扰条件。
+
+理想低通频谱在截止频率处突然截断，其时域响应按 \(1/t\) 缓慢衰减。抽样时刻稍有偏差，附近码元的长拖尾就会形成较明显的码间串扰。升余弦滚降用一段平滑的余弦曲线代替突然截断，以增加带宽换取更快的时域衰减。
+
+\subsection{滚降系数和三个特征频率}
+
+滚降系数满足
+\[
+0\le\alpha\le1.
+\]
+奈奎斯特带宽、超出奈奎斯特带宽的部分和实际基带单边带宽分别为
+\[
+f_N=\frac{1}{2T},\qquad
+\Delta f=\alpha f_N=\frac{\alpha}{2T},
+\]
+\[
+B_{\mathrm{bb}}=f_N+\Delta f
+=\frac{1+\alpha}{2T}
+=\frac{1+\alpha}{2}R_B.
+\]
+频谱的平坦段截止频率和整个频谱的截止频率为
+\[
+f_1=\frac{1-\alpha}{2T},\qquad
+f_2=\frac{1+\alpha}{2T}.
+\]
+从 \(f_1\) 到 \(f_2\) 是一侧的余弦滚降区，其宽度为
+\[
+f_2-f_1=\frac{\alpha}{T}.
+\]
+超额带宽 \(\Delta f\) 是实际截止频率 \(f_2\) 超过奈奎斯特频率 \(f_N\) 的部分，因此
+\[
+\alpha=\frac{\Delta f}{f_N}.
+\]
+
+\subsection{升余弦频率响应}
+
+以 Hz 为频率单位，升余弦频率响应写成
+\[
+H_{\mathrm{RC}}(f)=
+\begin{cases}
+T,
+&0\le |f|\le\dfrac{1-\alpha}{2T},\\[2mm]
+\dfrac{T}{2}
+\left[
+1+\cos\!\left(
+\dfrac{\pi T}{\alpha}
+\left(
+|f|-\dfrac{1-\alpha}{2T}
+\right)
+\right)
+\right],
+&\dfrac{1-\alpha}{2T}<|f|
+\le\dfrac{1+\alpha}{2T},\\[3mm]
+0,
+&|f|>\dfrac{1+\alpha}{2T}.
+\end{cases}
+\]
+当 \(\alpha=0\) 时，滚降区消失，频谱退化为奈奎斯特理想矩形频谱。当 \(\alpha=1\) 时，平坦段消失，整个非零频带由余弦滚降段构成。
+
+\subsection{为什么升余弦仍然无码间串扰}
+
+奈奎斯特第一准则要求
+\[
+\sum_{m=-\infty}^{\infty}
+H\!\left(f-\frac{m}{T}\right)=T.
+\]
+升余弦频谱每隔 \(1/T\) 平移一次后，相邻频谱只在滚降区重叠。设重叠区内某一点相对滚降区中心的角度为 \(\theta\)，原频谱和相邻副本在该点的值分别为
+\[
+H_1(f)=\frac{T}{2}(1+\cos\theta),
+\]
+\[
+H_2(f)=\frac{T}{2}[1+\cos(\pi-\theta)]
+=\frac{T}{2}(1-\cos\theta).
+\]
+二者相加得到
+\[
+H_1(f)+H_2(f)=T.
+\]
+所以所有平移频谱逐点相加后保持为常数 \(T\)，满足奈奎斯特第一准则。对应的时域波形在其他码元抽样时刻均为零。
+
+\subsection{升余弦时域响应}
+
+升余弦频谱的反变换为
+\[
+h_{\mathrm{RC}}(t)=
+\mathrm{Sa}\!\left(\frac{\pi t}{T}\right)
+\frac{\cos(\pi\alpha t/T)}
+{1-(2\alpha t/T)^2}.
+\]
+当 \(t=kT\) 且 \(k\ne0\) 时，第一项中的
+\[
+\mathrm{Sa}(k\pi)=0,
+\]
+所以
+\[
+h_{\mathrm{RC}}(kT)=0,\qquad k\ne0.
+\]
+这就是时域中的无码间串扰条件。分母在
+\[
+t=\pm\frac{T}{2\alpha}
+\]
+处看似为零，但分子也同时趋于零，应取极限，因此这些点是可去奇点。
+
+理想低通的 sinc 拖尾约按 \(1/t\) 衰减。升余弦响应由于增加了余弦因子及二次分母，拖尾约按 \(1/t^3\) 衰减。因此 \(\alpha\) 增大时，系统占用带宽增加，时域拖尾衰减加快，对抽样时刻偏差的敏感程度降低。
+
+\subsection{第七题第二问的公式推导}
+
+2PSK每个码元表示一个比特，因此
+\[
+R_B=R_b=2400\ \mathrm{Bd},
+\qquad
+T=\frac{1}{2400}\ \mathrm{s}.
+\]
+奈奎斯特基带单边带宽为
+\[
+f_N=\frac{1}{2T}
+=\frac{R_B}{2}
+=1200\ \mathrm{Hz}.
+\]
+滚降系数为 \(\alpha=0.4\)，超额带宽为
+\[
+\Delta f=\alpha f_N
+=0.4\times1200
+=480\ \mathrm{Hz}.
+\]
+所以升余弦基带单边带宽为
+\[
+B_{\mathrm{bb}}=f_N+\Delta f
+=1200+480
+=1680\ \mathrm{Hz}.
+\]
+
+基带频谱位于
+\[
+-1680\le f\le1680\ \mathrm{Hz}.
+\]
+乘以载波 \(\cos(2\pi f_ct)\) 后，正频率部分搬移到载频两侧，范围为
+\[
+f_c-1680\le f\le f_c+1680.
+\]
+因此2PSK信道带宽为
+\[
+B_{\mathrm{2PSK}}
+=(f_c+1680)-(f_c-1680)
+=3360\ \mathrm{Hz}.
+\]
+一般公式为
+\[
+\boxed{
+B_{\mathrm{2PSK}}
+=2B_{\mathrm{bb}}
+=(1+\alpha)R_B
+}.
+\]
+
+频带利用率为
+\[
+\eta_b=\frac{R_b}{B_{\mathrm{2PSK}}}
+=\frac{R_b}{(1+\alpha)R_B}.
+\]
+对于2PSK，\(R_b=R_B\)，所以
+\[
+\boxed{
+\eta_b=\frac{1}{1+\alpha}
+}.
+\]
+代入 \(\alpha=0.4\) 得
+\[
+\eta_b=\frac{1}{1.4}
+=\frac{5}{7}
+\approx0.714\ \mathrm{bit/(s\cdot Hz)}.
+\]
+
+\subsection{为什么 \(B_{\mathrm{2PSK}}=2B_{\mathrm{bb}}=(1+\alpha)R_B\)}
+
+这里的 \(B_{\mathrm{bb}}\) 表示从零频率到正频率截止点的基带单边带宽。升余弦基带频谱的完整范围为
+\[
+-B_{\mathrm{bb}}\le f\le B_{\mathrm{bb}},
+\]
+并且
+\[
+B_{\mathrm{bb}}=\frac{1+\alpha}{2}R_B.
+\]
+基带信号乘以实载波 \(\cos(2\pi f_ct)\) 后，基带频谱的一份副本搬移到 \(f_c\) 附近。正频率处的已调信号范围为
+\[
+f_c-B_{\mathrm{bb}}
+\le f\le
+f_c+B_{\mathrm{bb}}.
+\]
+因此该频带的宽度为
+\[
+\begin{aligned}
+B_{\mathrm{2PSK}}
+&=(f_c+B_{\mathrm{bb}})
+-(f_c-B_{\mathrm{bb}})\\
+&=2B_{\mathrm{bb}}\\
+&=2\left(\frac{1+\alpha}{2}R_B\right)\\
+&=(1+\alpha)R_B.
+\end{aligned}
+\]
+系数2来自载频左右两侧各有一个宽度为 \(B_{\mathrm{bb}}\) 的边带。
+
+\subsection{带宽不变而信息速率提高到 \(7200\ \mathrm{bit/s}\)}
+
+采用滚降系数为 \(\alpha\) 的 \(M\) 进制PSK时，每个码元携带
+\[
+k=\log_2M
+\]
+个比特，因此
+\[
+R_b=R_B\log_2M,
+\qquad
+R_B=\frac{R_b}{\log_2M}.
+\]
+信道带宽为
+\[
+B=(1+\alpha)R_B
+=\frac{(1+\alpha)R_b}{\log_2M}.
+\]
+
+原2PSK系统的码元速率为 \(2400\ \mathrm{Bd}\)。若带宽和滚降系数均保持不变，新的码元速率仍应保持为
+\[
+R_B=2400\ \mathrm{Bd}.
+\]
+新的信息速率要求为
+\[
+R_b=7200\ \mathrm{bit/s},
+\]
+所以每个码元需要携带
+\[
+k=\frac{R_b}{R_B}
+=\frac{7200}{2400}
+=3\ \mathrm{bit}.
+\]
+所需的相位状态数为
+\[
+M=2^k=2^3=8.
+\]
+因此应把2PSK改为
+\[
+\boxed{\mathrm{8PSK}}.
+\]
+QPSK每个码元只能携带2 bit，在 \(2400\ \mathrm{Bd}\) 下只能达到 \(4800\ \mathrm{bit/s}\)，不能满足题目要求。
+
+\subsection{2PSK和8PSK的区别及信息速率关系}
+
+\(M\)PSK用 \(M\) 种不同的载波相位表示 \(M\) 个码元。第 \(m\) 个码元可以写为
+\[
+s_m(t)=A\cos\left(2\pi f_ct+\frac{2\pi m}{M}\right),
+\qquad m=0,1,\ldots,M-1.
+\]
+
+2PSK有两种相位，通常取 \(0\) 和 \(\pi\)。每个码元携带
+\[
+\log_22=1\ \mathrm{bit}.
+\]
+8PSK有八种相位，相邻相位间隔为
+\[
+\frac{2\pi}{8}=\frac{\pi}{4}.
+\]
+每个码元携带
+\[
+\log_28=3\ \mathrm{bit}.
+\]
+
+信息速率 \(R_b\) 与码元速率 \(R_B\) 的统一关系为
+\[
+\boxed{R_b=R_B\log_2M}.
+\]
+因此
+\[
+\begin{aligned}
+\mathrm{2PSK}:\quad&R_b=R_B,\\
+\mathrm{8PSK}:\quad&R_b=3R_B.
+\end{aligned}
+\]
+
+在码元速率相同时，8PSK的信息速率是2PSK的3倍。在信息速率相同时，8PSK所需码元速率为2PSK的三分之一。
+
+采用相同滚降系数 \(\alpha\) 时，\(M\)PSK的近似信道带宽为
+\[
+B=(1+\alpha)R_B
+=\frac{(1+\alpha)R_b}{\log_2M}.
+\]
+所以在相同带宽和滚降系数下，各系统的码元速率相同，而8PSK的信息速率是2PSK的3倍。
+
+2PSK的两种相位相隔 \(\pi\)，判决区域较大。8PSK的相邻相位只相隔 \(\pi/4\)，在噪声或载波相位误差作用下更容易判错。因此8PSK提高了频带利用率，但在相同误码率要求下通常需要更高的信噪比，调制和解调电路也更复杂。
+
+\section{第八题涉及的知识点位置}
+
+第八题属于第12章“伪随机序列”中的 \(m\) 序列部分。总结PPT应看第208--214页，重点看第209--213页。
+
+\begin{itemize}
+  \item 第208页：\(m\) 序列的产生，先认识线性反馈移存器的结构；
+  \item 第209页：递推方程，说明新输入码元与移位前各级状态的关系；
+  \item 第210页：特征方程（特征多项式），由多项式确定移存器的反馈连接和序列结构；
+  \item 第211页：母函数，表示反馈移存器的输出序列；
+  \item 第212页：最长周期条件，特征多项式为本原多项式时，反馈移存器能够产生 \(m\) 序列；
+  \item 第213页：本原多项式表，用来核对给定多项式能否构成 \(m\) 序列产生器；
+  \item 第214页：\(m\) 序列的均衡性、游程分布和自相关性质。
+\end{itemize}
+
+做第八题所需的知识顺序为
+\[
+\text{八进制数化为二进制系数}
+\longrightarrow
+\text{写出特征多项式}
+\longrightarrow
+\text{确定反馈抽头并画移存器}
+\longrightarrow
+\text{判断本原多项式}
+\longrightarrow
+\text{求周期 }P=2^n-1.
+\]
+
+\subsection{特征多项式的含义}
+
+在第\(k\)次移位之前，约定\(n\)级移存器从第1级到第\(n\)级依次保存
+\[
+a_{k-1},a_{k-2},\ldots,a_{k-n}.
+\]
+新的输入码元由这些状态作模2加得到：
+\[
+a_k=c_1a_{k-1}\oplus c_2a_{k-2}\oplus\cdots\oplus c_na_{k-n},
+\qquad c_i\in\{0,1\}.
+\]
+把反馈连接系数\(c_i\)集中写成一个形式多项式：
+\[
+\boxed{f(x)=c_0+c_1x+c_2x^2+\cdots+c_nx^n},
+\qquad c_0=1,
+\]
+就得到线性反馈移存器的特征多项式。这里的\(x^i\)不是需要代入数值计算的量，而是第\(i\)级延迟或第\(i\)个反馈位置的标记。\(c_i=1\)表示第\(i\)级参加反馈，\(c_i=0\)表示第\(i\)级不参加反馈；最高次数\(n\)表示移存器共有\(n\)级。
+
+例如
+\[
+f(x)=1+x+x^4
+\]
+表示一个4级移存器，\(c_1=c_4=1\)，第1级和第4级参加反馈，其余各级不参加反馈。因此
+\[
+a_k=a_{k-1}\oplus a_{k-4}.
+\]
+若移位前4级状态为
+\[
+(a_{k-1},a_{k-2},a_{k-3},a_{k-4})=(1,0,0,1),
+\]
+则新输入为
+\[
+a_k=1\oplus1=0,
+\]
+移位后的新状态为\((0,1,0,0)\)。
+
+\subsection{特征多项式与递推关系的对应}
+
+在二元域中，加法和减法相同，均为模2加。特征多项式对应的齐次关系为
+\[
+c_0a_k\oplus c_1a_{k-1}\oplus\cdots\oplus c_na_{k-n}=0.
+\]
+由于通常\(c_0=1\)，把\(a_k\)单独写在左边，得到
+\[
+\boxed{a_k=c_1a_{k-1}\oplus c_2a_{k-2}\oplus\cdots\oplus c_na_{k-n}}.
+\]
+因此可以逐项对应：
+\[
+\begin{array}{c|c|c}
+\text{多项式中的项}&\text{递推关系中的项}&\text{框图连接}\\ \hline
+x^i& a_{k-i}&\text{第\(i\)级参加反馈}\\
+\text{无 }x^i&\text{无 }a_{k-i}&\text{第\(i\)级不参加反馈}
+\end{array}
+\]
+例如
+\[
+f(x)=1+x^2+x^5
+\]
+直接对应
+\[
+a_k=a_{k-2}\oplus a_{k-5}.
+\]
+反过来，若已知
+\[
+a_k=a_{k-3}\oplus a_{k-7},
+\]
+则对应的特征多项式为
+\[
+f(x)=1+x^3+x^7.
+\]
+本答疑记录统一采用课程PPT中的约定\(f(x)=1+c_1x+\cdots+c_nx^n\)。
+
+\subsection{什么是\(m\)序列}
+
+线性反馈移存器由若干级二进制移存器和模2加法器组成。模2加法就是异或运算：
+\[
+0\oplus0=0,\qquad 0\oplus1=1,\qquad
+1\oplus0=1,\qquad 1\oplus1=0.
+\]
+每到一个时钟，各级状态向后移动一位，同时把若干级状态的模2和送回输入端，由此不断产生0、1序列。
+
+\textbf{定义}
+一个\(n\)级线性反馈移存器共有\(2^n\)种状态。全零状态经过反馈后仍为全零状态，不能参加正常循环，因此非零状态最多有\(2^n-1\)种。若移存器能够遍历全部非零状态，产生的序列周期达到
+\[
+P_{\max}=2^n-1,
+\]
+则该序列称为最长线性反馈移存器序列，简称\(m\)序列。这里的\(m\)表示maximum，即“最长”，并不是移存器级数。
+
+线性反馈移存器的特征多项式写为
+\[
+f(x)=c_0+c_1x+c_2x^2+\cdots+c_nx^n,
+\qquad c_i\in\{0,1\}.
+\]
+其中\(c_i=1\)表示该位置参加反馈，\(c_i=0\)表示该位置不参加反馈。特征多项式决定反馈连接和序列结构。
+
+线性反馈移存器产生\(m\)序列的充要条件是：特征多项式\(f(x)\)为本原多项式，并且初始状态不为全零。不同的非零初态只会使同一个\(m\)序列发生循环移位，不改变周期。
+
+\textbf{性质}
+设\(P=2^n-1\)，则一个周期内有
+\[
+N_1=2^{n-1},\qquad N_0=2^{n-1}-1,
+\]
+即“1”的数目比“0”的数目多一个。其游程分布和自相关特性与随机序列相似；将0、1映射成\(\pm1\)后，周期自相关函数只有两种取值：
+\[
+R(j)=
+\begin{cases}
+1,&j\equiv0\pmod P,\\[2mm]
+-\dfrac1P,&j\not\equiv0\pmod P.
+\end{cases}
+\]
+它由确定的电路产生，能够重复产生并具有周期性；但均衡性、游程分布和自相关特性又类似随机噪声，所以称为伪随机序列或伪噪声序列。
+
+\subsection{第八题解答}
+
+题目给出9级\(m\)序列本原多项式的八进制表示为
+\[
+(1021)_8.
+\]
+
+\subsubsection{八进制数化为二进制系数}
+
+每个八进制数字换成3位二进制数：
+\[
+1\longrightarrow001,qquad
+0\longrightarrow000,qquad
+2\longrightarrow010,qquad
+1\longrightarrow001.
+\]
+因此
+\[
+(1021)_8=(001\,000\,010\,001)_2.
+\]
+去掉最左侧无意义的两个0，得到
+\[
+(1021)_8=(1000010001)_2.
+\]
+把这些二进制位从左到右依次看成\(c_9,c_8,\ldots,c_1,c_0\)：
+\[
+\begin{array}{c|cccccccccc}
+\text{次数}&9&8&7&6&5&4&3&2&1&0\\ \hline
+c_i&1&0&0&0&0&1&0&0&0&1
+\end{array}
+\]
+所以只有\(c_9,c_4,c_0\)等于1，特征多项式为
+\[
+\boxed{f(x)=x^9+x^4+1}.
+\]
+
+\subsubsection{反馈关系和产生器框图}
+
+由\(f(x)=x^9+x^4+1\)可得递推关系
+\[
+\boxed{a_k=a_{k-4}\oplus a_{k-9}}.
+\]
+因此使用9级移存器，第4级和第9级的状态经过模2加法后反馈到第1级。按此递推关系画图如下：
+
+\begin{center}
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[node distance=5mm and 5mm,>=Latex]
+  \node[smallblock] (d1) {$D_1$};
+  \node[smallblock,right=of d1] (d2) {$D_2$};
+  \node[smallblock,right=of d2] (d3) {$D_3$};
+  \node[smallblock,right=of d3] (d4) {$D_4$};
+  \node[right=7mm of d4] (dots) {$\cdots$};
+  \node[smallblock,right=7mm of dots] (d9) {$D_9$};
+  \node[sum,above=14mm of d1] (xor) {$\oplus$};
+  \draw[line] (d1)--(d2);
+  \draw[line] (d2)--(d3);
+  \draw[line] (d3)--(d4);
+  \draw[line] (d4)--(dots);
+  \draw[line] (dots)--(d9);
+  \draw[line] (d9)--++(15mm,0) node[right]{输出};
+  \coordinate (tap4) at ($(d4.east)+(2.5mm,0)$);
+  \draw[plain] (tap4) |- (xor.east);
+  \draw[plain] (d9.east) ++(5mm,0) coordinate (tap9);
+  \fill (tap9) circle (1.2pt);
+  \draw[plain] (tap9) |- (xor.north);
+  \draw[line] (xor.west) -| ($(d1.west)+(-5mm,0)$) -- (d1.west);
+  \node[below=2mm of d4] {第4级抽头};
+  \node[below=2mm of d9] {第9级抽头};
+\end{tikzpicture}}
+\end{center}
+
+框图的左右方向可以整体反画，只要移位方向、输出端和反馈抽头保持一致即可。判断连接是否正确，最可靠的方法是检查其递推式能否写成\(a_k=a_{k-4}\oplus a_{k-9}\)。
+
+\subsubsection{序列周期}
+
+题目已经说明\((1021)_8\)表示本原多项式，因此它产生的是9级\(m\)序列。只要初始状态不是全零，周期就是
+\[
+\boxed{P=2^9-1=511}.
+\]
+全零初态会使移存器永远保持全零，所以不能选取。
+
+\subsubsection{为什么称为伪随机序列}
+
+该序列由固定反馈关系和初始状态唯一确定，能够重复产生，并且每隔511位重复一次，所以不是真正的随机序列；但在一个周期内，0、1数量基本相等，游程分布近似随机序列，自相关函数除零位移外均很小，统计特性类似随机噪声。因此称为伪随机序列或伪噪声序列。
+
+\section{下一题：偶校验码与汉明码}
+
+以下均以4位信息组\(\bm u=(u_1,u_2,u_3,u_4)\)为输入，并以\(\bm u=1011\)为编码示例。
+
+\subsection{单个偶校验位}
+
+增加一个监督位\(p\)，使5位码字中“1”的总数为偶数：
+\[
+p=u_1\oplus u_2\oplus u_3\oplus u_4.
+\]
+码字为\(\bm c=(u_1,u_2,u_3,u_4,p)\)。这是一个\((5,4)\)线性分组码，编码效率为
+\[
+R_c=\frac{k}{n}=\frac45.
+\]
+其典型生成矩阵和监督矩阵分别为
+\[
+G_{\rm e}=\begin{bmatrix}
+1&0&0&0&1\\0&1&0&0&1\\0&0&1&0&1\\0&0&0&1&1
+\end{bmatrix},
+\qquad
+H_{\rm e}=\begin{bmatrix}1&1&1&1&1\end{bmatrix}.
+\]
+它们满足\(G_{\rm e}H_{\rm e}^{\mathrm T}=0\)。对\(\bm u=1011\)，有
+\[
+p=1\oplus0\oplus1\oplus1=1,
+\qquad \boxed{\bm c=10111}.
+\]
+全部码字为
+\[
+\begin{array}{c|c@{\qquad}c|c}
+\bm u&\bm c&\bm u&\bm c\\\hline
+0000&00000&1000&10001\\
+0001&00011&1001&10010\\
+0010&00101&1010&10100\\
+0011&00110&1011&10111\\
+0100&01001&1100&11000\\
+0101&01010&1101&11011\\
+0110&01100&1110&11101\\
+0111&01111&1111&11110
+\end{array}
+\]
+最小码距为\(d_{\min}=2\)，所以能够保证检出1位错误，但不能纠错。它能够检出任意奇数位错误；偶数位错误可能仍满足偶校验而漏检。
+
+\subsection{系统\((7,4)\)汉明码}
+
+汉明码增加3个监督位。按课件约定，信息位为\(a_6,a_5,a_4,a_3\)，监督位为\(a_2,a_1,a_0\)，监督位满足
+\[
+\begin{aligned}
+a_2&=a_6\oplus a_5\oplus a_4,\\
+a_1&=a_6\oplus a_5\oplus a_3,\\
+a_0&=a_6\oplus a_4\oplus a_3.
+\end{aligned}
+\]
+码字排列为
+\[
+\bm c=(a_6,a_5,a_4,a_3,a_2,a_1,a_0).
+\]
+它是\((7,4)\)码，编码效率为
+\[
+R_c=\frac47.
+\]
+典型生成矩阵为
+\[
+G=\left[I_4\;Q\right]
+=\begin{bmatrix}
+1&0&0&0&1&1&1\\
+0&1&0&0&1&1&0\\
+0&0&1&0&1&0&1\\
+0&0&0&1&0&1&1
+\end{bmatrix}.
+\]
+相应的典型监督矩阵为
+\[
+H=\left[Q^{\mathrm T}\;I_3\right]
+=\begin{bmatrix}
+1&1&1&0&1&0&0\\
+1&1&0&1&0&1&0\\
+1&0&1&1&0&0&1
+\end{bmatrix},
+\qquad GH^{\mathrm T}=0.
+\]
+对信息组\(a_6a_5a_4a_3=1011\)，有
+\[
+\begin{aligned}
+a_2&=1\oplus0\oplus1=0,\\
+a_1&=1\oplus0\oplus1=0,\\
+a_0&=1\oplus1\oplus1=1,
+\end{aligned}
+\]
+所以
+\[
+\boxed{\bm c=1011001}.
+\]
+全部码字为
+\[
+\begin{array}{c|c@{\qquad}c|c}
+\bm u&\bm c&\bm u&\bm c\\\hline
+0000&0000000&1000&1000111\\
+0001&0001011&1001&1001100\\
+0010&0010101&1010&1010010\\
+0011&0011110&1011&1011001\\
+0100&0100110&1100&1100001\\
+0101&0101101&1101&1101010\\
+0110&0110011&1110&1110100\\
+0111&0111000&1111&1111111
+\end{array}
+\]
+
+接收码组\(\bm r\)的校正子为
+\[
+\bm S=H\bm r^{\mathrm T}.
+\]
+若\(\bm S=000\)，认为没有检测到错误；若发生一位错误，\(\bm S\)等于\(H\)中错误位置对应的那一列。由于\(H\)的7列是7个互不相同的非零三位向量，所以能唯一确定7个码元中的任一错误位置。
+
+例如发送\(1011001\)，若第3位出错，接收码组为\(1001001\)。此时
+\[
+\bm S=H\bm r^{\mathrm T}
+=\begin{bmatrix}1\\0\\1\end{bmatrix},
+\]
+它正好等于\(H\)的第3列，故判定第3位错误，将第3位反转后恢复为\(1011001\)。
+
+该汉明码的最小码距为
+\[
+d_{\min}=3.
+\]
+因此它能够纠正1位错误，或者保证检出2位错误。单个偶校验码只有1位校正子，只能判断“校验通过或不通过”；汉明码有3位校正子，\(2^3-1=7\)个非零结果恰好对应7个可能的单比特错误位置。
+
+\subsection{\((7,4)\)汉明码的监督位如何得到}
+
+4个信息位增加\(r\)个监督位后，码长为\(n=4+r\)。若要纠正1位错误，校正子必须能够表示“无错”和\(n\)个不同的错误位置，所以要求
+\[
+2^r\ge n+1=4+r+1.
+\]
+取\(r=3\)时等号成立，故得到\((7,4)\)汉明码。
+
+按课件的码元顺序\((a_6,a_5,a_4,a_3,a_2,a_1,a_0)\)，给7个位置分别指定互不相同的非零三位编号：
+\[
+\begin{array}{c|ccccccc}
+\text{码元}&a_6&a_5&a_4&a_3&a_2&a_1&a_0\\\hline
+\text{编号}&111&110&101&011&100&010&001
+\end{array}
+\]
+把这些编号作为监督矩阵的各列，得到
+\[
+H=
+\begin{bmatrix}
+1&1&1&0&1&0&0\\
+1&1&0&1&0&1&0\\
+1&0&1&1&0&0&1
+\end{bmatrix}.
+\]
+合法码字满足\(H\bm c^{\mathrm T}=0\)，即每一行都满足偶校验：
+\[
+\begin{aligned}
+a_6\oplus a_5\oplus a_4\oplus a_2&=0,\\
+a_6\oplus a_5\oplus a_3\oplus a_1&=0,\\
+a_6\oplus a_4\oplus a_3\oplus a_0&=0.
+\end{aligned}
+\]
+将每行中的监督位单独写在左边，便得到
+\[
+\boxed{\begin{aligned}
+a_2&=a_6\oplus a_5\oplus a_4,\\
+a_1&=a_6\oplus a_5\oplus a_3,\\
+a_0&=a_6\oplus a_4\oplus a_3.
+\end{aligned}}
+\]
+监督位所对应的三列为\(100,010,001\)，组成单位矩阵\(I_3\)，所以每个监督方程中恰好只有一个待求监督位，可以直接由4个信息位计算。
+
+例如信息位\(a_6a_5a_4a_3=1011\)，则
+\[
+a_2=0,\qquad a_1=0,\qquad a_0=1,
+\]
+故码字为\(1011001\)。若第\(j\)位发生一位错误，校正子\(H\bm r^{\mathrm T}\)恰好等于\(H\)的第\(j\)列，从而由上述三位编号指出错误位置。
+
+\section{线性分组码与汉明码题型答题模板}
+
+\subsection{第一步：确定参数}
+
+码长为\(n\)，信息位数为\(k\)，监督位数为
+\[
+r=n-k.
+\]
+编码效率（码率）为
+\[
+\boxed{R_c=\frac{k}{n}}.
+\]
+
+\subsection{第二步：由监督关系写监督矩阵}
+
+先统一码字排列\(\bm c=(a_{n-1},\ldots,a_0)\)。将每个监督方程写成右端为0的形式，每个码元前的0、1系数依次构成\(H\)的一行。合法码字满足
+\[
+\boxed{H\bm c^{\mathrm T}=0}.
+\]
+全部运算均在二元域上进行，即加减法都是模2加。
+
+\subsection{第三步：求典型生成矩阵}
+
+用模2初等行变换，并在必要时统一调整码元列顺序，把监督矩阵化为
+\[
+H=\left[Q^{\mathrm T}\;I_r\right].
+\]
+相应的典型生成矩阵为
+\[
+\boxed{G=\left[I_k\;Q\right]},
+\qquad
+\boxed{GH^{\mathrm T}=0}.
+\]
+若不便直接使用矩阵关系，也可先由监督方程将每个监督位表示成信息位的模2和，再把各信息基向量\(100\cdots0,010\cdots0,\ldots\)分别编码；所得\(k\)个码字依次作为\(G\)的各行。
+
+\subsection{第四步：编码并列出码字}
+
+信息组采用行向量\(\bm u\)，编码公式为
+\[
+\boxed{\bm c=\bm uG\pmod2}.
+\]
+共有\(2^k\)个信息组，因此共有\(2^k\)个合法码字。需要列出全部码字时，令\(\bm u\)从\(00\cdots0\)依次取到\(11\cdots1\)，逐个计算\(\bm uG\)。
+
+\subsection{第五步：求最小码距}
+
+线性分组码中，任意两个码字之和仍为码字，所以最小码距等于非零码字的最小汉明重量：
+\[
+\boxed{d_{\min}=\min_{\bm c\ne0}w(\bm c)}.
+\]
+其中\(w(\bm c)\)表示码字中“1”的个数。
+
+\subsection{第六步：写检错、纠错能力}
+
+保证检出\(e\)位错误的条件为
+\[
+d_{\min}\ge e+1,
+\]
+故最大保证检错位数为
+\[
+\boxed{e_{\max}=d_{\min}-1}.
+\]
+纠正\(t\)位错误的条件为
+\[
+d_{\min}\ge2t+1,
+\]
+故最大保证纠错位数为
+\[
+\boxed{t_{\max}=\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor}.
+\]
+若要求纠正不超过\(t\)位错误，同时保证检出不超过\(e\)位错误，且\(e>t\)，则
+\[
+\boxed{d_{\min}\ge t+e+1}.
+\]
+
+\subsection{第七步：校正子译码}
+
+接收码组为\(\bm r\)，计算校正子
+\[
+\boxed{\bm S=H\bm r^{\mathrm T}}.
+\]
+若\(\bm S=0\)，表示没有检测到错误；若只有第\(j\)位发生错误，则
+\[
+\bm S=H\text{的第\(j\)列}.
+\]
+因此，当\(H\)的各列均为互不相同的非零向量时，可以由校正子唯一确定单比特错误位置，并将该位反转。
+
+\subsection{偶校验码和汉明码的直接公式}
+
+单个偶校验位满足
+\[
+p=u_1\oplus\cdots\oplus u_k,
+\]
+对应\((k+1,k)\)码：
+\[
+H=\begin{bmatrix}1&1&\cdots&1\end{bmatrix},
+\qquad
+G=\left[I_k\;\bm1\right],
+\qquad d_{\min}=2.
+\]
+因此只能保证检出1位错误，不能纠错。
+
+构造纠正1位错误的汉明码时，监督位数满足
+\[
+\boxed{2^r\ge n+1=k+r+1}.
+\]
+完全汉明码满足
+\[
+\boxed{n=2^r-1,\qquad k=2^r-r-1,\qquad d_{\min}=3}.
+\]
+构造\(H\)时，把全部互不相同的非零\(r\)位列向量作为\(H\)的列；将监督位对应的列选为\(I_r\)，即可得到典型监督阵。汉明码能够纠正1位错误，或者保证检出2位错误。
+
+\subsection{考试书写顺序}
+
+\[
+\boxed{
+\text{确定 }(n,k,r)
+\rightarrow H
+\rightarrow G
+\rightarrow \bm c=\bm uG
+\rightarrow R_c
+\rightarrow d_{\min}
+\rightarrow \text{检纠错能力}
+\rightarrow \bm S=H\bm r^{\mathrm T}
+}
+\]
+
+\section{2021年第4题：正交编码与阿达玛矩阵}
+
+\subsection{一、正交编码要解决什么问题}
+
+多个信号（多个用户、多个码字）在同一条信道上同时传输，接收端只有\textbf{一个观测点} $r(t)$，却要把它分开。
+
+设信道输出为
+\[
+r(t)=\sum_{i=1}^{M}a_i s_i(t)+n(t),
+\]
+接收端用第 $j$ 个码字 $s_j(t)$ 做相关（匹配滤波）运算：
+\[
+z_j=\int_0^T r(t)s_j(t)\,\mathrm dt
+=a_jE+\sum_{i\ne j}a_i\int_0^T s_i(t)s_j(t)\,\mathrm dt+n_j .
+\]
+中间那项是其它信号泄漏进来的\textbf{交叉项}。若各码字两两正交，交叉项全部为零，$z_j$ 里只剩本用户的信号加噪声，各路判决互不影响。
+
+这就是"正交"的全部物理意义：\textbf{在同一个观测点上把多路信号分开}。扩频通信里称"多址干扰为零"，误码分析里称"互相关为零"。
+
+\subsection{二、信号正交的定义}
+
+若两个信号 $s_i(t)$、$s_j(t)$ 在观察区间 $[0,T]$ 上满足
+\[
+\int_0^T s_i(t)s_j(t)\,\mathrm dt=0,\qquad i\ne j,
+\]
+则称二者\textbf{正交}。
+
+注意正交是"在指定区间 $[0,T]$ 上积分"的概念，与 $T$ 的选取有关；同一个信号换一个观察区间可能不再正交。
+
+\subsection{三、从码组看正交：互相关与汉明距离}
+
+二元码 $0/1$ 先映射为双极性 $\pm1$（约定 $0\mapsto-1$，$1\mapsto+1$）。设两码组 $\bm a,\bm b$ 长度均为 $N$，其中相同位的个数为 $n_s$，不同位的个数为 $n_d$，则 $n_s+n_d=N$。
+
+内积与归一化相关系数：
+\[
+\sum_{k=0}^{N-1}a_kb_k=n_s-n_d=N-2n_d,\qquad
+\rho_{ab}=\frac1N\sum_{k=0}^{N-1}a_kb_k=1-\frac{2n_d}{N}.
+\]
+汉明距离就是 $d(\bm a,\bm b)=n_d$，于是
+\[
+\boxed{\ \rho_{ab}=0\iff d(\bm a,\bm b)=\frac N2\ }.
+\]
+
+结论：\textbf{两个码组正交，当且仅当它们的汉明距离恰好等于码长的一半}。
+
+自相关情形（自己与自己）：$n_d=0$，$\rho=1$，即相关函数在零延时取峰值 1，其余延时接近 0，这也是同步捕获能利用的性质。
+
+\subsection{四、阿达玛矩阵是什么}
+
+若一个元素只取 $\pm1$ 的 $N$ 阶方阵 $\bm H_N$ 满足
+\[
+\bm H_N\bm H_N^{\mathrm T}=N\bm I_N,
+\]
+则称 $\bm H_N$ 为\textbf{阿达玛矩阵}。
+
+这个条件的含义是：任意两行\textbf{不同}时内积为 $0$，同一行自内积为 $N$。把 $N$ 个行向量看成 $N$ 维空间中的 $N$ 个向量，它们的模长都是 $\sqrt N$ 且两两垂直，因而构成一组\textbf{完备正交基}。
+
+阶数的限制：阿达玛矩阵的阶只能是 $1$、$2$ 或 $4$ 的倍数（必要条件；充分性即"阿达玛猜想"，尚未完全解决）。因此实际中最常用 $2^k$ 阶。
+
+\subsection{五、递归构造（Sylvester 构造）}
+
+\[
+\bm H_1=[1],\qquad
+\bm H_{2N}=\begin{bmatrix}\bm H_N&\bm H_N\\[2pt]\bm H_N&-\bm H_N\end{bmatrix}.
+\]
+口诀：\textbf{复制四块，右下角取负}。
+
+验证：设 $\bm H_N\bm H_N^{\mathrm T}=N\bm I_N$，则
+\[
+\bm H_{2N}\bm H_{2N}^{\mathrm T}
+=\begin{bmatrix}2\bm H_N\bm H_N^{\mathrm T}&0\\0&2\bm H_N\bm H_N^{\mathrm T}\end{bmatrix}
+=2N\bm I_{2N},
+\]
+即 $N\to2N$ 阶仍是阿达玛矩阵。前几级为
+\[
+\bm H_1=[1],\qquad
+\bm H_2=\begin{bmatrix}1&1\\1&-1\end{bmatrix},
+\]
+\[
+\bm H_4=\begin{bmatrix}
+1&1&1&1\\
+1&-1&1&-1\\
+1&1&-1&-1\\
+1&-1&-1&1
+\end{bmatrix}.
+\]
+
+\subsection{六、$\bm H_4$ 具体分析}
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+\hline
+行 & 双极性码组 & 二元形式$(+1\!\to\!0,\,-1\!\to\!1)$ & 相邻跳变次数\\
+\hline
+$r_1$ & $(+1,+1,+1,+1)$ & $0000$ & 0\\
+$r_2$ & $(+1,-1,+1,-1)$ & $0101$ & 3\\
+$r_3$ & $(+1,+1,-1,-1)$ & $0011$ & 1\\
+$r_4$ & $(+1,-1,-1,+1)$ & $0110$ & 2\\
+\hline
+\end{tabular}
+\end{center}
+
+两两核对：任取两行，其汉明距离均为 $2=N/2$，故两两正交。例如 $r_2$ 与 $r_4$：$(+1,-1,+1,-1)$ 与 $(+1,-1,-1,+1)$ 只在第3、4位不同，距离为 $2$。
+
+\textbf{沃尔什矩阵}：把 $\bm H_N$ 的各行按"相邻元素跳变次数"由少到多重新排列，得到沃尔什矩阵 $\bm W_N$。对 $\bm H_4$：
+\[
+\bm W_4=\begin{bmatrix}
+1&1&1&1\\
+1&1&-1&-1\\
+1&-1&-1&1\\
+1&-1&1&-1
+\end{bmatrix},
+\]
+其二元形式为 $0000,\ 0011,\ 0110,\ 0101$，即通常所说的 4 阶 Walsh 码。
+
+\subsection{七、双正交编码}
+
+把正交码组与它们的\textbf{全部反码}合在一起，构成\textbf{双正交码}，码组数由 $N$ 增加到 $2N$。距离关系为：不同正交行之间距离为 $N/2$，某行与其自身反码之间距离为 $N$。因此双正交码的最小距离仍为 $N/2$，但码字数翻倍、码率提高。
+
+\subsection{八、正交编码的特性}
+
+\begin{enumerate}
+\item \textbf{互相关为零}：任意两码字正交，多址干扰理想情况下为零，这是正交编码最本质的优点。
+\item \textbf{相关峰尖锐}：接收端用码字相关，相关函数在零延时处为单峰，\textbf{同步捕获容易}，且抗多径能力强。
+\item \textbf{码字数多}：$N=2^n$ 个码字，可作多址地址码。
+\item \textbf{检错纠错能力}：$d_{\min}=N/2$，可纠正 $t=\left\lfloor\frac{N/2-1}{2}\right\rfloor$ 个错误，仅检错可检出 $N/2-1$ 个错误。
+\item \textbf{编码效率低}：$N$ 个等概码字时 $R_c=\dfrac{\log_2N}{N}$（bit/码元）。正交编码是\textbf{用码长和带宽换可靠性与多址能力}。
+\item \textbf{前提条件严格}：正交性以\textbf{严格时间对齐}为前提，一旦存在时偏，交叉相关不再为零，会重新出现多址干扰；同时需要额外的码组同步开销。
+\end{enumerate}
+
+\subsection{九、用途}
+
+\begin{enumerate}
+\item \textbf{码分多址（CDMA）}：正交码字作用户地址码（3G CDMA/UMTS 中的 Walsh 码），实现同一小区内的无干扰复用。
+\item \textbf{扩展频谱通信}：作为直扩（DS）的扩频码、跳频与跳时序列，用带宽换取信噪比，抗干扰、抗截获。
+\item \textbf{纠错编码}：正交码本身是线性分组码的一种，可直接用于检错、纠错。
+\item \textbf{信号检测}：高斯白噪声信道下相关接收等价于最大似然判决；两正交信号时相干相关接收的误码率为 $P_e=\frac12\mathrm{erfc}\!\left(\sqrt{E_b/N_0}\right)$。
+\item \textbf{同步与信令}：用作序列同步码、帧同步码、地址标识。
+\end{enumerate}
+
+\subsection{十、答题模板}
+
+\[
+\boxed{
+\begin{gathered}
+\text{正交定义：}\int_0^T s_i(t)s_j(t)\mathrm dt=0\ (i\ne j)\\
+\text{码组判据：}d(\bm a,\bm b)=\frac N2\iff \rho_{ab}=0\\
+\text{阿达玛：}\bm H_N\bm H_N^{\mathrm T}=N\bm I_N,\quad
+\bm H_{2N}=\begin{bmatrix}\bm H_N&\bm H_N\\\bm H_N&-\bm H_N\end{bmatrix}\\
+\text{特性：互相关为零、同步易、}d_{\min}=N/2\text{、}R_c=\log_2N/N\text{、要求严格对齐}\\
+\text{用途：CDMA 地址码、扩频码、纠错码、匹配滤波、同步码}
+\end{gathered}
+}
+\]
+
+\section{DSB与SSB：表达式、频谱与实现框图}
+
+\subsection{一、DSB（抑制载波双边带）的表达式}
+
+AM 信号保留了直流载波，接收端可用包络检波，但载波不携带信息且白白占功率。若接收端能够产生同频同相的本地载波，就可以把载波也抑制掉，得到\textbf{抑制载波双边带信号（DSB）}：
+\[
+\boxed{\ s_{\rm DSB}(t)=m(t)\cos\omega_ct\ }.
+\]
+
+与AM（$s_{\rm AM}=[A_0+m(t)]\cos\omega_ct$）相比，DSB只是去掉了直流分量 $A_0\cos\omega_ct$。
+
+\subsection{二、DSB 的频谱}
+
+由频域相乘性质（\textbf{移频原理}）：
+\[
+\boxed{\ S_{\rm DSB}(f)=\frac12\Big[M(f-f_c)+M(f+f_c)\Big]\ }.
+\]
+
+即基带频谱 $M(f)$ 先向\textbf{正频}搬移 $f_c$（得到下边带），再向\textbf{负频}搬移 $f_c$（得到上边带），两个副本各乘 $1/2$。若 $m(t)$ 的频谱在 $\pm f_H$ 以内，则已调信号占 $[f_c-f_H,\ f_c+f_H]$。
+
+频谱图（以 $m(t)=\cos2000\pi t+\cos4000\pi t$ 为例，$f_c=50\ \mathrm{kHz}$）：
+
+\figbox{%
+\begin{tikzpicture}[x=0.85cm,y=1cm]
+\draw[->] (-3.4,0)--(3.4,0) node[right]{$f$ (kHz)};
+\draw[->] (0,0)--(0,2.4) node[above]{$|M(f)|$};
+\foreach \xx in {-2,-1,1,2}{\draw[->,thick] (\xx,0)--(\xx,1.7) node[above,font=\scriptsize]{$\tfrac12$};}
+\end{tikzpicture}}{基带频谱 $M(f)$：谱线位于 $\pm1$、$\pm2$ kHz，每条幅度 $\tfrac12$}
+
+\figbox{%
+\begin{tikzpicture}[x=2.2cm,y=1.6cm]
+\draw[->] (0,0)--(0,2.2) node[above]{$|S_{\rm DSB}(f)|$};
+\draw (0,0)--(1.8,0);
+\draw[decorate,decoration={zigzag,segment length=3mm,amplitude=0.8mm}] (1.8,0)--(2.2,0);
+\draw[->] (2.2,0)--(3.9,0) node[right]{$f$ (kHz)};
+\node[below,font=\scriptsize] at (0,0) {$0$};
+\draw[dashed] (3.0,0)--(3.0,1.9);
+\node[below,font=\scriptsize] at (3.0,0) {$f_c=50$};
+\foreach \xx/\lab in {2.5/48,2.75/49,3.25/51,3.5/52}{\draw[->,thick] (\xx,0)--(\xx,1.6) node[above,font=\scriptsize]{$\lab$};}
+\end{tikzpicture}}{DSB 频谱（正频部分，负频对称）：谱线位于 $48,49,51,52$ kHz，载频 $50$ kHz 处\textbf{没有谱线}，带宽 $B=52-48=4$ kHz}
+
+\subsection{三、DSB 的带宽、功率与特点}
+
+\begin{align}
+B_{\rm DSB}&=2f_H,&P_{\rm DSB}&=\frac12\mathrm{E}\big[m^2(t)\big].
+\end{align}
+
+特点：只保留边带、功率全部用于信息，\textbf{功率利用率100\%}；但\textbf{包络不与带符号的 $m(t)$ 成正比}，不能包络检波，必须\textbf{相干解调}；解调时需同频同相的本地载波。
+
+相干解调（乘 $2\cos\omega_ct$ 后低通）：
+\begin{equation}
+2s_{\rm DSB}(t)\cos\omega_ct=m(t)+m(t)\cos2\omega_ct
+\quad\Longrightarrow\quad
+y(t)=\operatorname{LPF}\{\cdot\}=m(t).
+\end{equation}
+
+\subsection{四、SSB 的表达式}
+
+DSB 的上、下边带包含\textbf{同一份消息}，只发送其中一个边带即可，带宽由 $2f_H$ 减为 $f_H$，这就是\textbf{单边带（SSB）}。
+
+引入\textbf{希尔伯特变换}：
+\begin{equation}
+\widehat m(t)=m(t)*\frac1{\pi t},\qquad \widehat M(f)=-\mathrm{j}\,\operatorname{sgn}(f)\,M(f),
+\end{equation}
+即在频域把正频部分相移 $-90^\circ$、负频部分相移 $+90^\circ$。
+
+\begin{align}
+\boxed{\ s_{\rm USB}(t)=\frac12\Big[m(t)\cos\omega_ct-\widehat m(t)\sin\omega_ct\Big]\ },\qquad
+\boxed{\ s_{\rm LSB}(t)=\frac12\Big[m(t)\cos\omega_ct+\widehat m(t)\sin\omega_ct\Big]\ }.
+\end{align}
+其中 $1/2$ 是"由 DSB 滤波得到"时的约定；若省略，整体幅度与功率相应变化。
+
+\subsection{五、SSB 的两种实现方法}
+
+\subsubsection*{1. 滤波法}
+
+\figbox{%
+\begin{tikzpicture}[node distance=8mm]
+\node[smallblock] (in) at (0,0) {$m(t)$};
+\node[smallblock,right=9mm of in] (mul) {$\times\cos\omega_ct$};
+\node[smallblock,right=9mm of mul] (bpf) {边带滤波器\\BPF};
+\node[right=9mm of bpf] (out) {$s_{\rm SSB}(t)$};
+\draw[line] (in)--(mul)--(bpf)--(out);
+\node[below=4mm of bpf,font=\scriptsize]{保留上边带(USB)或下边带(LSB)};
+\end{tikzpicture}}{SSB 滤波法：先乘载波再用陡峭的边带滤波器滤掉一个边带}
+
+原理：$m(t)\cos\omega_ct$ 得到 DSB，再用一个通带只覆盖单边带的滤波器滤掉另一边带。$H(f)$ 在保留边带内为常数、在另一边带为零。
+
+\subsubsection*{2. 相移法}
+
+\figbox{%
+\begin{tikzpicture}[node distance=8mm]
+\node[smallblock] (in) at (0,0) {$m(t)$};
+\node[smallblock] (ps) at (0,1.35) {移相 $90^\circ$};
+\node[smallblock] (mul1) at (2.7,1.35) {$\times\cos\omega_ct$};
+\node[smallblock] (mul2) at (2.7,0) {$\times\sin\omega_ct$};
+\node[sum] (add) at (5.0,0.67) {$+$};
+\node[right=10mm of add] (out) {$s_{\rm SSB}(t)$};
+\draw[line] (in)--(ps);
+\draw[line] (ps)--(mul1);
+\draw[line] (in)--(mul2);
+\draw[line] (mul1.east)--++(4mm,0) |- (add.north);
+\draw[line] (mul2.east)--++(4mm,0) |- (add.south);
+\draw[line] (add)--(out);
+\end{tikzpicture}}{SSB 相移法：$m(t)$ 一路直接乘 $\cos\omega_ct$，另一路经 $90^\circ$ 移相（希尔伯特变换）后乘 $\sin\omega_ct$，两路相加}
+
+原理：$\widehat m(t)\sin\omega_ct$ 的频谱恰好落在 DSB 的\textbf{另一半}上，与 $m(t)\cos\omega_ct$ 相加后，一个边带被\textbf{相消}、另一个被\textbf{加强}。相移法只需一只宽频带 $90^\circ$ 移相器，不需要陡峭的滤波器。
+
+\subsubsection*{3. 两种方法的比较}
+
+\begin{center}
+\begin{tabular}{p{3.2cm}p{5.8cm}p{5.8cm}}
+\toprule
+比较项目 & 滤波法 & 相移法\\
+\midrule
+核心器件 & 陡峭的边带滤波器 & $90^\circ$ 移相器（希尔伯特变换器）\\
+频谱搬移 & 先搬移后滤波 & 两路正交合成，边带自然相消\\
+滤波要求 & 滤波器过渡带很窄，难以实现 & 无需陡峭滤波器，但移相器须在 $0\sim f_H$ 内幅频平坦、相位准确\\
+硬件复杂度 & 滤波器（尤其是低频段） & 移相器（可用数模混合或 Hilbert 变换器实现）\\
+适用场合 & 载频较高、可用石英滤波器等高Q器件 & 载频较低或要求宽带平坦时\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{六、SSB 的带宽、功率与特点}
+
+\begin{align}
+B_{\rm SSB}&=f_H,&P_{\rm SSB}&=\frac12P_{\rm DSB}.
+\end{align}
+
+特点：带宽是 DSB 的一半，功率也减半，但信噪比性能与 DSB 相当（因带宽减半、噪声功率同步减半）；解调同样需要相干解调，且本地载波相位误差会使输出\textbf{混入 $\widehat m(t)$}，一般不只是幅度缩放，因此对同步精度要求更高。
+
+\subsection{七、本节要点}
+
+\[
+\boxed{
+\begin{gathered}
+\text{DSB：}\ s(t)=m(t)\cos\omega_ct,\quad S(f)=\tfrac12\big[M(f-f_c)+M(f+f_c)\big]\\
+B_{\rm DSB}=2f_H,\quad P_{\rm DSB}=\tfrac12\mathrm{E}[m^2],\quad \text{必须相干解调}\\
+\text{SSB：}\ s_{\rm USB}=\tfrac12\big[m\cos\omega_ct-\widehat m\sin\omega_ct\big],\quad
+s_{\rm LSB}=\tfrac12\big[m\cos\omega_ct+\widehat m\sin\omega_ct\big]\\
+B_{\rm SSB}=f_H;\quad \text{实现：滤波法（边带滤波器）与相移法（}90^\circ\text{移相）}
+\end{gathered}
+}
+\]
+
+
+\section{什么是希尔伯特变换}
+
+\subsection{一、定义}
+
+希尔伯特变换定义为把信号与核 $\dfrac1{\pi t}$ 作卷积：
+\begin{equation}
+\widehat x(t)=\mathcal H\{x(t)\}=x(t)*\frac1{\pi t}
+=\int_{-\infty}^{\infty}x(\tau)\frac1{\pi(t-\tau)}\,\mathrm d\tau .
+\end{equation}
+
+在频域上它等价于一个\textbf{全通网络}（幅度谱不变，只改相位）：
+\begin{equation}
+\boxed{\ \widehat X(f)=-\mathrm{j}\,\operatorname{sgn}(f)\,X(f)\ },\qquad
+\operatorname{sgn}(f)=\begin{cases}1,&f>0\\0,&f=0\\-1,&f<0.\end{cases}
+\end{equation}
+
+即：\textbf{正频率分量整体移相 $-90^\circ$，负频率分量整体移相 $+90^\circ$，幅度一律不变}。
+
+\subsection{二、直观理解}
+
+\begin{enumerate}
+\item 理想希尔伯特变换器就是一只\textbf{理想 $90^\circ$ 移相器}：对所有频率的相移都是常数 $\mp90^\circ$，与频率无关，所以幅度谱不变（全通）。
+\item 核 $\dfrac1{\pi t}$ 是奇函数，作用是\textbf{把正负频率拧向相反方向}——这正是单边带能"相消掉一个边带"的数学根源。
+\item 因为 $\operatorname{sgn}(0)=0$，\textbf{直流分量被完全消掉}：$\mathcal H\{A\}=0$。
+\end{enumerate}
+
+\subsection{三、常用性质}
+
+\begin{align}
+\mathcal H\big\{\mathcal H\{x(t)\}\big\}&=-x(t)+m_x &&\text{（二次变换为负，去掉均值）},\\
+\mathcal H\big\{\frac{\mathrm d x}{\mathrm dt}\big\}&=\frac{\mathrm d}{\mathrm dt}\mathcal H\{x(t)\},\\
+\int_{-\infty}^{\infty}|\widehat x(t)|^2\mathrm dt&=\int_{-\infty}^{\infty}|x(t)|^2\mathrm dt &&\text{（能量守恒）}.
+\end{align}
+
+\subsection{四、常用变换对}
+
+\begin{center}
+\begin{tabular}{c|c}
+\toprule
+$x(t)$ & $\widehat x(t)$\\
+\midrule
+$\cos\omega_0t$ & $\sin\omega_0t$\\
+$\sin\omega_0t$ & $-\cos\omega_0t$\\
+$A\cos(\omega_0t+\varphi)$ & $A\sin(\omega_0t+\varphi)$\\
+常数 $A$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{五、解析信号}
+
+把信号与其希尔伯特变换组合成复信号
+\begin{equation}
+z(t)=x(t)+\mathrm{j}\widehat x(t)=2\int_0^{\infty}X(f)e^{\mathrm{j}2\pi ft}\,\mathrm df,
+\end{equation}
+称为\textbf{解析信号}：它\textbf{只含正频率分量}，幅度为 $|z(t)|$（即包络），相位为 $\arg z(t)$。
+
+注意区分：\textbf{取虚部} $\operatorname{Im}\{x\}$ 与"只保留正频"并不等价；\textbf{解析信号}才是严格的单边带谱。
+
+\subsection{五、在通信中的应用}
+
+\begin{enumerate}
+\item \textbf{SSB 的产生（相移法）}：$s_{\rm USB}=\tfrac12\big[m\cos\omega_ct-\widehat m\sin\omega_ct\big]$，$\widehat m$ 的边带与 $m\cos\omega_ct$ 的边带正交，一个相消、一个加强。
+\item \textbf{SSB 的相干解调}：乘 $2\cos\omega_ct$ 低通后得 $m(t)$；但本地载波存在相位误差 $\theta$ 时，输出为 $\tfrac12\big[m(t)\cos\theta+\widehat m(t)\sin\theta\big]$，\textbf{混入了 $\widehat m(t)$}，一般不只是幅度缩放。因此 SSB 对载波同步精度要求比 DSB 高。
+\item \textbf{I/Q 正交解调}：I、Q 两支路分别与 $\cos\omega_ct$、$\sin\omega_ct$ 相乘低通，就得到同相分量与正交分量。
+\item \textbf{包络/相位提取}：由解析信号的模与幅角得到包络与瞬时相位。
+\end{enumerate}
+
+\subsection{六、实现方法}
+
+\begin{enumerate}
+\item \textbf{模拟（Hilbert 变换器）}：把信号分成两路，一路经全通网络移相 $+90^\circ$，一路延时 $T/4$（提供 $-90^\circ$），再相减即得希尔伯特变换。
+
+\figbox{%
+\begin{tikzpicture}[node distance=8mm]
+\node[smallblock] (in) at (0,0) {$x(t)$};
+\node[smallblock,above=9mm of in] (ap) {全通网络\\移相$+90^\circ$};
+\node[smallblock,below=9mm of in] (dl) {延时$T/4$};
+\node[sum,right=13mm of in] (s) {$-$};
+\node[right=9mm of s] (out) {$\widehat x(t)$};
+\draw[line] (in)--(ap);
+\draw[line] (in)--(dl);
+\draw[line] (ap.east)--++(4mm,0) |- (s.north);
+\draw[line] (dl.east)--++(4mm,0) |- (s.south);
+\draw[line] (s)--(out);
+\end{tikzpicture}}{希尔伯特变换器：全通网络提供 $+90^\circ$，延时 $T/4$ 提供 $-90^\circ$，两路相减}
+
+延时 $T/4$ 只能对 $f<4/T$ 的频率提供准确的 $90^\circ$，故工作带宽受限，需要多级级联或补偿。
+\item \textbf{数字（FFT 法）}：对 $N$ 点 FFT 结果，正频乘 $-\mathrm{j}$、负频乘 $+\mathrm{j}$、直流置零，再作 IFFT 即得 $\widehat x(t)$。
+\end{enumerate}
+
+\subsection{七、易错点}
+
+\begin{itemize}
+\item $\widehat x(t)$ \textbf{不是} $x(t)$ 的"虚部"，也不是"反相信号"。
+\item 希尔伯特变换\textbf{不改变幅度}（全通），这一点与"取虚部"不同。
+\item $\mathcal H\{\mathcal H\{x\}\}=-x$ 只对\textbf{零均值}信号成立，否则会丢掉直流。
+\item 单音信号的希尔伯特变换是\textbf{正弦}而不是余弦，且幅值不变。
+\end{itemize}
+
+\section{A律13折线PCM抽样编码全过程（2021年第11题相关知识点）}
+
+\subsection{一、为什么要压扩（非均匀量化）}
+
+语音、视频等信号的幅度范围很大，而人们听觉对小信号的敏感度远高于大信号。若用\textbf{均匀量化}，小信号区域精度太低（量化误差相对很大），大信号区域却精度过剩，码率被浪费。
+
+做法是：发送端先对样值做\textbf{压缩}（$y=F(x)$，斜率大处输入大、输出小），量化在压缩域内\textbf{均匀}进行；接收端做\textbf{扩张}（$x=F^{-1}(y)$）还原。两端压扩特性互补，总效果是\textbf{非均匀量化}——小信号间隔小、精度高，大信号间隔大、精度低，等效于提高小信号的信噪比。
+
+\subsection{二、A律与13折线的由来}
+
+A律（A$=87.6$，中国与欧洲使用）的精确表达式为
+\[
+F(x)=\frac{Ax}{1+\ln A}\quad |x|\le\frac1A,\qquad
+F(x)=\frac{1+\ln(Ax)}{1+\ln A}\quad \frac1A<|x|\le1,
+\]
+工程上用\textbf{13折线}分段线性逼近它。
+
+折线的构成：正半轴按幅度比分成8个不均匀段，负半轴完全对称。
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+\toprule
+段落序号 & 段落码 & 段起始电平 $L_s/\Delta$ & 段内量化间隔 $\Delta_s/\Delta$ & 段内电平个数\\
+\midrule
+1 & 000 & 0    & 1  & 16\\
+2 & 001 & 16   & 1  & 16\\
+3 & 010 & 32   & 2  & 16\\
+4 & 011 & 64   & 4  & 16\\
+5 & 100 & 128  & 8  & 16\\
+6 & 101 & 256  & 16 & 16\\
+7 & 110 & 512  & 32 & 16\\
+8 & 111 & 1024 & 64 & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+正半轴共 $8$ 段（总幅值 $2048\Delta=2^{11}\Delta$）。注意第1、2段的段内间隔相同（都是 $\Delta$），落在同一条直线上；又因A律在原点附近为 $y=x$（斜率为 $+1$，正负两侧共线），正负半轴各靠原点的两段实际构成\textbf{穿过原点的一条直线}。于是直线段总数为
+\[
+\boxed{1\ (\text{过原点})+6\ (\text{正})+6\ (\text{负})=13},
+\]
+这就是"13折线"的来历。
+
+\subsection{三、8位码组的结构}
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\toprule
+极性码 & 段落码 & 段内码\\
+\midrule
+$C_1$（1位） & $C_2C_3C_4$（3位） & $C_5C_6C_7C_8$（4位）\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+极性码 $C_1$：抽样值 $m\ge0$ 时取 $1$，$m<0$ 时取 $0$。段落码按段号减1写成3位二进制。段内码按段内序号 $j$ 写成4位自然二进制。
+
+\subsection{四、逐次比较编码器}
+
+\figbox{%
+\begin{tikzpicture}[node distance=8mm]
+\node[smallblock] (in) at (0,0) {抽样值 $m_s$};
+\node[smallblock,above=9mm of in] (pol) {极性判决\\$C_1$};
+\node[smallblock,below=9mm of in] (rect) {整流\\$|m_s|$};
+\node[smallblock,right=11mm of rect] (seg) {段落判决\\$C_2C_3C_4$};
+\node[smallblock,right=11mm of seg] (intra) {段内判决\\$C_5\!-\!C_8$};
+\node[right=11mm of intra] (out) {8位PCM码组};
+\draw[line] (in)--(pol);
+\draw[line] (in)--(rect);
+\draw[line] (rect)--(seg);
+\draw[line] (seg)--(intra);
+\draw[line] (intra)--(out);
+\end{tikzpicture}}{逐次比较型A律13折线PCM编码器}
+
+\textbf{第一步（极性）}：判断 $m_s$ 的正负，确定 $C_1$。
+
+\textbf{第二步（段落）}：用 $C_2,C_3,C_4$ 三个比较器逐次判决，权值依次为 $128\Delta,\ 512\Delta,\ 1024\Delta$（后续比较的门限随前一次结果而定）：
+
+\begin{itemize}
+\item $C_2$（权 $128\Delta$）：$|m_s|\ge128\Delta$ 则 $C_2=1$，范围落到 $[128,2048]\Delta$ 的4段；否则 $C_2=0$，落到 $[0,128]\Delta$ 的4段。
+\item $C_3$（权 $512\Delta$）：若 $C_2=1$ 则与 $512\Delta$ 比；若 $C_2=0$ 则与 $32\Delta$ 比。
+\item $C_4$（权 $1024\Delta$）：若 $C_2=1,C_3=1$ 则与 $1024\Delta$ 比；若 $C_2=0,C_3=1$ 则与 $64\Delta$ 比；若 $C_2=0,C_3=0$ 则与 $16\Delta$ 比。
+\end{itemize}
+
+\textbf{第三步（段内）}：确定第 $i$ 段后，段内间隔为 $\Delta_s$，从段起始电平 $L_s$ 起算余量，用权值 $8\Delta_s,\ 4\Delta_s,\ 2\Delta_s,\ \Delta_s$ 逐次比较，得到段内序号
+\[
+j=\left\lfloor\frac{|m_s|-L_s}{\Delta_s}\right\rfloor,\qquad j=0,1,\dots,15,
+\]
+再把 $j$ 写成4位自然二进制码。
+
+\subsection{五、译码过程与7/11位变换}
+
+接收端译码的核心是 \textbf{7/11位变换}：把"段落码+段内码"这7位幅度码，还原成\textbf{11位均匀量化幅度码}（线性码），即
+\[
+\text{11位线性码}=L_s+j\,\Delta_s \quad(\text{以最小间隔 }\Delta\text{计}),
+\]
+其取值范围 $0\sim2047$ 正好用11位表示。11位线性码经幅度并路加上极性码（$C_1$）后再作极性并路，即得到译码输出。
+
+译码电平通常取\textbf{量化间隔的中点}：
+\[
+\widehat m=\pm\bigl(L_s+(j+\tfrac12)\Delta_s\bigr).
+\]
+因此"11位幅度码"有两个取法，考试中把两者都写上最稳妥：
+\begin{itemize}
+\item 编码\textbf{量化区间下端} $L_s+j\Delta_s$；
+\item 编码\textbf{重建中点}（即译码电平）$L_s+(j+\tfrac12)\Delta_s$。
+\end{itemize}
+
+\subsection{六、量化误差与码率}
+
+量化误差 $e_q=\widehat m-m_s$，其绝对值不超过段内间隔的一半：$|e_q|\le\Delta_s/2$。小信号落在第1、2段，$\Delta_s=\Delta$，精度最高；大信号落在第8段，$\Delta_s=64\Delta$，精度最低——这正是压扩要的效果。
+
+若抽样频率为 $f_s$，则PCM码率为 $R_b=8f_s$。话音频带 $300\sim3400\ \mathrm{Hz}$ 取 $f_s=8\ \mathrm{kHz}$ 时，$R_b=64\ \mathrm{kbit/s}$。
+
+
+\section{2021年第11题：A律13折线PCM编码}
+
+\subsection{题目}
+
+抽样值为
+\[
+m_s=-95\Delta,
+\]
+采用A律13折线PCM编码。求8位PCM码组、译码电平、量化误差及相应的11位均匀量化幅度码。
+
+\subsection{8位PCM码组的结构}
+
+A律13折线的8位码组为
+\[
+\boxed{C_1\ C_2C_3C_4\ C_5C_6C_7C_8},
+\]
+其中，$C_1$为极性码，$C_2C_3C_4$为段落码，$C_5C_6C_7C_8$为段内码。极性码规定为
+\[
+C_1=\begin{cases}
+1,&m_s\ge0,\\
+0,&m_s<0.
+\end{cases}
+\]
+由于$m_s=-95\Delta<0$，故
+\[
+\boxed{C_1=0}.
+\]
+幅度编码对$|m_s|=95\Delta$进行。
+
+\subsection{段落码}
+
+正半轴八个段落的范围和量化间隔为
+\[
+\begin{array}{c|c|c|c}
+\toprule
+\text{段号}&\text{段落码}&\text{幅度范围}&\text{段内间隔}\\
+\midrule
+1&000&[0,16)\Delta&\Delta\\
+2&001&[16,32)\Delta&\Delta\\
+3&010&[32,64)\Delta&2\Delta\\
+4&011&[64,128)\Delta&4\Delta\\
+5&100&[128,256)\Delta&8\Delta\\
+6&101&[256,512)\Delta&16\Delta\\
+7&110&[512,1024)\Delta&32\Delta\\
+8&111&[1024,2048)\Delta&64\Delta\\
+\bottomrule
+\end{array}
+\]
+因为
+\[
+64\Delta\le95\Delta<128\Delta,
+\]
+所以抽样值位于第4段，段落码、段起始电平和段内间隔分别为
+\[
+\boxed{C_2C_3C_4=011},\qquad
+L_s=64\Delta,\qquad \Delta_s=4\Delta.
+\]
+
+\subsection{段内码}
+
+段内序号为
+\[
+j=\left\lfloor\frac{|m_s|-L_s}{\Delta_s}\right\rfloor
+=\left\lfloor\frac{95-64}{4}\right\rfloor=7.
+\]
+十进制数7写成4位自然二进制数为
+\[
+7=(0111)_2,
+\]
+故
+\[
+\boxed{C_5C_6C_7C_8=0111}.
+\]
+完整的8位PCM码组为
+\[
+\boxed{C_1C_2C_3C_4C_5C_6C_7C_8
+=0\ 011\ 0111=00110111}.
+\]
+
+\subsection{量化区间与译码电平}
+
+第$j=7$个量化区间在正半轴上的下、上端分别为
+\[
+L_{\text{下}}=L_s+j\Delta_s
+=64\Delta+7\times4\Delta=92\Delta,
+\]
+\[
+L_{\text{上}}=L_{\text{下}}+\Delta_s=96\Delta.
+\]
+因此幅度$95\Delta$落在$[92\Delta,96\Delta)$内。原抽样值为负，故原信号轴上的量化区间为
+\[
+\boxed{(-96\Delta,-92\Delta]}.
+\]
+
+译码电平取量化区间中点：
+\[
+|\widehat m|
+=L_s+\left(j+\frac12\right)\Delta_s
+=64\Delta+7.5\times4\Delta
+=94\Delta.
+\]
+恢复极性后
+\[
+\boxed{\widehat m=-94\Delta}.
+\]
+
+若量化误差定义为$e_q=\widehat m-m_s$，则
+\[
+e_q=(-94\Delta)-(-95\Delta)=\boxed{+\Delta},
+\qquad |e_q|=\Delta.
+\]
+若采用$e_q=m_s-\widehat m$的定义，则$e_q=-\Delta$。
+
+\subsection{11位均匀量化幅度码}
+
+译码幅度为$94\Delta$，而
+\[
+94=64+16+8+4+2=(1011110)_2.
+\]
+补足为11位，得到
+\[
+\boxed{00001011110}.
+\]
+也可直接按第4段的7/11位变换写成
+\[
+011\ 0111\quad\longrightarrow\quad
+00001\ 0111\ 10=00001011110.
+\]
+
+\subsection{最终答案}
+
+\[
+\boxed{\begin{aligned}
+\text{8位PCM码组}&:00110111,\\
+\text{译码电平}&:-94\Delta,\\
+\text{量化误差 }(\widehat m-m_s)&:+\Delta,\\
+\text{11位均匀量化幅度码}&:00001011110.
+\end{aligned}}
+\]
+
+\section{2021年第13题答疑：什么是平方环与Costas环}
+
+设接收的2PSK信号为
+\[
+s(t)=m(t)\cos(\omega_ct+\theta),\qquad m(t)\in\{+1,-1\}.
+\]
+载波恢复的困难在于$m(t)$不断正负变化，频谱中没有可直接提取的载波谱线。平方环与Costas环的共同目的，都是消除$m(t)$的影响，恢复与接收载波同频同相的本地载波。
+
+\subsection{平方环}
+
+平方环是“平方非线性变换、提取二倍载频、二分频”的载波恢复环路。输入信号平方后
+\[
+s^2(t)=m^2(t)\cos^2(\omega_ct+\theta)
+=\frac12+\frac12\cos(2\omega_ct+2\theta),
+\]
+其中$m^2(t)=1$，故数据信号被消除。锁相环提取$2f_c$分量，再经过二分频得到$f_c$载波。
+
+\figbox{%
+\begin{tikzpicture}[node distance=9mm]
+\node (in) {$s(t)$};
+\node[block,right=of in] (sq) {平方器};
+\node[block,right=of sq] (pll) {锁相环\\提取$2f_c$};
+\node[block,right=of pll] (div) {二分频};
+\node[right=of div] (out) {$\cos(\omega_ct+\theta)$};
+\draw[line] (in)--(sq);\draw[line] (sq)--(pll);\draw[line] (pll)--(div);\draw[line] (div)--(out);
+\end{tikzpicture}}{平方环的基本组成}
+
+平方环的关键词是
+\[
+\boxed{\text{平方}\ \longrightarrow\ 2f_c\ \longrightarrow\ \text{二分频}\ \longrightarrow\ f_c}.
+\]
+由于二分频不能区分相差$\pi$的两种载波，平方环存在$180^\circ$相位模糊。
+
+\subsection{Costas环}
+
+Costas环又称同相正交环。它把接收信号分别与VCO产生的同相载波$\cos(\omega_ct+\varphi)$和正交载波$\sin(\omega_ct+\varphi)$相乘，经低通得到
+\[
+v_I(t)=\frac12m(t)\cos(\theta-\varphi),
+\qquad
+v_Q(t)=\frac12m(t)\sin(\varphi-\theta).
+\]
+再将两支路输出相乘。因为$m^2(t)=1$，数据符号被消除，形成只与相位误差有关的控制量
+\[
+v_e(t)=K_d\sin\bigl[2(\varphi-\theta)\bigr].
+\]
+该控制量经过环路滤波器调节VCO，使$\varphi\to\theta$。锁定后，VCO的同相输出就是恢复载波，同相支路同时给出解调基带信号。
+
+\figbox{%
+\begin{tikzpicture}[node distance=7mm]
+\node (in) at (0,0) {$s(t)$};
+\node[smallblock] (mi) at (2,1.2) {$\times$};
+\node[smallblock] (mq) at (2,-1.2) {$\times$};
+\node[smallblock,right=of mi] (li) {低通};
+\node[smallblock,right=of mq] (lq) {低通};
+\node[smallblock] (mul) at (6,0) {$v_Iv_Q$};
+\node[smallblock,right=of mul] (lf) {环路\\滤波器};
+\node[smallblock,right=of lf] (vco) {VCO};
+\draw[plain] (in)--(0.8,0);\fill (0.8,0) circle (1.2pt);
+\draw[line] (0.8,0)|-(mi);\draw[line] (0.8,0)|-(mq);
+\draw[line] (mi)--(li);\draw[line] (mq)--(lq);
+\draw[line] (li)-|(mul.north);\draw[line] (lq)-|(mul.south);
+\draw[line] (mul)--(lf);\draw[line] (lf)--(vco);
+\draw[line] (vco.north) |- (mi.east);
+\draw[line] (vco.south) |- (mq.east);
+\node[above=2mm of li] {$v_I$};\node[below=2mm of lq] {$v_Q$};
+\end{tikzpicture}}{Costas环的基本组成}
+
+Costas环的关键词是
+\[
+\boxed{\text{同相、正交两支路}\ \longrightarrow\ \text{相乘形成相位误差}\ \longrightarrow\ \text{控制VCO}}.
+\]
+它既恢复载波，又完成相干解调；它同样存在$180^\circ$相位模糊。
+
+\subsection{核心区别}
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\toprule
+&平方环&Costas环\\
+\midrule
+消除数据的方法&直接把信号平方&同相、正交支路输出相乘\\
+恢复载波的方法&提取$2f_c$后二分频&相位误差闭环控制VCO\\
+能否同时解调&不能直接给出解调数据&同相支路同时输出解调数据\\
+结构&较简单&较复杂\\
+相位模糊&$180^\circ$&$180^\circ$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+一句话记忆：
+\[
+\boxed{\text{平方环靠“倍频再分频”；Costas环靠“I、Q两路比较相位”。}}
+\]
+
+\section{HDB3编码例：$0000\ 0101\ 1111$}
+
+规定第一个非零脉冲取正。输入序列为
+\[
+0000\ 0101\ 1111=000001011111.
+\]
+
+HDB3码以AMI码为基础，把每个连续四零组替换为$000V$或$B00V$。其中，$B$为调节脉冲，极性遵守AMI交替规则；$V$为破坏脉冲，极性与它前面的非零脉冲相同，故意破坏AMI交替规则。从上一个$V$以后统计非零脉冲数：若为奇数，四连零换成$000V$；若为偶数，换成$B00V$。每出现一个$V$，计数重新开始。
+
+本序列开头就是$0000$。从序列开始到该四连零之前，非零脉冲数为0，是偶数，因此
+\[
+0000\longrightarrow B00V.
+\]
+规定第一个非零脉冲为正，故$B=+$。$V$必须与前一个非零脉冲$B$同极性，故$V=+$：
+\[
+0000\longrightarrow {+}_B00{+}_V.
+\]
+
+第5位为0，保持零电平。第6位为信息1，按AMI规则取与前一个非零脉冲$+_V$相反的极性，故为$-$；第7位为0。第8至第12位均为信息1，继续按AMI规则正负交替，依次为$+,-,+,-,+$。
+
+逐位结果为
+\[
+\begin{array}{c|cccccccccccc}
+\text{位置}&1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+\text{信息码}&0&0&0&0&0&1&0&1&1&1&1&1\\
+\text{HDB3码}&+_B&0&0&+_V&0&-&0&+&-&+&-&+
+\end{array}
+\]
+所以
+\[
+\boxed{0000\ 0101\ 1111
+\longrightarrow
+{+}_B00{+}_V\ 0{-}0{+}{-}{+}{-}{+}}.
+\]
+若规定第一个非零脉冲取负，则所有非零脉冲的极性同时反转，编码规律不变。
+
+\section{无线通信中信号衰落的原因及影响}
+
+无线电波从发射端到接收端传播时，会受到自由空间扩散、障碍物遮挡以及反射、绕射和散射等作用。接收信号的幅度、相位和到达时间随位置、时间和频率发生变化，这种现象称为衰落。
+
+\subsection{主要原因}
+
+\begin{enumerate}
+\item \textbf{传播距离造成的路径损耗。}电波能量随传播距离增加而扩散，接收功率的平均值下降。自由空间中接收功率近似与距离平方成反比，实际环境中的下降速度通常更快。
+\item \textbf{建筑物、山体和树木造成的遮挡。}传播路径上的大型障碍物会吸收或阻挡电波，使接收信号的局部平均功率缓慢变化，形成阴影衰落。
+\item \textbf{多径传播。}电波经反射、绕射和散射后沿多条路径到达接收端。各径信号具有不同的衰减、时延和相位，在接收端相量叠加；同相时增强，反相时抵消，形成快速衰落。
+\item \textbf{收发端或周围物体的运动。}运动使各条传播路径产生多普勒频移，信道随时间变化，造成时间选择性衰落。
+\end{enumerate}
+
+路径损耗和阴影效应主要表现为大尺度衰落；多径传播和多普勒效应主要表现为小尺度衰落。
+
+\subsection{对信号传输的影响}
+
+\begin{enumerate}
+\item \textbf{接收信号幅度起伏。}接收功率可能突然下降，出现深衰落，使瞬时信噪比降低，误码率上升，严重时产生通信中断。
+\item \textbf{相位随机变化。}多径分量的相位随时间和位置变化，破坏相干解调所需的载波相位关系。
+\item \textbf{时延扩展和码间串扰。}不同路径的到达时间不同，接收脉冲在时间上展宽，相邻码元相互重叠，产生码间串扰。
+\item \textbf{频率选择性衰落。}宽带信号的不同频率分量经历不同的衰减和相移，使接收波形失真。
+\item \textbf{多普勒扩展。}信号频谱展宽，载波频率发生偏移，增加载波同步和相干解调的困难。
+\end{enumerate}
+
+考试可概括为：无线信道中的路径损耗、阴影遮挡、多径传播和相对运动使接收信号的幅度、相位和时延随机变化，造成信噪比下降、波形失真、码间串扰和同步困难，从而提高误码率，严重时导致通信中断。
+
+\section{门限效应：AM包络检波与相干解调}
+
+门限效应是指：当解调器输入信噪比高于某一门限时，输出信噪比较高，解调基本正常；当输入信噪比下降到门限附近并继续降低时，输出信噪比不再按原有比例缓慢下降，而是突然急剧恶化，输出出现严重失真。发生突变的输入信噪比称为门限信噪比。
+
+设接收的AM信号加窄带噪声为
+\[
+r(t)=[A_c+m(t)+n_c(t)]\cos\omega_ct-n_s(t)\sin\omega_ct,
+\]
+其中$n_c(t)$、$n_s(t)$分别为窄带噪声的同相和正交分量。包络检波器输出为
+\[
+R(t)=\sqrt{[A_c+m(t)+n_c(t)]^2+n_s^2(t)}.
+\]
+当输入信噪比较高并且$A_c+m(t)$远大于噪声时，可作近似
+\[
+R(t)\approx A_c+m(t)+n_c(t).
+\]
+去掉直流分量$A_c$后即可得到$m(t)+n_c(t)$，此时包络检波正常工作。
+
+当输入信噪比很低时，噪声矢量的幅度可以与载波矢量相比，甚至超过载波矢量。此时接收合成矢量频繁绕过原点，包络主要由噪声决定，平方根取模的非线性使信号与噪声相互混合，上式不能再线性化，输出发生严重畸变，输出信噪比急剧下降，因而出现门限效应。
+
+相干解调把接收信号乘以同频同相的本地载波，再经过低通滤波。若本地载波为$2\cos\omega_ct$，则低通输出为
+\[
+y(t)=A_c+m(t)+n_c(t).
+\]
+去掉直流后为
+\[
+y_0(t)=m(t)+n_c(t).
+\]
+乘法器和低通滤波器对输入信号进行线性处理，输出始终是有用信号与同相噪声的线性相加，不需要对随机合成包络取模。因此输入信噪比降低时，输出信噪比连续下降，不会出现与包络检波相同的突变门限效应。
+
+结论：
+\[
+\boxed{\text{包络检波是非线性取模，低信噪比时噪声控制包络，存在门限效应；}}
+\]
+\[
+\boxed{\text{相干解调是线性乘法与低通，信号和噪声线性相加，无相同门限效应。}}
+\]
+
+\section{2023年第6题：高斯随机过程通过线性系统}
+
+设高斯广义平稳随机过程$n_i(t)$通过冲激响应为$h(t)$的线性时不变系统，输出为$n_o(t)$。求输出的均值、自相关函数、功率谱密度，并分析输出的概率分布。
+
+系统输出为卷积
+\[
+n_o(t)=n_i(t)*h(t)=\int_{-\infty}^{\infty}h(u)n_i(t-u)\,du.
+\]
+
+设输入均值为$m_i=\mathrm E[n_i(t)]$。输出均值为
+\[
+\begin{aligned}
+m_o&=\mathrm E[n_o(t)]\\
+&=\int_{-\infty}^{\infty}h(u)\mathrm E[n_i(t-u)]\,du\\
+&=m_i\int_{-\infty}^{\infty}h(u)\,du
+=m_iH(0),
+\end{aligned}
+\]
+其中$H(f)$为系统频率响应。若输入为零均值过程，则
+\[
+\boxed{m_o=0}.
+\]
+
+对实平稳过程，输出自相关函数为
+\[
+\begin{aligned}
+R_o(\tau)
+&=\mathrm E[n_o(t)n_o(t+\tau)]\\
+&=\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}
+h(u)h(v)R_i(\tau+u-v)\,du\,dv.
+\end{aligned}
+\]
+令$h_-(t)=h(-t)$，也可写成
+\[
+\boxed{R_o(\tau)=R_i(\tau)*h(\tau)*h_-(\tau)}.
+\]
+若系统或信号为复数形式，第二个冲激响应应写为$h^*(-t)$。
+
+由维纳--辛钦关系，对自相关函数作傅里叶变换：
+\[
+\boxed{S_o(f)=|H(f)|^2S_i(f)}.
+\]
+若输入为双边功率谱密度$n_0/2$的零均值高斯白噪声，则
+\[
+S_i(f)=\frac{n_0}{2},
+\qquad
+\boxed{S_o(f)=\frac{n_0}{2}|H(f)|^2},
+\]
+并且
+\[
+R_o(\tau)=\frac{n_0}{2}
+\int_{-\infty}^{\infty}h(u)h(u+\tau)\,du.
+\]
+输出平均功率为
+\[
+R_o(0)=\int_{-\infty}^{\infty}S_o(f)\,df.
+\]
+
+高斯过程经过线性系统后仍为高斯过程。因为任意有限个输出样值都是输入高斯随机变量的线性组合，而高斯随机变量的线性组合仍服从高斯分布。若输入为广义平稳过程且系统稳定，则输出仍为广义平稳高斯过程。在固定时刻，输出服从
+\[
+n_o(t)\sim\mathcal N(m_o,\sigma_o^2),
+\qquad
+\sigma_o^2=R_o(0)-m_o^2.
+\]
+零均值时
+\[
+\boxed{n_o(t)\sim\mathcal N(0,R_o(0))}.
+\]
+若输入为高斯白噪声，输出虽然仍为高斯过程，但一般不再是白噪声；系统的$|H(f)|^2$对其功率谱进行成形，输出成为有色高斯噪声。
+
+\section{2023年第7题：图像信息速率与最小信道带宽}
+
+图像每帧有$2048\times2048$个像素，每个像素有256个颜色和16个亮度电平，每秒传送60帧。求信息传输速率；若接收信噪比为$30\,\mathrm{dB}$，求最小信道带宽。
+
+每个像素的颜色与亮度共同确定一个像素状态，因此每像素可能状态数为
+\[
+M=256\times16=4096.
+\]
+各状态等概时，每像素的信息量为
+\[
+I_p=\log_2M=\log_2(256\times16)=8+4=12\ \mathrm{bit}.
+\]
+每帧像素数为
+\[
+N_p=2048\times2048=4\,194\,304.
+\]
+每帧信息量为
+\[
+I_f=N_pI_p
+=4\,194\,304\times12
+=50\,331\,648\ \mathrm{bit}.
+\]
+每秒60帧，所需信息传输速率为
+\[
+\begin{aligned}
+R_b&=60I_f\\
+&=60\times50\,331\,648\\
+&=3\,019\,898\,880\ \mathrm{bit/s}\\
+&\approx3.02\times10^9\ \mathrm{bit/s}.
+\end{aligned}
+\]
+
+将$30\,\mathrm{dB}$信噪比换成线性值：
+\[
+\frac SN=10^{30/10}=1000.
+\]
+由香农公式
+\[
+C=B\log_2\left(1+\frac SN\right),
+\]
+理论上可靠传输要求$C\ge R_b$。最小带宽在$C=R_b$时取得：
+\[
+\begin{aligned}
+B_{\min}
+&=\frac{R_b}{\log_2(1+S/N)}\\
+&=\frac{3\,019\,898\,880}{\log_2(1001)}\\
+&\approx3.0298\times10^8\ \mathrm{Hz}\\
+&\approx303\ \mathrm{MHz}.
+\end{aligned}
+\]
+
+最终结果为
+\[
+\boxed{R_b\approx3.02\ \mathrm{Gbit/s}},
+\qquad
+\boxed{B_{\min}\approx303\ \mathrm{MHz}}.
+\]
+
+\section{2023年第9题：2FSK相干解调及误码率}
+
+2FSK相干解调器输入为
+\[
+r(t)=\begin{cases}
+a\cos\omega_1t+n_i(t),&\text{发送1},\\
+a\cos\omega_2t+n_i(t),&\text{发送0},
+\end{cases}
+\]
+其中$n_i(t)$为零均值高斯白噪声。相干解调后每条低通支路的噪声为相互独立的零均值高斯噪声，方差均为$\sigma_n^2$。
+
+\figbox{%
+\begin{tikzpicture}[node distance=7mm]
+\node (in) {$r(t)$};
+\coordinate[right=7mm of in] (b);
+\node[smallblock,above right=7mm and 7mm of b] (bp1) {BPF\\$\omega_1$};
+\node[smallblock,right=of bp1] (m1) {$\times$};
+\node[smallblock,right=of m1] (lp1) {LPF};
+\node[smallblock,below right=7mm and 7mm of b] (bp2) {BPF\\$\omega_2$};
+\node[smallblock,right=of bp2] (m2) {$\times$};
+\node[smallblock,right=of m2] (lp2) {LPF};
+\node[block,right=16mm of $(lp1)!0.5!(lp2)$] (dec) {抽样比较\\$x_1\gtrless x_2$};
+\node[right=of dec] (out) {判决输出};
+\node[above=4mm of m1] (c1) {$2\cos\omega_1t$};
+\node[below=4mm of m2] (c2) {$2\cos\omega_2t$};
+\draw[plain] (in)--(b);\fill (b) circle (1.2pt);
+\draw[line] (b)|-(bp1);\draw[line] (b)|-(bp2);
+\draw[line] (bp1)--(m1);\draw[line] (m1)--(lp1);\draw[line] (lp1)-|(dec.north);
+\draw[line] (bp2)--(m2);\draw[line] (m2)--(lp2);\draw[line] (lp2)-|(dec.south);
+\draw[line] (c1)--(m1);\draw[line] (c2)--(m2);\draw[line] (dec)--(out);
+\end{tikzpicture}}{2FSK相干解调原理框图}
+
+判决规则为
+\[
+x_1>x_2\Rightarrow\widehat a=1,
+\qquad
+x_1<x_2\Rightarrow\widehat a=0.
+\]
+令
+\[
+z=x_1-x_2,
+\]
+则等价判决规则为$z>0$判1，$z<0$判0。
+
+发送1时，两支路抽样值为
+\[
+x_1=a+n_1,\qquad x_2=n_2,
+\]
+故
+\[
+z=a+n_1-n_2.
+\]
+由于$n_1,n_2$独立且均服从$\mathcal N(0,\sigma_n^2)$，所以
+\[
+n_1-n_2\sim\mathcal N(0,2\sigma_n^2),
+\qquad
+z\mid1\sim\mathcal N(a,2\sigma_n^2).
+\]
+发送1却判为0的概率为
+\[
+\begin{aligned}
+P(0\mid1)
+&=P(z<0\mid1)\\
+&=Q\left(\frac{a}{\sqrt2\sigma_n}\right)\\
+&=\frac12\operatorname{erfc}\left(\frac{a}{2\sigma_n}\right).
+\end{aligned}
+\]
+
+发送0时，两支路抽样值为
+\[
+x_1=n_1,\qquad x_2=a+n_2,
+\]
+故
+\[
+z=-a+n_1-n_2,
+\qquad
+z\mid0\sim\mathcal N(-a,2\sigma_n^2).
+\]
+发送0却判为1的概率为
+\[
+\begin{aligned}
+P(1\mid0)
+&=P(z>0\mid0)\\
+&=Q\left(\frac{a}{\sqrt2\sigma_n}\right)\\
+&=\frac12\operatorname{erfc}\left(\frac{a}{2\sigma_n}\right).
+\end{aligned}
+\]
+
+若0、1等概，则总误码率为
+\[
+\begin{aligned}
+P_e
+&=\frac12P(0\mid1)+\frac12P(1\mid0)\\
+&=Q\left(\frac{a}{\sqrt2\sigma_n}\right)\\
+&=\frac12\operatorname{erfc}\left(\frac{a}{2\sigma_n}\right).
+\end{aligned}
+\]
+定义
+\[
+r=\frac{a^2}{2\sigma_n^2},
+\]
+则课件形式为
+\[
+\boxed{P(0\mid1)=P(1\mid0)=P_e
+=\frac12\operatorname{erfc}\sqrt{\frac r2}}.
+\]
+
+\section{数字调制相干与非相干解调误码率公式表}
+
+为避免不同教材中$E_b$、信号码元能量和解调器输入信噪比的定义不同，本表首先统一采用课件记号
+\[
+\boxed{r=\frac{a^2}{2\sigma_n^2}},
+\]
+其中$a$为相干解调后有用信号的抽样幅度，$\sigma_n^2$为一条低通支路抽样噪声的方差。误差函数关系为
+\[
+Q(x)=\frac1{\sqrt{2\pi}}\int_x^\infty e^{-u^2/2}\,du
+=\frac12\operatorname{erfc}\left(\frac{x}{\sqrt2}\right),
+\qquad
+\operatorname{erfc}(x)=1-\operatorname{erf}(x).
+\]
+
+\subsection{二进制数字调制}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{p{22mm}|p{55mm}|p{58mm}}
+\toprule
+调制方式&相干解调&非相干或差分解调\\
+\midrule
+2ASK（OOK）
+&
+$\displaystyle P_e=Q\!\left(\sqrt{\frac r2}\right)
+=\frac12\operatorname{erfc}\!\left(\frac{\sqrt r}{2}\right)$
+&
+包络检波，$r\gg1$且门限$b\approx a/2$：
+$\displaystyle P_e\approx
+\frac14\operatorname{erfc}\!\left(\frac{\sqrt r}{2}\right)
++\frac12e^{-r/4}\approx\frac12e^{-r/4}$\\
+\hline
+2FSK（正交）
+&
+$\displaystyle P_e=Q(\sqrt r)
+=\frac12\operatorname{erfc}\!\left(\sqrt{\frac r2}\right)$
+&
+包络检波：
+$\displaystyle P_e=\frac12e^{-r/2}$\\
+\hline
+2PSK（BPSK）
+&
+$\displaystyle P_e=Q(\sqrt{2r})
+=\frac12\operatorname{erfc}(\sqrt r)$
+&
+不能直接作普通非相干解调；未知绝对相位时应改用2DPSK\\
+\hline
+2DPSK，相干解调加码反变换
+&
+先令$\displaystyle p=\frac12\operatorname{erfc}(\sqrt r)$，则
+$\displaystyle P_e=2p(1-p)$；$r\gg1$时$P_e\approx2p=\operatorname{erfc}(\sqrt r)$
+&
+---\\
+\hline
+2DPSK，差分相干解调
+&
+---
+&
+$\displaystyle P_e=\frac12e^{-r}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+上述相干误码率的性能次序为
+\[
+\boxed{P_{e,\,2\mathrm{PSK}}<P_{e,\,2\mathrm{FSK}}<P_{e,\,2\mathrm{ASK}}}
+\]
+（在相同$r$且大信噪比条件下）。2PSK相干解调性能最好；2DPSK避免绝对相位模糊，但误码性能略差。
+
+\subsection{用比特信噪比$\gamma_b=E_b/N_0$表示的常用公式}
+
+当采用标准能量归一化时，常用公式为
+\[
+\begin{array}{c|c}
+\toprule
+\text{系统}&P_b\\
+\midrule
+\text{BPSK相干}&Q\!\left(\sqrt{2\gamma_b}\right)
+=\dfrac12\operatorname{erfc}(\sqrt{\gamma_b})\\[2mm]
+\text{正交2FSK相干}&Q(\sqrt{\gamma_b})
+=\dfrac12\operatorname{erfc}\!\left(\sqrt{\gamma_b/2}\right)\\[2mm]
+\text{正交2FSK非相干}&\dfrac12e^{-\gamma_b/2}\\[2mm]
+\text{2DPSK差分检测}&\dfrac12e^{-\gamma_b}\\
+\bottomrule
+\end{array}
+\]
+若某教材把“发1时的能量”而不是等概平均比特能量称为$E_b$，2ASK公式会相差一个2，因此2ASK计算应优先使用题目给定的抽样幅度$a$和噪声方差$\sigma_n^2$。
+
+\subsection{QPSK、OQPSK与多进制调制}
+
+QPSK采用Gray映射和相干解调时，每比特误码率与BPSK相同：
+\[
+\boxed{P_{b,\mathrm{QPSK}}
+=Q\!\left(\sqrt{2\gamma_b}\right)
+=\frac12\operatorname{erfc}(\sqrt{\gamma_b})}.
+\]
+其符号错误率为
+\[
+\boxed{P_{s,\mathrm{QPSK}}
+=2Q\!\left(\sqrt{2\gamma_b}\right)
+-Q^2\!\left(\sqrt{2\gamma_b}\right)}.
+\]
+OQPSK与QPSK的误比特性能相同。
+
+对相干MPSK（$M\ge4$），高信噪比下符号错误率近似为
+\[
+\boxed{P_s\approx
+2Q\!\left(\sqrt{\frac{2E_s}{N_0}}\sin\frac\pi M\right)
+=\operatorname{erfc}\!\left(\sqrt{\frac{E_s}{N_0}}\sin\frac\pi M\right)}.
+\]
+Gray映射时可近似取
+\[
+\boxed{P_b\approx\frac{P_s}{\log_2M}},
+\qquad E_s=(\log_2M)E_b.
+\]
+
+对正交MFSK，常用联合界为
+\[
+\boxed{P_{s,\mathrm{coh}}
+\le(M-1)Q\!\left(\sqrt{\frac{E_s}{N_0}}\right)
+=\frac{M-1}{2}\operatorname{erfc}\!\left(\sqrt{\frac{E_s}{2N_0}}\right)},
+\]
+非相干正交MFSK在高信噪比下常用近似为
+\[
+\boxed{P_{s,\mathrm{noncoh}}
+\approx\frac{M-1}{2}\exp\!\left(-\frac{E_s}{2N_0}\right)}.
+\]
+
+\subsection{考试快速记忆}
+
+以课件$r$为自变量，四个最常用公式为
+\[
+\boxed{\begin{aligned}
+2\mathrm{ASK}\text{相干}:&\quad
+P_e=\frac12\operatorname{erfc}\left(\frac{\sqrt r}{2}\right),\\
+2\mathrm{FSK}\text{相干}:&\quad
+P_e=\frac12\operatorname{erfc}\left(\sqrt{\frac r2}\right),\\
+2\mathrm{PSK}\text{相干}:&\quad
+P_e=\frac12\operatorname{erfc}(\sqrt r),\\
+2\mathrm{DPSK}\text{差分}:&\quad
+P_e=\frac12e^{-r}.
+\end{aligned}}
+\]
+同一个$r$下，$\operatorname{erfc}$中根号内的有效系数越大，误码率越低。
+
+\section{生成多项式、生成矩阵与监督矩阵}
+
+\subsection{线性分组码的基本目的}
+
+一个$(n,k)$线性分组码把$k$位信息编成$n$位码字：
+\[
+\text{信息位}\longrightarrow\text{增加$n-k$位监督信息}\longrightarrow\text{码字}.
+\]
+增加监督信息的目的，是使合法码字满足固定的代数关系。接收端检查这些关系，便可检测或纠正传输错误。所有运算均在二元域$\mathrm{GF}(2)$上进行，故加法与减法均为模二加法，即异或。
+
+\subsection{生成矩阵}
+
+对$(n,k)$线性分组码，生成矩阵$G$为$k\times n$矩阵。设信息向量为
+\[
+\bm m=(m_1,m_2,\ldots,m_k),
+\]
+则码字为
+\[
+\boxed{\bm c=\bm mG}.
+\]
+$G$的$k$行是码空间的一组基，任意合法码字都是这些行的线性组合。
+
+系统形式生成矩阵为
+\[
+\boxed{G=[I_k\mid P]}.
+\]
+此时
+\[
+\bm c=\bm m[I_k\mid P]=[\bm m\mid\bm mP],
+\]
+即码字的前$k$位为原信息，后$n-k$位为监督位。
+
+\subsection{循环码与生成多项式}
+
+循环码把码字
+\[
+(c_0,c_1,\ldots,c_{n-1})
+\]
+表示成码多项式
+\[
+c(x)=c_0+c_1x+\cdots+c_{n-1}x^{n-1}.
+\]
+乘以$x$并对$x^n+1$取模，对应码字的循环移位。一个$(n,k)$循环码的全部码多项式都是生成多项式$g(x)$的倍式：
+\[
+\boxed{c(x)=m(x)g(x)}.
+\]
+生成多项式必须满足
+\[
+\boxed{\deg g(x)=n-k},\qquad
+\boxed{g(x)\mid(x^n+1)}.
+\]
+在$\mathrm{GF}(2)$中$+1$与$-1$相同，故也常写为$g(x)\mid(x^n-1)$。
+
+若
+\[
+m(x)=m_0+m_1x+\cdots+m_{k-1}x^{k-1},
+\]
+则
+\[
+c(x)=m_0g(x)+m_1xg(x)+\cdots+m_{k-1}x^{k-1}g(x).
+\]
+因此，将
+\[
+g(x),\ xg(x),\ \ldots,\ x^{k-1}g(x)
+\]
+的系数向量依次作为各行，即可得到循环形式生成矩阵。
+
+例如$(7,4)$循环码取
+\[
+g(x)=x^3+x+1=1+x+x^3.
+\]
+由于
+\[
+x^7+1=(x^3+x+1)(x^4+x^2+x+1),
+\]
+且$\deg g=3=7-4$，故它可以作为生成多项式。按照列顺序$1,x,\ldots,x^6$，有
+\[
+\begin{aligned}
+g(x)&=1+x+x^3,\\
+xg(x)&=x+x^2+x^4,\\
+x^2g(x)&=x^2+x^3+x^5,\\
+x^3g(x)&=x^3+x^4+x^6,
+\end{aligned}
+\]
+从而
+\[
+G=
+\begin{bmatrix}
+1&1&0&1&0&0&0\\
+0&1&1&0&1&0&0\\
+0&0&1&1&0&1&0\\
+0&0&0&1&1&0&1
+\end{bmatrix}.
+\]
+对它作模二初等行变换，可化为系统形式
+\[
+G_s=
+\left[\begin{array}{c|c}I_4&P\end{array}\right]
+=
+\begin{bmatrix}
+1&0&0&0&1&1&0\\
+0&1&0&0&0&1&1\\
+0&0&1&0&1&1&1\\
+0&0&0&1&1&0&1
+\end{bmatrix}.
+\]
+
+\subsection{监督矩阵与伴随式}
+
+监督矩阵$H$为$(n-k)\times n$矩阵。任何合法码字都满足
+\[
+\boxed{\bm cH^{\mathrm T}=\bm0},
+\]
+因而生成矩阵与监督矩阵满足
+\[
+\boxed{GH^{\mathrm T}=0}.
+\]
+若生成矩阵为系统形式
+\[
+G=[I_k\mid P],
+\]
+则二元域中的监督矩阵可直接写成
+\[
+\boxed{H=[P^{\mathrm T}\mid I_{n-k}]}.
+\]
+本例中
+\[
+H=
+\begin{bmatrix}
+1&0&1&1&1&0&0\\
+1&1&1&0&0&1&0\\
+0&1&1&1&0&0&1
+\end{bmatrix}.
+\]
+
+若接收向量为
+\[
+\bm r=\bm c+\bm e,
+\]
+则伴随式为
+\[
+\boxed{\bm s=\bm rH^{\mathrm T}}
+=\bm eH^{\mathrm T}.
+\]
+若$\bm s=0$，则没有检测到错误；若$\bm s\ne0$，则检测到错误。发生单比特错误时，伴随式等于$H$中错误位置对应的那一列。因此，对单纠错汉明码，伴随式等于哪一列，就将哪一位取反。
+
+\subsection{公式汇总}
+
+\[
+\boxed{\begin{gathered}
+\deg g(x)=n-k,\qquad g(x)\mid(x^n+1),\\
+c(x)=m(x)g(x),\qquad \bm c=\bm mG,\\
+GH^{\mathrm T}=0,\qquad \bm cH^{\mathrm T}=0,\\
+\bm s=\bm rH^{\mathrm T},\\
+G=[I_k\mid P],\qquad H=[P^{\mathrm T}\mid I_{n-k}].
+\end{gathered}}
+\]
+
+\section{2024年第1题}
+
+\subsection{随参信道与恒参信道}
+
+恒参信道的传输特性基本不随时间变化，或变化速度远小于信号持续时间，其冲激响应$h(t)$或频率响应$H(f)$可近似看成固定。典型例子有架空明线、电缆、光纤及视距微波中继信道。其主要影响是固定的幅频失真、相频失真和加性噪声，可用固定均衡器补偿。
+
+随参信道的传输特性随时间随机变化，其冲激响应应写成$h(t,\tau)$。典型例子有短波电离层反射信道、移动通信信道和散射信道。其特点是多径传播、时延扩展、多普勒频移及随机衰落，可能形成平坦衰落或频率选择性衰落，通常需要分集、均衡和信道估计。
+
+\subsection{数字通信系统的优缺点及点对点系统组成}
+
+数字通信的优点是抗干扰能力强，可采用再生中继；便于差错控制、加密、存储、交换和数字信号处理；便于时分复用和大规模集成。缺点是在相同信息条件下通常占用较宽频带；对位同步、载波同步等同步系统要求较高；系统设备与处理过程较复杂。
+
+点对点数字通信系统由
+\[
+\boxed{\begin{gathered}
+\text{信源}\to\text{信源编码}\to\text{信道编码}\to\text{数字调制}\to\text{信道}\\
+\to\text{数字解调}\to\text{信道译码}\to\text{信源译码}\to\text{信宿}
+\end{gathered}}
+\]
+组成，并配有载波同步、位同步和帧同步等同步系统。
+
+\subsection{误码率与各因素的定性关系}
+
+\begin{enumerate}
+\item 码间串扰越大，相邻码元对当前抽样值的干扰越强，误码率越高；
+\item 信噪比越大，噪声造成的判决错误越少，误码率越低；
+\item 在信道带宽不变时，码速率越高，码元间隔越短，码间串扰通常越严重，误码率越高；
+\item 码元同步信号的相位抖动越大，实际抽样时刻偏离最佳抽样时刻越多，眼图水平张开度和噪声容限减小，误码率越高。
+\end{enumerate}
+
+\subsection{无码间串扰的时域与频域条件}
+
+设发送码元间隔为$T_s$，收发滤波器和信道的总冲激响应为$h(t)$，最佳抽样时刻为$t_0$。无码间串扰的时域条件为
+\[
+\boxed{
+h(t_0+kT_s)=
+\begin{cases}
+C,&k=0,\\
+0,&k\ne0,
+\end{cases}\qquad k\in\mathbb Z.}
+\]
+即本码元在抽样时刻的响应为$C$，其他码元在该时刻的响应均为零。
+
+若$H(f)$为$h(t)$的傅里叶变换，则奈奎斯特第一准则的频域条件为
+\[
+\boxed{\sum_{k=-\infty}^{\infty}
+H\!\left(f-\frac{k}{T_s}\right)=CT_s.}
+\]
+即把$H(f)$按码元速率$R_s=1/T_s$平移后，各平移频谱的叠加结果在基本频带内为常数。
+
+\subsection{预加重与去加重的目的}
+
+调频系统解调后的噪声功率谱随频率升高而增大，高频端输出信噪比较差。发送端采用预加重网络，预先提升调制信号的高频分量；接收端采用互补的去加重网络，恢复原信号的频谱比例，同时衰减高频噪声。二者配合的目的，是在不改变原信号传输特性的条件下改善调频接收机的输出信噪比。
+
+\section{习题11-8答疑：由非典型生成矩阵化为典型形式}
+
+非典型生成矩阵
+\[
+\mathbf G'=
+\begin{bmatrix}
+1&0&1&1&0&0&0\\
+0&1&0&1&1&0&0\\
+0&0&1&0&1&1&0\\
+0&0&0&1&0&1&1
+\end{bmatrix}
+\]
+与典型生成矩阵的行空间相同，因此只需在$\mathrm{GF}(2)$上作初等行变换，把前$k=4$列化成单位阵。
+
+\subsection{一般步骤}
+
+\begin{enumerate}
+\item 检查前$k$列是否线性无关。若无关，直接以它们为主元列；若相关，先作列置换，把$k$个线性无关的列换到最前面，并记录该置换。
+\item 在$\mathrm{GF}(2)$上做高斯消元：用“某一行加到另一行”（模$2$加，即异或）消去主元列中其余的$1$；必要时交换两行。非零标量只有$1$，所以不需要数乘。
+\item 当前$k$列化为$\mathbf I_k$后，矩阵成为$[\mathbf I_k\ \mathbf P]$，这就是典型形式。
+\item 若第$1$步用过列置换，最后按逆置换把列换回原位置，保证码元坐标顺序与原码一致。
+\end{enumerate}
+
+行变换不改变矩阵的行空间，所以码集（全部许用码组）不变，改变的只是“信息组到码组”的对应关系。
+
+\subsection{本题的行变换过程}
+
+记四行为$\mathbf r_1,\mathbf r_2,\mathbf r_3,\mathbf r_4$。前两列已经满足单位阵要求。第$3$列中$\mathbf r_1$和$\mathbf r_3$均为$1$，用$\mathbf r_3$消去$\mathbf r_1$中的$1$：
+\[
+\mathbf r_1\leftarrow\mathbf r_1\oplus\mathbf r_3
+=1011000\oplus0010110=1001110.
+\]
+此时第$3$列只剩$\mathbf r_3$的$1$。第$4$列中$\mathbf r_1,\mathbf r_2,\mathbf r_4$均为$1$，用$\mathbf r_4$消去$\mathbf r_1,\mathbf r_2$中的$1$：
+\[
+\begin{aligned}
+\mathbf r_1&\leftarrow\mathbf r_1\oplus\mathbf r_4
+=1001110\oplus0001011=1000101,\\
+\mathbf r_2&\leftarrow\mathbf r_2\oplus\mathbf r_4
+=0101100\oplus0001011=0100111.
+\end{aligned}
+\]
+于是
+\[
+\mathbf G'=
+\begin{bmatrix}
+1&0&1&1&0&0&0\\
+0&1&0&1&1&0&0\\
+0&0&1&0&1&1&0\\
+0&0&0&1&0&1&1
+\end{bmatrix}
+\longrightarrow
+\begin{bmatrix}
+1&0&0&0&1&0&1\\
+0&1&0&0&1&1&1\\
+0&0&1&0&1&1&0\\
+0&0&0&1&0&1&1
+\end{bmatrix}
+=[\mathbf I_4\ \mathbf P].
+\]
+
+\subsection{与多项式法的关系}
+
+对循环码，也可以直接令信息多项式为$m(x)=x^3,x^2,x,1$，分别计算
+\[
+r(x)=x^3m(x)\bmod g(x),
+\qquad
+c(x)=x^3m(x)+r(x),
+\]
+所得四行正是上面的典型矩阵。两种方法结果相同：行变换法适用于任意线性分组码；多项式法只适用于循环码，但计算量通常更小。
+
+\section{m序列的游程分布性质}
+
+\subsection{游程的定义}
+
+在二元序列中，连续出现的相同符号称为一个游程，游程中符号的个数称为游程长度。例如 $1110100$ 的一个周期中，游程依次为
+\[
+111,\qquad 0,\qquad 1,\qquad 00,
+\]
+长度分别为 $3,1,1,2$；其中 $111$ 是1游程，$0$ 和 $00$ 是0游程。
+
+\subsection{游程分布定理}
+
+设 $n$ 级线性反馈移存器产生周期 $N=2^n-1$ 的m序列。在一个周期内：
+\begin{enumerate}
+\item 游程总数为 $2^{n-1}$；
+\item 对 $1\le k\le n-2$，长度为 $k$ 的游程共有 $2^{n-k-1}$ 个，其中1游程与0游程各 $2^{n-k-2}$ 个；
+\item 长度为 $n-1$ 的游程只有 $1$ 个，且必为0游程；
+\item 长度为 $n$ 的游程只有 $1$ 个，且必为1游程。
+\end{enumerate}
+
+当 $n\ge4$ 时，可列为
+\[
+\begin{array}{c|c|c|c}
+\text{游程长度}k & \text{1游程数} & \text{0游程数} & \text{合计}\\ \hline
+1 & 2^{n-3} & 2^{n-3} & 2^{n-2}\\
+2 & 2^{n-4} & 2^{n-4} & 2^{n-3}\\
+\vdots & \vdots & \vdots & \vdots\\
+n-2 & 1 & 1 & 2\\
+n-1 & 0 & 1 & 1\\
+n & 1 & 0 & 1
+\end{array}
+\]
+
+\subsection{分布的来源}
+
+m序列在一个周期内恰好遍历全部 $2^n-1$ 个非零 $n$ 元组，全零 $n$ 元组不出现。
+
+对 $1\le k\le n-2$，长度为 $k$ 的游程局部形式为
+\[
+\bar b\,\underbrace{bb\cdots b}_{k}\,\bar b.
+\]
+该模式固定 $k+2$ 位，剩余 $n-k-2$ 位可任意取 $0$ 或 $1$，故对固定的 $b$ 有 $2^{n-k-2}$ 个；$b=1,0$ 各一份，合计 $2^{n-k-1}$ 个。
+
+对长度 $n-1$：若存在 $n-1$ 个连续 $0$，则 $n$ 元组 $0^{n-1}1$ 出现一次。它前面的位不能为 $0$，否则出现全零 $n$ 元组，故该0游程长度恰为 $n-1$，且唯一。另一方面，$n$ 元组 $1^{n-1}0$ 只能出现在唯一的 $1^n$ 长游程中，因此不存在长度为 $n-1$ 的1游程。
+
+对长度 $n$：$n$ 元组 $1^n$ 出现一次，其前后只能为 $0$，故长度为 $n$ 的1游程唯一；全零 $n$ 元组不出现，故不存在长度为 $n$ 的0游程。
+
+\subsection{一致性校验}
+
+游程总数满足
+\[
+\sum_{k=1}^{n-2}2^{n-k-1}+2=2^{n-1}.
+\]
+按长度加权等于一个周期的长度：
+\[
+\sum_{k=1}^{n-2}k\,2^{n-k-1}+(n-1)+n=2^n-1.
+\]
+一个周期内1的个数为 $2^{n-1}$，0的个数为 $2^{n-1}-1$，也可由游程分布加权得到。
+
+\subsection{例子：$n=3$}
+
+对 $n=3$，$1110100$ 的游程为
+\[
+111\ (\text{长度}3),\quad
+0\ (\text{长度}1),\quad
+1\ (\text{长度}1),\quad
+00\ (\text{长度}2).
+\]
+长度为 $1$ 的游程有 $2$ 个，长度为 $2$ 的游程有 $1$ 个（0游程），长度为 $3$ 的游程有 $1$ 个（1游程），与定理一致。
+
+\section{Q函数及其在误码率计算中的应用}
+
+\subsection{定义与基本性质}
+
+设 $X\sim N(0,1)$，定义
+\[
+Q(x)=P(X>x)=\int_x^\infty\frac{1}{\sqrt{2\pi}}e^{-t^2/2}\,dt.
+\]
+它表示标准正态随机变量超过 $x$ 的概率，即高斯尾概率。
+
+基本性质：
+\begin{enumerate}
+\item $Q(0)=\frac12$，$Q(+\infty)=0$，$Q(-\infty)=1$；
+\item $Q(-x)=1-Q(x)$；
+\item 若 $X\sim N(0,\sigma^2)$，则 $P(X>x)=Q(x/\sigma)$；
+\item $Q(x)$ 单调递减，且对大 $x$ 有渐近式
+\[
+Q(x)\approx\frac{1}{x\sqrt{2\pi}}e^{-x^2/2}.
+\]
+\end{enumerate}
+
+与误差函数的关系为
+\[
+Q(x)=\frac12\operatorname{erfc}\left(\frac{x}{\sqrt2}\right),
+\qquad
+\operatorname{erfc}(z)=\frac{2}{\sqrt\pi}\int_z^\infty e^{-t^2}\,dt.
+\]
+等价地，
+\[
+\operatorname{erfc}(z)=2Q(\sqrt2\,z).
+\]
+
+\subsection{为什么误码率中会出现Q函数}
+
+二元判决模型为
+\[
+y=s+n,
+\]
+其中 $n\sim N(0,\sigma^2)$，发送 $s=+A$ 或 $s=-A$，二者等概，判决门限取 $0$。
+
+发 $+A$ 时判错的条件为 $y<0$，即
+\[
+n<-A.
+\]
+于是
+\[
+P(e\mid +A)=P(n<-A)=Q\left(\frac{A}{\sigma}\right).
+\]
+由对称性，发 $-A$ 时误码概率相同，因此
+\[
+\boxed{
+P_e=Q\left(\frac{A}{\sigma}\right).
+}
+\]
+若两个信号点之间的距离为 $d=2A$，则
+\[
+P_e=Q\left(\frac{d}{2\sigma}\right).
+\]
+这说明误码率只取决于“信号点间距与噪声标准差之比”。
+
+\subsection{2PSK的误码率}
+
+2PSK信号为
+\[
+s(t)=\pm a\cos\omega_c t.
+\]
+接收端本地载波存在相位误差 $\phi$ 时，低通后的判决变量为
+\[
+y=\pm a\cos\phi+n,
+\qquad n\sim N(0,\sigma_n^2).
+\]
+输入信噪比
+\[
+r=\frac{a^2/2}{\sigma_n^2}=\frac{a^2}{2\sigma_n^2}.
+\]
+由二元判决模型，
+\[
+P_e=Q\left(\frac{a\cos\phi}{\sigma_n}\right)
+=Q\left(\sqrt{2r}\cos\phi\right).
+\]
+无相位误差时 $\phi=0$，得到
+\[
+P_e=Q(\sqrt{2r}).
+\]
+
+\subsection{几种二进制调制方式的对比}
+
+在相同的载波幅度 $a$ 与噪声方差 $\sigma_n^2$ 下，记
+\[
+r=\frac{a^2}{2\sigma_n^2},
+\]
+则相干解调时：
+\[
+\begin{array}{c|c}
+\text{调制方式} & P_e\\ \hline
+\text{2ASK} & Q\left(\sqrt{r/2}\right)\\[4pt]
+\text{2FSK} & Q\left(\sqrt{r}\right)\\[4pt]
+\text{2PSK} & Q\left(\sqrt{2r}\right)
+\end{array}
+\]
+在相同 $r$ 下，2PSK比2FSK好约$3$ dB，2FSK比2ASK好约$3$ dB。这也是2PSK在相同信噪比下误码率最低的原因。
+
+\subsection{数值计算例}
+
+取 $r=10$，$\phi=10^\circ$，则
+\[
+\sqrt{2r}\cos\phi
+=\sqrt{20}\cos10^\circ
+\approx4.4042,
+\]
+\[
+P_e=Q(4.4042)\approx5.31\times10^{-6}.
+\]
+无相位误差时
+\[
+P_{e0}=Q(\sqrt{20})\approx3.87\times10^{-6}.
+\]
+
+\subsection{Q函数的计算}
+
+实际计算可用：
+\begin{enumerate}
+\item 查Q函数表；
+\item 用误差函数：$Q(x)=\frac12\operatorname{erfc}(x/\sqrt2)$；
+\item 大 $x$ 时用渐近展开
+\[
+Q(x)\approx\frac{1}{x\sqrt{2\pi}}e^{-x^2/2}
+\left(1-\frac{1}{x^2}+\frac{3}{x^4}-\cdots\right).
+\]
+\end{enumerate}
+
+\subsection{常见误区}
+
+\begin{enumerate}
+\item 把 $Q(x)$ 与 $\operatorname{erfc}(x)$ 混用。二者自变量相差 $\sqrt2$ 倍：
+\[
+Q(x)=\frac12\operatorname{erfc}\left(\frac{x}{\sqrt2}\right).
+\]
+\item 忘记把信噪比的分贝值换算成线性值：
+\[
+r=10^{\,r_{\mathrm{dB}}/10}.
+\]
+\item 2PSK的Q函数自变量是 $\sqrt{2r}$，不是 $\sqrt r$；2FSK与2ASK的系数也不同。
+\end{enumerate}
+
+\section{最小码距与检错纠错能力、监督位数的选择}
+
+\subsection{最小码距与检错纠错能力的关系}
+
+设线性分组码的最小码距为 $d_{\min}$。
+
+\begin{enumerate}
+\item 要检出 $e$ 个错误，必须
+\[
+\boxed{d_{\min}\ge e+1};
+\]
+\item 要纠正 $t$ 个错误，必须
+\[
+\boxed{d_{\min}\ge 2t+1};
+\]
+\item 要同时检出 $e$ 个错误并纠正 $t$ 个错误（通常 $e\ge t$），必须
+\[
+\boxed{d_{\min}\ge e+t+1}.
+\]
+\end{enumerate}
+
+反过来，若已知 $d_{\min}$，则最多可检出和纠正的错误数为
+\[
+e_{\max}=d_{\min}-1,
+\qquad
+t_{\max}=\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor.
+\]
+
+几何意义：以每个许用码组为中心、半径为 $t$ 的“球”必须互不相交，才能纠正 $t$ 个错误；若只检错，则要求任意两个码组之间的距离大于 $e$，使 $e$ 位错误不会把一个码组变成另一个码组。
+
+\subsection{纠正1位错误所需的最少监督位}
+
+设信息位数为 $k$，监督位数为 $r$，码长为
+\[
+n=k+r.
+\]
+
+纠正1位错误时，以每个许用码组为中心、半径 $1$ 的球包含
+
+\[
+1+n=1+k+r
+\]
+
+个向量（码组本身，加上 $n$ 个仅错1位的向量）。共有 $2^k$ 个许用码组，而 $n$ 维二元空间一共有
+
+\[
+2^n=2^{k+r}
+\]
+
+个向量，因此这些球必须满足
+
+\[
+2^k(1+n)\le 2^n.
+\]
+
+两边除以 $2^k$：
+
+\[
+1+n\le 2^r,
+\]
+
+即
+
+\[
+\boxed{
+2^r\ge k+r+1.
+}
+\]
+
+取满足该不等式的**最小整数** $r$，就是纠正1位错误所需的最少监督位数。
+
+这就是汉明界（球包络界）在 $t=1$ 时的形式。汉明码及其缩短码可以达到该界。
+
+例如：
+
+\[
+\begin{array}{c|c|c}
+k & \text{最小 }r & \text{对应码}\\ \hline
+1 & 2 & (3,1)\text{ 重复码}\\
+4 & 3 & (7,4)\text{ 汉明码}\\
+11 & 4 & (15,11)\text{ 汉明码}\\
+26 & 5 & (31,26)\text{ 汉明码}
+\end{array}
+\]
+
+一般汉明码的参数为
+
+\[
+n=2^r-1,
+\qquad
+k=2^r-1-r.
+\]
+
+\subsection{只检出1位错误所需的最少监督位}
+
+只要求检出1位错误，只需
+
+\[
+d_{\min}\ge 2.
+\]
+
+取 $r=1$，即增加一个奇偶校验位，可得 $d_{\min}=2$ 的码。它能检出任意1位错误（实际上能检出任意奇数位错误），但不能纠正错误。
+
+从 Singleton 界看，
+
+\[
+d_{\min}\le n-k+1=r+1.
+\]
+
+要 $d_{\min}\ge2$，至少需要 $r\ge1$；而 $r=1$ 可以达到，所以
+
+\[
+\boxed{
+r_{\min}=1.
+}
+\]
+
+\subsection{两种要求的对比}
+
+\[
+\begin{array}{c|c|c}
+\text{要求} & \text{最小码距} & \text{最少监督位}\\ \hline
+\text{检出1位错误} & d_{\min}\ge2 & 1\\
+\text{纠正1位错误} & d_{\min}\ge3 & \min\{r:2^r\ge k+r+1\}
+\end{array}
+\]
+
+纠正1位错误所需的监督位通常远多于检出1位错误。例如 $k=4$ 时，纠正1位错误需要 $r=3$，而检出1位错误只需 $r=1$。
+
+\section{双相码、CMI码与PM调制}
+
+\subsection{双相码（Manchester码）}
+
+双相码又称曼彻斯特码、分相码。它的基本思想是：每个二进制码元用两个极性相反的码片表示，且在每个码元中间必定发生一次电平跳变。
+
+一种常用的编码约定为
+\[
+0\mapsto 01,\qquad 1\mapsto 10.
+\]
+也可以反过来定义，只要收发两端约定一致即可。
+
+例如二进制序列
+\[
+1\ 0\ 1\ 1
+\]
+按上述约定编为
+\[
+10\ 01\ 10\ 10.
+\]
+
+双相码的特点：
+
+\begin{enumerate}
+\item 每个码元中间都有跳变，跳变方向携带信息，因此便于提取位同步；
+\item 正、负电平各占一半，长期平均直流分量为零；
+\item 码片速率是原码元速率的两倍，占用带宽约为 NRZ 的两倍；
+\item 实现简单，但频带利用率较低。
+\end{enumerate}
+
+双相码常用于 10BASE-T 以太网、令牌环网、RFID、红外通信等。
+
+\subsection{CMI码（传号反转码）}
+
+CMI 是 Coded Mark Inversion 的缩写，即传号反转码。它是一种 1B2B 码，每个二进制码元编成两位码。
+
+编码规则为
+\[
+0\mapsto 01,
+\]
+\[
+1\mapsto 00,\ 11,\ 00,\ 11,\dots
+\quad\text{交替出现}.
+\]
+
+也就是说：
+
+\begin{itemize}
+\item “0”固定编为 $01$；
+\item “1”交替编为 $00$ 和 $11$。
+\end{itemize}
+
+例如二进制序列
+\[
+1\ 0\ 1\ 1\ 0
+\]
+可编为
+\[
+00\ 01\ 11\ 00\ 01.
+\]
+
+CMI 码的特点：
+
+\begin{enumerate}
+\item “1”对应的 $00$ 和 $11$ 交替出现，使正负脉冲长期平衡，因此无直流分量；
+\item 码元中有较多的电平跳变，便于提取定时信息；
+\item 具有一定的误码检测能力，因为禁用码组和“1”的交替规则可用于检查错误；
+\item 码速率是原码速率的兩倍，频带利用率低于 NRZ。
+\end{enumerate}
+
+CMI 码常用于 PDH 140 Mbit/s 接口、光纤传输和数字复用设备。
+
+\subsection{PM调制（相位调制）}
+
+相位调制是模拟角度调制的一种。设调制信号为 $m(t)$，载波为 $A\cos\omega_ct$，则 PM 信号为
+\[
+\boxed{
+s_{\rm PM}(t)=A\cos\left[\omega_ct+K_pm(t)\right]
+}
+\]
+其中 $K_p$ 为调相灵敏度，单位是 rad/V。
+
+瞬时相位为
+\[
+\varphi(t)=\omega_ct+K_pm(t),
+\]
+瞬时频率为
+\[
+\omega_i(t)=\frac{d\varphi}{dt}
+=\omega_c+K_p\frac{dm(t)}{dt}.
+\]
+
+相位偏移为
+\[
+\Delta\varphi=K_p\max|m(t)|.
+\]
+
+若调制信号为正弦信号
+\[
+m(t)=A_m\cos\omega_mt,
+\]
+则
+\[
+s_{\rm PM}(t)=A\cos\left(\omega_ct+\beta_p\cos\omega_mt\right),
+\]
+其中
+\[
+\beta_p=K_pA_m
+\]
+称为调相指数。
+
+PM 的带宽可用卡森公式近似：
+\[
+B_{\rm PM}\approx2(\beta_p+1)f_m
+\]
+（正弦调制），一般可写成
+\[
+B\approx2(\Delta f+f_m).
+\]
+
+PM 的特点：
+
+\begin{enumerate}
+\item PM 是模拟调制，相位随模拟消息连续变化；
+\item PM 属于非线性调制，不能像 AM 那样用包络检波，需要相干解调或鉴相；
+\item 抗噪声性能较好，但占用带宽比 AM 宽；
+\item PM 与 FM 有密切关系：FM 的瞬时频率随 $m(t)$ 变化，PM 的瞬时相位随 $m(t)$ 变化。对 $m(t)$ 先积分再调相可得 FM；对 $m(t)$ 先微分再调频可得 PM。
+\end{enumerate}
+
+\subsection{PM与PSK的区别}
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\toprule
+ & PM & PSK\\
+\midrule
+调制类型 & 模拟调制 & 数字调制\\
+相位取值 & 连续变化 & 有限个离散值\\
+典型例子 & 相位随语音连续变化 & 2PSK 取 $0,\pi$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+因此，PM 是模拟调制，而 PSK 是数字调制，二者不能混为一谈。
+
+\subsection{与2019年多选题的联系}
+
+\begin{enumerate}
+\item 双相码和 CMI 码的正负电平长期平衡，直流分量为零，所以第(3)题选 A、C、D；
+\item PM 属于模拟调制，所以第(4)题选 C、D；
+\item 双相码、CMI 码都是基带线路码，不是同步方式，“曼彻斯特同步”是干扰项，所以第(5)题不选 B。
+\end{enumerate}
+
+\section{多路复用：频分复用与时分复用}
+
+\subsection{多路复用的定义}
+
+多路复用是指在同一信道上同时传输多路信号，以提高信道利用率。其基本思想是让各路信号在频率、时间、码型或空间等维度上互不重叠，接收端再按相应维度把它们分离。
+
+常见的多路复用方式有：
+
+\begin{itemize}
+\item 频分复用（FDM）；
+\item 时分复用（TDM）；
+\item 码分复用（CDM）；
+\item 波分复用（WDM）；
+\item 空分复用（SDM）；
+\item 上述方式的混合复用。
+\end{itemize}
+
+\subsection{频分复用（FDM）}
+
+频分复用把信道的总频带划分成若干互不重叠的子频带，每路信号调制到不同的载频上，占用不同的频带；接收端用带通滤波器把各路已调信号分开，再分别解调。
+
+设三路信号的最高频率分别为 $f_{m1},f_{m2},f_{m3}$，载频分别为 $f_{c1},f_{c2},f_{c3}$，则要求各已调信号的频谱不重叠，并在相邻子频带之间留出保护间隔，以减小邻道干扰。
+
+三路频分复用系统的组成可概括为：
+
+\[
+\begin{aligned}
+\text{发送端：}\quad
+&\text{CH1}\to\text{LPF}\to\text{调制}(f_{c1})\to\text{BPF}\\
+&\text{CH2}\to\text{LPF}\to\text{调制}(f_{c2})\to\text{BPF}\\
+&\text{CH3}\to\text{LPF}\to\text{调制}(f_{c3})\to\text{BPF}
+\end{aligned}
+\]
+
+三路已调信号相加后送入信道。接收端则用中心频率分别为 $f_{c1},f_{c2},f_{c3}$ 的带通滤波器分离，再经解调器和低通滤波器恢复出三路信号。
+
+FDM 的特点是：多路信号同时传输，共用同一信道频带；需要载波同步和良好的线性，否则会产生邻道干扰和非线性互调。
+
+\subsection{时分复用（TDM）}
+
+时分复用把时间划分成若干个帧，每帧再分成若干个时隙，各路信号轮流占用不同的时隙。接收端按照帧同步确定各时隙的位置，依次分离出各路信号。
+
+设最高频率为 $f_m$，帧周期为 $T_f$，则由抽样定理应满足
+
+\[
+T_f\le\frac{1}{2f_m}.
+\]
+
+若共有 $N$ 路信号，每帧包含 $N$ 个时隙，每个时隙宽度为
+
+\[
+T_s=\frac{T_f}{N}.
+\]
+
+对于数字 TDM，每个时隙通常放置一路 PCM 码字。若每路每帧编 $n$ 位，则总比特率为
+
+\[
+R_b=Nn f_s,
+\qquad
+f_s=\frac{1}{T_f}.
+\]
+
+TDM 的特点是：多路信号在时间上互不重叠，共享同一频带；不需要频带保护间隔，但需要严格的帧同步和位同步。
+
+\subsection{FDM 与 TDM 的比较}
+
+\[
+\begin{array}{c|c|c}
+ & \text{频分复用 FDM} & \text{时分复用 TDM}\\ \hline
+\text{分割参量} & \text{频率} & \text{时间}\\
+\text{多路信号} & \text{同时传输} & \text{轮流传输}\\
+\text{保护间隔} & \text{频带保护间隔} & \text{时间保护间隔、同步}\\
+\text{适用场合} & \text{模拟、数字} & \text{主要数字}\\
+\text{同步要求} & \text{载波同步} & \text{帧同步、位同步}\\
+\text{主要干扰} & \text{邻道干扰、互调} & \text{时隙串扰、定时误差}
+\end{array}
+\]
+
+\subsection{与2019年第4题的联系}
+
+2019年第4题要求：
+
+\begin{enumerate}
+\item 说明多路复用的定义；
+\item 列举多路复用的方式；
+\item 画出三路信号频分复用系统的组成原理框图。
+\end{enumerate}
+
+答题时按“发送端限带—调制—带通—合并—信道—带通分离—解调—低通—输出”的顺序画框图，并标明三路载频 $f_{c1},f_{c2},f_{c3}$ 和低通、带通滤波器即可。
+
+\section{各调制方式误码率计算汇总}
+
+\subsection{统一判决模型}
+
+设判决变量中有用信号幅度为 $A$，噪声为零均值高斯噪声，方差为 $\sigma^2$，则误码率为
+
+\[
+\boxed{
+P_e=Q\left(\frac{A}{\sigma}\right)
+=\frac12\operatorname{erfc}\left(\frac{A}{\sqrt2\sigma}\right)
+}
+\]
+
+若两个信号点之间的距离为 $d$，则
+
+\[
+\boxed{
+P_e=Q\left(\frac{d}{2\sigma}\right)
+}
+\]
+
+不同调制方式的差别，归结为信号点距离 $d$ 和噪声方差 $\sigma^2$ 不同。
+
+\subsection{以 $E_b/n_0$ 表示}
+
+\[
+\begin{array}{c|c|c}
+\text{方式} & \text{误比特率} & \text{矩形码元近似带宽}\\ \hline
+\text{OOK 相干} & Q\left(\sqrt{E_b/n_0}\right) & 2R_b\\
+\text{正交2FSK相干} & Q\left(\sqrt{E_b/n_0}\right) & |f_2-f_1|+2R_b\\
+\text{正交2FSK非相干} & \dfrac12e^{-E_b/(2n_0)} & |f_2-f_1|+2R_b\\
+\text{BPSK 相干} & Q\left(\sqrt{2E_b/n_0}\right) & 2R_b\\
+\text{DBPSK 差分相干} & \dfrac12e^{-E_b/n_0} & 2R_b
+\end{array}
+\]
+
+\subsection{以输入幅度信噪比 $r$ 表示}
+
+定义
+
+\[
+r=\frac{A_r^2}{2\sigma^2},
+\]
+
+其中 $A_r$ 为解调输入的有用信号幅度，$\sigma^2$ 为噪声方差。此时
+
+\[
+\boxed{
+\begin{aligned}
+P_{e,\rm 2ASK,coh}
+&=\frac12\operatorname{erfc}\sqrt{\frac r4}
+=Q\left(\sqrt{\frac r2}\right),\\
+P_{e,\rm 2FSK,coh}
+&=\frac12\operatorname{erfc}\sqrt{\frac r2}
+=Q\left(\sqrt r\right),\\
+P_{e,\rm 2PSK,coh}
+&=\frac12\operatorname{erfc}\sqrt r
+=Q\left(\sqrt{2r}\right),\\
+P_{e,\rm 2FSK,env}
+&=\frac12e^{-r/2},\\
+P_{e,\rm 2DPSK,diff}
+&=\frac12e^{-r}.
+\end{aligned}
+}
+\]
+
+\subsection{2DPSK 的两种接收}
+
+\subsubsection{相干解调加码反变换}
+
+先按 2PSK 相干解调，得到 $b_k$，再作差分译码
+
+\[
+a_k=b_k\oplus b_{k-1}.
+\]
+
+设 2PSK 相干解调的误码率为 $P_e$，则差分译码后的误码率为
+
+\[
+\boxed{
+P_e'=2P_e(1-P_e)\approx2P_e
+}
+\]
+
+其中
+
+\[
+P_e=Q\left(\sqrt{2r}\right)
+=\frac12\operatorname{erfc}\sqrt r.
+\]
+
+\subsubsection{差分相干解调}
+
+直接用前一码元的载波作参考，进行差分检测，误码率为
+
+\[
+\boxed{
+P_{e,\rm 2DPSK,diff}
+=\frac12e^{-r}
+}
+\]
+
+差分检测不需要恢复绝对相位，因此没有相位模糊问题，但抗噪声性能比相干解调差。
+
+\subsection{信噪比换算}
+
+若题目给出的是信道信噪比 $\rho$、信道噪声等效带宽 $B_c$ 和接收支路噪声带宽 $B_r$，则支路信噪比为
+
+\[
+\boxed{
+r=\rho\frac{B_c}{B_r}
+}
+\]
+
+对 2FSK，单支路噪声带宽近似为
+
+\[
+B_r\approx2R_B.
+\]
+
+若给出的是 dB 值，先换成线性值：
+
+\[
+r=10^{\,r_{\rm dB}/10}.
+\]
+
+\subsection{典型例题}
+
+\subsubsection{2FSK}
+
+2025年第8题：
+
+\[
+\rho=6\ \mathrm{dB}=3.981,\quad
+B_c=1600\ \mathrm{Hz},\quad
+B_r=2R_B=400\ \mathrm{Hz}.
+\]
+
+\[
+r=3.981\times\frac{1600}{400}=15.924.
+\]
+
+相干2FSK：
+
+\[
+P_e=Q(\sqrt{15.924})\approx3.3\times10^{-5}.
+\]
+
+\subsubsection{2PSK}
+
+2025年第9题：
+
+\[
+r=10\ \mathrm{dB}=10,\qquad
+\phi=10^\circ.
+\]
+
+相位误差使有效信噪比变为 $r\cos^2\phi$，所以
+
+\[
+P_e=Q\left(\sqrt{2r}\cos\phi\right)
+=Q\left(\sqrt{20}\cos10^\circ\right)
+\approx5.3\times10^{-6}.
+\]
+
+\subsection{记忆要点}
+
+\[
+\boxed{
+\begin{aligned}
+&\text{2ASK：}Q(\sqrt{r/2});\qquad
+\text{2FSK：}Q(\sqrt r);\qquad
+\text{2PSK：}Q(\sqrt{2r});\\
+&\text{2DPSK 相干+码反变换：}2P_e(1-P_e)\approx2P_e;\\
+&\text{2DPSK 差分检测：}\frac12e^{-r}.
+\end{aligned}
+}
+\]
+
+在相同 $r$ 下，抗噪声性能由好到差通常为
+
+\[
+\text{2PSK}>\text{2FSK}>\text{2ASK},
+\]
+
+2DPSK 相干解调比 2PSK 略差，差分检测又比相干解调差。
+
+\section{m序列特征多项式与循环码生成多项式的区别}
+
+\subsection{一句话区别}
+
+\[
+\boxed{
+\begin{aligned}
+&\text{m序列的特征多项式：描述“移存器怎样产生序列”；}\\
+&\text{循环码的生成多项式：描述“哪些多项式是合法码字”；}\\
+&\text{码多项式：某一个具体码字对应的多项式。}
+\end{aligned}
+}
+\]
+
+三者都写成 $\mathrm{GF}(2)$ 上的多项式，但描述的对象完全不同。
+
+\subsection{m序列的特征多项式}
+
+$n$ 级线性反馈移存器的特征多项式一般写成
+
+\[
+f(x)=x^n+c_{n-1}x^{n-1}+\cdots+c_1x+c_0.
+\]
+
+它决定移存器的反馈关系：
+
+\[
+a_{k+n}
+=c_{n-1}a_{k+n-1}+\cdots+c_1a_{k+1}+c_0a_k.
+\]
+
+如果 $f(x)$ 是本原多项式，则移存器产生 m 序列，周期为
+
+\[
+N=2^n-1.
+\]
+
+例如
+
+\[
+f(x)=x^5+x^2+1
+\]
+
+对应
+
+\[
+a_{k+5}=a_{k+2}+a_k,
+\]
+
+即 5 级移存器从第 3 级和第 5 级取反馈，周期为
+
+\[
+2^5-1=31.
+\]
+
+特征多项式的作用是“规定反馈抽头”，它本身不是码字，也不定义一个码集。
+
+\subsection{循环码的生成多项式}
+
+$(n,k)$ 循环码的生成多项式记为 $g(x)$，它是 $x^n+1$ 的一个因子，次数为
+
+\[
+\deg g(x)=n-k.
+\]
+
+循环码的码字多项式 $c(x)$ 都是 $g(x)$ 的倍式：
+
+\[
+c(x)=m(x)g(x),
+\qquad
+\deg m(x)<k.
+\]
+
+监督多项式为
+
+\[
+h(x)=\frac{x^n+1}{g(x)}.
+\]
+
+生成矩阵的行就是 $g(x)$ 及其移位：
+
+\[
+x^{k-1}g(x),\quad x^{k-2}g(x),\quad\dots,\quad g(x).
+\]
+
+例如 $(7,4)$ 循环码：
+
+\[
+g(x)=x^3+x+1,
+\]
+
+因为
+
+\[
+x^7+1=(x+1)(x^3+x+1)(x^3+x^2+1).
+\]
+
+取信息多项式
+
+\[
+m(x)=x+1,
+\]
+
+则码多项式为
+
+\[
+c(x)=(x+1)(x^3+x+1)
+=x^4+x^3+x^2+1,
+\]
+
+对应的码组为
+
+\[
+0011101.
+\]
+
+\subsection{码多项式是什么}
+
+码多项式不是“生成多项式”的同义词。
+
+- \textbf{码多项式} $c(x)$：任意一个许用码组对应的多项式；
+- \textbf{生成多项式} $g(x)$：次数最低的非零码多项式，所有码多项式都是它的倍式；
+- \textbf{监督多项式} $h(x)$：满足 $g(x)h(x)=x^n+1$ 的多项式。
+
+因此，$g(x)$ 本身也是一个码多项式，但它是特殊的那个“模板”；而 $c(x)$ 可以是 $g(x)$ 的任意倍式。
+
+\subsection{对比表}
+
+\[
+\begin{array}{c|c|c}
+ & \text{m序列特征多项式 }f(x) & \text{循环码生成多项式 }g(x)\\ \hline
+\text{描述对象} & \text{移存器反馈规则、序列} & \text{码集、码字}\\
+\text{次数} & n\text{（移存器级数）} & n-k\text{（监督位数）}\\
+\text{关键条件} & \text{本原多项式} & \text{整除 }x^n+1\\
+\text{周期/码长} & \text{周期 }2^n-1 & \text{码长 }n\\
+\text{多项式关系} & a_{k+n}=\sum c_i a_{k+i} & c(x)=m(x)g(x)\\
+\text{例子} & x^5+x^2+1,\ \text{周期 }31 & x^3+x+1,\ (7,4)\text{ 码}
+\end{array}
+\]
+
+\subsection{为什么容易混}
+
+因为二者都与线性反馈移存器有关：
+
+- m 序列中，移存器\textbf{直接产生序列}，特征多项式就是反馈规则；
+- 循环码中，移存器常用于\textbf{编码除法}，但码的定义是“$g(x)$ 的倍式集合”。
+
+所以：
+
+\[
+\boxed{
+\begin{aligned}
+&\text{看到“反馈抽头、周期、本原、m序列”——想 }f(x);\\
+&\text{看到“码字、倍式、整除 }x^n+1\text{、生成矩阵”——想 }g(x);\\
+&\text{看到“某个具体码组对应的多项式”——想 }c(x).
+\end{aligned}
+}
+\]
+
+\section{如何判断本原多项式}
+
+\subsection{定义}
+
+$n$ 次多项式 $f(x)$ 在 $\mathrm{GF}(2)$ 上为本原多项式，当且仅当：
+
+\begin{enumerate}
+\item $f(x)$ 在 $\mathrm{GF}(2)$ 上不可约；
+\item $f(x)$ 的根是 $\mathrm{GF}(2^n)$ 的本原元。
+\end{enumerate}
+
+等价地，使
+
+\[
+f(x)\mid x^m+1
+\]
+
+成立的最小正整数 $m$ 为
+
+\[
+m=2^n-1.
+\]
+
+所以判断本原多项式分两步：\textbf{先看不可约，再看根的阶是否达到最大}。
+
+\subsection{第一步：必要的初步检查}
+
+\begin{enumerate}
+\item 常数项必须为 $1$。若 $f(0)=0$，则 $x$ 是因子，$f(x)$ 可约；
+\item $f(1)\ne0$。若 $f(1)=0$，则 $x+1$ 是因子，$f(x)$ 可约；
+\item 对 $n\ge2$，本原多项式一定满足 $f(0)=f(1)=1$。
+\end{enumerate}
+
+但这两条只是必要条件，不是充分条件。
+
+\subsection{第二步：判断不可约性}
+
+对小次数多项式，可用因式检验：
+
+\[
+\begin{array}{c|c}
+\text{次数} & \text{不可约的判断方法}\\ \hline
+2,3 & \text{在 }\mathrm{GF}(2)\text{ 中无根}\\
+4 & \text{无根，且不被 }x^2+x+1\text{ 整除}\\
+5 & \text{无根，且不被 }x^2+x+1,\ x^3+x+1,\ x^3+x^2+1\text{ 整除}
+\end{array}
+\]
+
+理由：
+
+- 次数不超过 $3$ 的可约多项式必有一次因式，所以只需检查 $0,1$ 两个根；
+- 四次多项式若无一次因式，只可能分解为两个二次因式，而唯一的二次不可约多项式是 $x^2+x+1$，所以只需检查它；
+- 五次多项式若无一次因式，可能分解为 $2+3$，所以需检查二次和三次不可约因式。
+
+一般地，$n$ 次多项式只需检查所有次数不超过 $n/2$ 的不可约因式。
+
+\subsection{第三步：判断根的阶}
+
+设 $f(x)$ 已经不可约。它的根 $\alpha$ 在 $\mathrm{GF}(2^n)^*$ 中，阶一定整除
+
+\[
+N=2^n-1.
+\]
+
+因此
+
+\[
+f(x)\mid x^N+1.
+\]
+
+要判断阶是否为 $N$，只需检查 $N$ 的\textbf{最大真因子}。具体做法：
+
+\begin{enumerate}
+\item 分解 $N=2^n-1$；
+\item 对 $N$ 的每个素因子 $p$，计算 $N/p$；
+\item 检查
+\[
+f(x)\mid x^{N/p}+1.
+\]
+\item 若存在某个 $p$ 使上式成立，则根的阶是 $N$ 的真因子，$f(x)$ 不是本原多项式；
+\item 若对所有素因子 $p$ 都不成立，则根的阶为 $N$，$f(x)$ 是本原多项式。
+\end{enumerate}
+
+\subsection{捷径：$2^n-1$ 为素数时}
+
+若 $2^n-1$ 是素数，则任何 $n$ 次不可约多项式都是本原多项式。
+
+因为根的阶整除 $2^n-1$，而 $2^n-1$ 为素数，所以阶只能是 $1$ 或 $2^n-1$。又因 $f(1)\ne0$，根不等于 $1$，阶不为 $1$，故阶必为 $2^n-1$。
+
+常见情形：
+
+\[
+2^3-1=7,\qquad
+2^5-1=31,\qquad
+2^7-1=127
+\]
+
+都是素数，所以三次、五次、七次的不可约多项式一定是本原多项式。
+
+\subsection{第四步：用 LFSR 周期验证}
+
+对 $n$ 级线性反馈移存器，以 $f(x)$ 为特征多项式，取任意非零初态。若状态序列的周期为
+
+\[
+2^n-1,
+\]
+
+即遍历全部非零状态，则 $f(x)$ 是本原多项式；否则不是。
+
+这与“根的阶为 $2^n-1$”是等价的。
+
+\subsection{典型例子}
+
+\subsubsection*{$f(x)=x^3+x+1$}
+
+\[
+f(0)=1,\qquad f(1)=1+1+1=1,
+\]
+
+无根，三次多项式不可约。又
+
+\[
+2^3-1=7
+\]
+
+为素数，所以 $f(x)$ 是本原多项式，周期为 $7$。
+
+\subsubsection*{$f(x)=x^4+x^3+x^2+x+1$}
+
+先看不可约性：
+
+- $f(0)=1,\ f(1)=1$，无一次因式；
+- \((x^2+x+1)^2=x^4+x^2+1\ne f(x)\)，无二次因式。
+
+所以 $f(x)$ 不可约。
+
+但
+
+\[
+x^5+1=(x+1)(x^4+x^3+x^2+x+1),
+\]
+
+即
+
+\[
+f(x)\mid x^5+1.
+\]
+
+所以根的阶为 $5$，不是
+
+\[
+2^4-1=15.
+\]
+
+因此 $f(x)$ 不可约，但\textbf{不是本原多项式}。
+
+\subsubsection*{$f(x)=x^4+x+1$}
+
+不可约性：
+
+- $f(0)=1,\ f(1)=1$，无一次因式；
+- \((x^2+x+1)^2=x^4+x^2+1\ne f(x)\)，无二次因式。
+
+所以不可约。
+
+\[
+N=2^4-1=15=3\times5.
+\]
+
+检查最大真因子：
+
+\[
+f(x)\nmid x^5+1,\qquad
+f(x)\nmid x^3+1.
+\]
+
+所以根的阶为 $15$，$f(x)$ 是本原多项式。
+
+\subsubsection*{$f(x)=x^5+x^2+1$}
+
+- $f(0)=1,\ f(1)=1$，无一次因式；
+- 不被 $x^2+x+1$ 整除；
+- 不被 $x^3+x+1$、$x^3+x^2+1$ 整除。
+
+所以五次多项式不可约。又
+
+\[
+2^5-1=31
+\]
+
+为素数，所以 $f(x)$ 是本原多项式，周期为 $31$。
+
+\subsection{常见误区}
+
+\begin{enumerate}
+\item \textbf{不可约不等于本原}。  
+  典型反例：
+  \[
+  x^4+x^3+x^2+x+1
+  \]
+  不可约，但周期为 $5$，不是本原多项式。
+
+\item \textbf{只看有没有根不够}。  
+  四次以上的多项式可能无根但仍可分解为二次或三次因式。
+
+\item \textbf{忘记检查常数项}。  
+  若 $f(0)=0$，则 $x$ 是因子，直接可约。
+
+\item \textbf{把 $2^n-1$ 的因子漏掉}。  
+  判断阶时，要分解 $2^n-1$，并对每个素因子 $p$ 检查 $x^{N/p}+1$。
+
+\item \textbf{把 m 序列的特征多项式与循环码的生成多项式混淆}。  
+  前者要求本原，后者只要求整除 $x^n+1$。
+\end{enumerate}
+
+\section{通信系统中的同步类型与巴克码}
+
+\subsection{几种同步}
+
+\[
+\begin{array}{c|c|c|c}
+\text{类型} & \text{目的} & \text{常用方法} & \text{主要指标}\\ \hline
+\text{载波同步} & \text{提供同频同相的本地载波} & \text{平方环、Costas环、导频} & \text{相位误差、同步时间}\\
+\text{位同步} & \text{确定最佳抽样时刻} & \text{非线性变换+窄带滤波/PLL、导频} & \text{定时误差、同步时间}\\
+\text{帧同步} & \text{识别帧或群的起止} & \text{同步码+相关器（巴克码、m序列）} & \text{假同步、漏同步概率}\\
+\text{网同步} & \text{网内各站时钟统一} & \text{主从同步、互同步} & \text{时钟偏差、滑动}\\
+\text{扩频同步} & \text{本地PN码与接收PN码对齐} & \text{捕获+跟踪} & \text{捕获时间、虚警概率}
+\end{array}
+\]
+
+\subsubsection*{载波同步}
+
+接收端需要一个与发送载波同频同相的本地载波，用于相干解调。方法分两类：
+
+\begin{itemize}
+\item 直接提取：平方环、Costas环；
+\item 导频插入：发送端插入导频，接收端滤出后恢复载波。
+\end{itemize}
+
+\subsubsection*{位同步}
+
+位同步又称码元同步，目的是确定每个码元的最佳抽样判决时刻。常用方法：
+
+\begin{itemize}
+\item 非线性变换后提取定时分量，再用窄带滤波器或锁相环；
+\item 发送端插入位定时导频。
+\end{itemize}
+
+\subsubsection*{帧同步}
+
+帧同步又称群同步，目的是识别一帧或一组码元的起止位置。常用方法是发送端在帧头插入同步码，接收端用相关器检测。同步码要求自相关峰尖锐、旁瓣小，巴克码就是典型代表。
+
+\subsubsection*{网同步}
+
+网同步使通信网中各节点的时钟频率和相位保持一致，常用主从同步或互同步。
+
+\subsubsection*{扩频同步}
+
+扩频通信中，接收端本地PN码必须与接收到的PN码对齐，分为捕获（粗同步）和跟踪（细同步）两个阶段。
+
+\subsection{平方环提取载波}
+
+2019年第10题要求画出平方环法提取载波同步的原理框图。其核心是
+
+\[
+\boxed{\text{平方}\ \longrightarrow\ 2f_c\ \longrightarrow\ \text{二分频}\ \longrightarrow\ f_c}.
+\]
+
+设2PSK信号为
+
+\[
+s(t)=m(t)\cos(\omega_ct+\theta),
+\qquad m(t)=\pm1.
+\]
+
+平方后
+
+\[
+s^2(t)=m^2(t)\cos^2(\omega_ct+\theta)
+=\frac12+\frac12\cos(2\omega_ct+2\theta),
+\]
+
+数据 $m(t)$ 被消除，只留下直流和二倍载频分量。锁相环提取 $2f_c$，再二分频得到 $f_c$。
+
+框图可概括为
+
+\[
+\text{BPF}\to\text{平方器}\to\text{锁相环}(2f_c)\to\text{二分频}\to\text{窄带滤波}\to\text{载波输出}.
+\]
+
+由于二分频不能区分相差 $\pi$ 的两种载波，平方环存在 $180^\circ$ 相位模糊。详细的平方环与Costas环对比见本文件“2021年第13题答疑”一节。
+
+\subsection{巴克码的特点}
+
+巴克码是一种二进制同步码，其（非周期）自相关函数满足
+
+\[
+R(0)=N,
+\qquad
+|R(j)|\le1\quad(j\ne0).
+\]
+
+也就是说，巴克码在零位移处有尖锐的相关峰，在其他位移处的旁瓣绝对值不超过1。
+
+已知的二进制巴克码长度有
+
+\[
+N=2,3,4,5,7,11,13.
+\]
+
+例如 $N=7$ 的巴克码为
+
+\[
+1110010,
+\]
+
+其自相关值为
+
+\[
+R(0)=7,\qquad
+R(\pm1),\dots,R(\pm6)\in\{-1,0,1\}.
+\]
+
+巴克码的特点：
+
+\begin{enumerate}
+\item 自相关峰尖锐，旁瓣小，便于相关检测；
+\item 用于帧同步时，假同步概率低，同步定位准确；
+\item 也用于雷达脉冲压缩、扩频通信等；
+\item 它是有限长序列，不是m序列；m序列是周期序列，而巴克码强调的是非周期自相关特性。
+\end{enumerate}
+
+\subsection{2019年第10题答题要点}
+
+\[
+\boxed{
+\begin{aligned}
+&\text{同步类型：载波同步、位同步、帧同步、网同步、扩频同步；}\\
+&\text{平方环：平方}\to 2f_c\to\text{二分频}\to f_c;\\
+&\text{巴克码：}R(0)=N,\ |R(j)|\le1\ (j\ne0)\text{，相关峰尖锐，用于帧同步。}
+\end{aligned}
+}
+\]
+
+\section{眼图：最佳抽样时刻与垂直张开度的含义}
+
+\subsection{眼图是怎么形成的}
+
+将接收端的基带波形按码元周期 $T_B$ 分段，并把许多个码元的波形重叠画在一起，就得到眼图。眼图可以直观显示：
+
+\begin{itemize}
+\item 码间串扰的大小；
+\item 噪声的影响；
+\item 定时误差的影响；
+\item 最佳抽样时刻和判决门限。
+\end{itemize}
+
+\subsection{最佳抽样时刻}
+
+最佳抽样时刻选在\textbf{眼图张开最大的时刻}，通常是眼图的中心，即码元中间。
+
+原因：
+
+\begin{enumerate}
+\item 此时信号已经基本稳定，远离前后码元的过渡过程；
+\item 眼睛垂直张开度最大，抽样值与判决门限的距离最远；
+\item 对噪声、码间串扰和定时抖动最不敏感，误码率最低。
+\end{enumerate}
+
+判决门限通常取眼图垂直方向的中心。
+
+\[
+\boxed{
+\text{最佳抽样时刻}=\text{眼图垂直张开最大的时刻（通常在眼图中心）}
+}
+\]
+
+\subsection{垂直张开程度反映什么}
+
+眼睛在最佳抽样时刻的\textbf{垂直张开程度}反映\textbf{噪声容限}，也就是系统抵抗噪声和码间串扰的能力。
+
+若眼睛的垂直张开量为 $2A$，判决门限在中心，则抽样点到判决门限的距离为 $A$。只要噪声和残余码间串扰的瞬时值不超过 $A$，就不会判错。因此 $A$ 越大，允许的干扰幅度越大，误码率越低。
+
+\[
+\boxed{
+\text{垂直张开度}\ \Longleftrightarrow\ \text{噪声容限、抗噪和抗码间串扰能力}
+}
+\]
+
+垂直张开度越大，说明：
+
+- 信号幅度相对噪声越大；
+- 码间串扰越小；
+- 抽样判决越可靠。
+
+反之，眼睛闭合得越小，噪声容限越小，误码率越高。
+
+\subsection{眼图的其他特征}
+
+\begin{itemize}
+\item \textbf{水平张开度（眼宽）}：反映定时误差容限。眼宽越大，允许的抽样定时抖动越大；
+\item \textbf{过零点斜率}：反映对定时误差的敏感程度。斜率越陡，定时误差引起的幅度误差越大；
+\item \textbf{眼线厚度}：反映噪声和码间串扰的大小。眼线越厚，噪声或串扰越大；
+\item \textbf{交叉点抖动}：反映定时抖动的大小。
+\end{itemize}
+
+\subsection{答题要点}
+
+\[
+\boxed{
+\begin{aligned}
+&\text{最佳抽样时刻：眼图张开最大处，通常在眼图中心；}\\
+&\text{垂直张开度：反映噪声容限，即抗噪声和抗码间串扰的能力；}\\
+&\text{张开越大，噪声容限越大，误码率越低。}
+\end{aligned}
+}
+\]
+
+\section{奈奎斯特带宽及其物理意义}
+
+\subsection{定义}
+
+设基带码元速率为
+
+\[
+R_B=\frac{1}{T_s},
+\]
+
+其中 $T_s$ 为码元间隔。奈奎斯特带宽定义为
+
+\[
+\boxed{
+B_N=\frac{1}{2T_s}=\frac{R_B}{2}
+}
+\]
+
+也就是说，**无码间串扰传输时，理论上所需的最小基带带宽是码元速率的一半**。
+
+例如：
+
+\[
+R_B=1000\ \mathrm{Bd}
+\quad\Longrightarrow\quad
+B_N=500\ \mathrm{Hz}.
+\]
+
+\subsection{奈奎斯特第一准则}
+
+无码间串扰的频域条件为
+
+\[
+\sum_{k=-\infty}^{\infty}
+H\left(f+\frac{k}{T_s}\right)=T_s
+\quad(\text{常数}).
+\]
+
+满足该条件的最小带宽就是
+
+\[
+B_N=\frac{1}{2T_s}.
+\]
+
+理想低通滤波器
+
+\[
+H(f)=
+\begin{cases}
+T_s, & |f|\le \dfrac{1}{2T_s},\\
+0, & \text{其他}
+\end{cases}
+\]
+
+正好达到这个最小带宽，其冲激响应为
+
+\[
+h(t)=\operatorname{sinc}\left(\frac{t}{T_s}\right)
+=\frac{\sin(\pi t/T_s)}{\pi t/T_s}.
+\]
+
+它在 $t=kT_s$ 处为零，因此无码间串扰。
+
+\subsection{物理意义}
+
+奈奎斯特带宽的物理意义可以从三个角度理解。
+
+\subsubsection*{1. 无码间串扰所需的最小带宽}
+
+要在接收端正确区分相邻码元，信道必须提供足够的频率资源。奈奎斯特带宽就是**理论上最少需要占用的带宽**：
+
+\[
+\boxed{
+B_{\min}=B_N=\frac{R_B}{2}
+}
+\]
+
+如果实际带宽小于 $B_N$，就无法在抽样时刻把所有其他码元的响应压到零，必然产生码间串扰。
+
+\subsubsection*{2. 给定带宽下的最大码元速率}
+
+反过来，若信道带宽为 $B$，则无码间串扰时最大码元速率为
+
+\[
+\boxed{
+R_{B,\max}=2B
+}
+\]
+
+这就是**奈奎斯特速率**。
+
+也就是说，在理想基带系统中，每赫兹带宽每秒最多传输 $2$ 个码元：
+
+\[
+\boxed{
+\eta_{\max}=2\ \mathrm{Baud/Hz}
+}
+\]
+
+\subsubsection*{3. 与抽样定理的对偶关系}
+
+抽样定理说：
+
+\[
+\text{带宽为 }B\text{ 的信号，可以用 }2B\text{ 的速率抽样而不丢失信息。}
+\]
+
+奈奎斯特传输准则说：
+
+\[
+\text{带宽为 }B\text{ 的信道，每秒最多传输 }2B\text{ 个独立码元而无码间串扰。}
+\]
+
+二者是对偶的：
+
+\[
+\boxed{
+\text{抽样：}2B\text{ 个样本/s；}\qquad
+\text{传输：}2B\text{ 个码元/s。}
+}
+\]
+
+\subsection{与升余弦滚降的关系}
+
+理想低通的奈奎斯特带宽 $B_N=R_B/2$ 只是理论极限。实际系统无法实现理想砖墙滤波器，且理想低通的时域拖尾衰减慢，对定时误差非常敏感。
+
+因此实际系统采用升余弦滚降，带宽为
+
+\[
+\boxed{
+B=\frac{1+\alpha}{2}R_B
+=B_N+\frac{\alpha}{2}R_B
+}
+\]
+
+其中 $\alpha$ 为滚降系数。
+
+- $\alpha=0$：回到理想低通，带宽 $B_N$；
+- $\alpha>0$：在奈奎斯特带宽之外增加超额带宽，使时域拖尾衰减更快，系统更易实现、对定时误差更不敏感。
+
+所以：
+
+\[
+\boxed{
+\text{奈奎斯特带宽是最小理论带宽；实际带宽通常大于它。}
+}
+\]
+
+\subsection{基带与频带中的奈奎斯特带宽}
+
+基带传输时：
+
+\[
+B_N=\frac{R_B}{2}.
+\]
+
+若采用双边带频带传输，频带带宽是基带的二倍：
+
+\[
+B_{\rm passband}=2B_N=R_B.
+\]
+
+对 QAM、PSK 等频带系统，若基带成形滚降系数为 $\alpha$，则频带带宽为
+
+\[
+B=(1+\alpha)R_B,
+\]
+
+基带等效带宽为
+
+\[
+B_{\rm bb}=\frac{1+\alpha}{2}R_B.
+\]
+
+因此该系统的频带利用率为
+
+\[
+\eta=\frac{R_B}{B}=\frac{1}{1+\alpha}
+\quad \mathrm{Baud/Hz}.
+\]
+
+\subsection{常见误区}
+
+\begin{enumerate}
+\item \textbf{把奈奎斯特带宽与实际带宽混为一谈}。  
+  奈奎斯特带宽是最小理论带宽，实际系统因滚降、滤波等原因通常更宽。
+
+\item \textbf{把基带与频带带宽混为一谈}。  
+  基带最小带宽是 $R_B/2$，双边带频带最小带宽是 $R_B$。
+
+\item \textbf{把奈奎斯特带宽与抽样定理中的奈奎斯特频率混淆}。  
+  抽样中的奈奎斯特频率是 $f_s/2$；传输中的奈奎斯特带宽是 $R_B/2$。二者是对偶概念，不是同一个量。
+
+\item \textbf{认为达到奈奎斯特带宽就一定没有码间串扰}。  
+  还必须满足奈奎斯特第一准则，即移位后的频谱之和为常数；仅仅带宽等于 $R_B/2$ 还不够，滤波器的形状也必须正确。
+\end{enumerate}
+
+\subsection{一句话总结}
+
+\[
+\boxed{
+\begin{aligned}
+&\text{奈奎斯特带宽 }B_N=\frac{R_B}{2}
+\text{ 是无码间串扰所需的最小基带带宽；}\\
+&\text{给定带宽 }B\text{ 时，最大无码间串扰码元速率为 }2B；\\
+&\text{它是理论极限，实际系统通过升余弦滚降增加超额带宽。}
+\end{aligned}
+}
+\]
+
+\section{漏同步与假同步}
+
+\subsection{基本场景}
+
+群同步（帧同步）通常在一帧的帧头放置一个已知的**同步字**。接收端在每个可能的候选位置检查收到的比特是否与同步字匹配：
+
+\begin{itemize}
+\item 若匹配，就认为找到了帧头；
+\item 若不匹配，就继续搜索下一个候选位置。
+\end{itemize}
+
+由于信道有误码，同步字可能被打错；同时，非同步位置的随机数据也可能碰巧与同步字相似。因此会出现两类错误：
+
+\[
+\boxed{
+\begin{aligned}
+&\text{漏同步：真正的同步字没有被认出来；}\\
+&\text{假同步：非同步位置被误认为是同步字。}
+\end{aligned}
+}
+\]
+
+\subsection{漏同步}
+
+漏同步又称**漏检**，是指同步字到达时，由于其中错误位数太多，超过了检测器允许的门限，导致没有被识别出来。
+
+设：
+
+- 同步字长度为 $n$；
+- 信道误比特率为 $p$；
+- 检测器允许同步字最多有 $e$ 位不匹配。
+
+则漏同步概率为
+
+\[
+\boxed{
+P_{\rm miss}
+=\sum_{i=e+1}^{n}\binom{n}{i}p^i(1-p)^{n-i}
+}
+\]
+
+也就是“同步字中错误位数大于 $e$”的概率。
+
+等价地：
+
+\[
+P_{\rm miss}
+=1-\sum_{i=0}^{e}\binom{n}{i}p^i(1-p)^{n-i}.
+\]
+
+\subsection{假同步}
+
+假同步又称**虚警**，是指在非同步位置，随机数据恰好与同步字足够相似，使检测器误判为同步字。
+
+假设非同步位置的比特相互独立且 $0,1$ 等概。检测器允许最多 $e$ 位不匹配，则单个候选窗口的假同步概率为
+
+\[
+\boxed{
+P_{\rm false}
+=\sum_{i=0}^{e}\binom{n}{i}\left(\frac12\right)^n
+=\frac{1}{2^n}\sum_{i=0}^{e}\binom{n}{i}
+}
+\]
+
+若一帧中有 $N_f$ 个候选窗口，则至少发生一次假同步的概率近似为
+
+\[
+P_{\rm false,\ frame}
+\approx N_fP_{\rm false}
+\qquad(P_{\rm false}\ll1).
+\]
+
+\subsection{两者的对比}
+
+\[
+\begin{array}{c|c|c}
+ & \text{漏同步} & \text{假同步}\\ \hline
+\text{含义} & \text{真同步字未被识别} & \text{非同步位置被误判}\\
+\text{原因} & \text{同步字错误位数超过门限} & \text{随机数据与同步字相似}\\
+\text{概率} & \sum_{i=e+1}^{n}\binom{n}{i}p^i(1-p)^{n-i}
+& \sum_{i=0}^{e}\binom{n}{i}(1/2)^n\\
+\text{与 }e\text{ 的关系} & e\text{ 增大，}P_{\rm miss}\text{ 减小}
+& e\text{ 增大，}P_{\rm false}\text{ 增大}\\
+\text{与 }n\text{ 的关系} & n\text{ 增大，通常 }P_{\rm miss}\text{ 增大}
+& n\text{ 增大，}P_{\rm false}\text{ 减小}
+\end{array}
+\]
+
+核心矛盾：
+
+\[
+\boxed{
+\text{放宽门限 }e \Rightarrow \text{漏同步减少，但假同步增加；}\\
+\text{收紧门限 }e \Rightarrow \text{假同步减少，但漏同步增加。}
+}
+\]
+
+因此 $n$ 和 $e$ 要折中选取，并选择自相关性能好的同步码（如巴克码、m 序列）来降低假同步。
+
+\subsection{例题：模拟卷第十题第3问}
+
+已知：
+
+\[
+n=11,\qquad p=0.01,\qquad e=1.
+\]
+
+漏同步概率：
+
+\[
+P_{\rm miss}
+=1-\left[(0.99)^{11}+11\times0.01\times(0.99)^{10}\right]
+\approx5.18\times10^{-3}.
+\]
+
+单个候选窗口的假同步概率：
+
+\[
+P_{\rm false}
+=\frac{1+11}{2^{11}}
+=\frac{12}{2048}
+\approx5.86\times10^{-3}.
+\]
+
+帧周期：
+
+\[
+T_f=\frac{200}{100\times10^3}=2\ \mathrm{ms}.
+\]
+
+\[
+\boxed{
+P_{\rm miss}\approx5.18\times10^{-3},\qquad
+P_{\rm false}\approx5.86\times10^{-3},\qquad
+T_f=2\ \mathrm{ms}
+}
+\]
+
+\subsection{直观理解}
+
+- 漏同步：像在人群中没有认出朋友——**该认出来的没认出来**；
+- 假同步：像把陌生人误认成朋友——**不该认出来的认错了**。
+
+两者是一对矛盾：检测门限越松，越不容易漏同步，但越容易假同步；门限越紧，越不容易假同步，但越容易漏同步。
+
+\subsection{群同步的其他指标}
+
+除了漏同步概率和假同步概率，群同步还常用：
+
+\begin{itemize}
+\item \textbf{同步建立时间}：从开始搜索到建立同步所需的时间；
+\item \textbf{同步保持时间}：同步建立后，在一定的时钟漂移和误码条件下，能够维持同步的时间。
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,266 @@
+\documentclass[12pt,a4paper,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\usepackage{amsmath,amssymb,amsthm,bm,mathtools,graphicx,geometry,array,longtable,booktabs,enumitem,fancyhdr}
+\usepackage{tikz,pgfplots,circuitikz}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,matrix,patterns,decorations.pathreplacing,shapes.geometric}
+\geometry{left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=15pt}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=false}
+\ctexset{section={format=\normalsize\bfseries,beforeskip=8pt,afterskip=8pt},subsection={format=\normalsize\bfseries,beforeskip=10pt,afterskip=4pt}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{4em}\sloppy
+\linespread{1.20}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlist{nosep,leftmargin=2em}
+\allowdisplaybreaks
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[C]{\thepage}
+\fancyhead[L]{\small 通信原理习题集}
+\fancyhead[R]{\small\rightmark}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\subhead}[1]{\par\noindent\textbf{#1}\par}
+\newcommand{\syms}[1]{\par\noindent 符号：#1\par}
+\newcommand{\source}[1]{}
+\newtheoremstyle{bookstyle}{5pt}{5pt}{\normalfont}{0pt}{\bfseries}{。}{.5em}{}
+\theoremstyle{bookstyle}
+\newtheorem{definition}{定义}[section]
+\newtheorem{property}[definition]{性质}
+\newtheorem{theorem}[definition]{定理}
+\newtheorem{corollary}[definition]{推论}
+\newtheorem{example}[definition]{例}
+\input{figures.tex}
+\newcommand{\srcfig}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\resizebox{.82\linewidth}{!}{\tikzfig{#1}}\par\smallskip #2\end{minipage}\par\medskip}
+% 课程习题：沿用教材原题号
+\newcommand{\cproblem}[2]{\par\medskip\noindent\textbf{习题#1}\quad #2\par}
+\newcommand{\chsect}[1]{\subsection*{#1}\markboth{#1}{#1}}
+% 试卷：每年独立起页
+\newcommand{\paperhead}[1]{%
+  \clearpage
+  \markboth{#1 年通信原理期末试卷}{#1 年通信原理期末试卷}%
+  \begin{center}
+    {\Large\bfseries #1 年通信原理期末试卷}\\[4pt]
+    {\small 回忆整理版\quad 题序与原卷一致\quad 原卷分值未收录}
+  \end{center}
+  \vspace{-2pt}
+  \noindent\rule{\linewidth}{0.8pt}
+  \vspace{6pt}
+  \begin{enumerate}[label=\arabic*.,leftmargin=2.4em,itemsep=9pt,topsep=3pt]
+}
+\newcommand{\paperend}{\end{enumerate}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Sa}{\operatorname{Sa}}
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\rect}{\operatorname{rect}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\GF}{\operatorname{GF}}
+\newcommand{\ROC}{\mathrm{ROC}}
+\newcommand{\jj}{\mathrm{j}}
+\numberwithin{equation}{section}
+\begin{document}
+\markboth{第1章\quad 绪论}{第1章\quad 绪论}
+\vspace*{0.6cm}
+\begin{center}
+{\LARGE\bfseries 第一部分}\\[6pt]
+{\LARGE\bfseries 课程习题}
+\end{center}
+\vspace{0.6cm}
+
+\chsect{第1章\quad 绪论}
+\cproblem{1-2}{设有4个符号，前3个符号的出现概率分别为 $1/4,1/8,1/8$，各符号独立出现。求该符号集的平均信息量。}
+\cproblem{1-4}{电话键盘有0—9共10个数字键。发送1的概率为0.3，发送3和8的概率各0.14，发送2、4、5、6、7、9、0的概率各0.06。求每键平均信息量；按键速率2个/s时求信息速率。}
+\cproblem{1-7}{信源符号 A、B、C、D、E 独立出现，概率分别为 $1/4,1/8,1/8,3/16,5/16$，每秒传1000个符号。求平均信息量、1 h内平均信息量；改为等概率时求1 h内信息量。}
+
+\chsect{第2章\quad 确知信号}
+\cproblem{2-2}{证明下图周期信号可展开为
+\[s(t)=\frac4\pi\sum_{n=0}^{\infty}\frac{(-1)^n}{2n+1}\cos[(2n+1)\pi t].\]
+\begin{center}\includegraphics[width=.42\linewidth]{assets/ex_c_course_22.png}\end{center}}
+\cproblem{2-8}{自相关函数 $R(\tau)$ 以 $T=2$ 为周期，主值区间为 $R(\tau)=1-|\tau|$，$-1\le\tau\le1$。求信号的功率谱密度 $P(f)$ 并画图。}
+
+\chsect{第3章\quad 随机过程}
+\cproblem{3-3}{$Y(t)=X_1\cos\omega_0t-X_2\sin\omega_0t$，其中 $X_1,X_2$ 独立，均为零均值、方差 $\sigma^2$ 的高斯随机变量。求 $\E[Y(t)]$、$\E[Y^2(t)]$、一维概率密度、相关函数及协方差函数。}
+\noindent\begin{minipage}{\linewidth}
+\cproblem{3-12}{平稳过程 $X(t)$ 的功率谱为 $P_X(f)$，通过下图“当前输入与延迟 $T$ 的输入相加，再微分”的系统。判定输出是否平稳，求输出功率谱。
+\begin{center}\includegraphics[width=.62\linewidth]{assets/ex_c_course_312.png}\end{center}}
+\end{minipage}\par
+
+\chsect{第4章\quad 信道}
+\cproblem{4-1}{无线链路采用视距传播，收发天线高度均为40 m，不考虑大气折射。求最远通信距离。}
+\cproblem{4-8}{黑白数字相片有400万个像素，每像素16个亮度等级，经3 kHz信道传送，信噪比20 dB。求最短传输时间。}
+\cproblem{4-9}{发射、接收天线增益分别为100与10，距离50 km，频率1800 MHz，最小接收功率4000 pW。求最小发射功率。}
+
+\chsect{第5章\quad 模拟调制系统}
+\cproblem{5-1}{AM 发射机负载50 $\Omega$，未调载波峰值电压100 V，载频50 kHz，以1 kHz余弦信号调制，调幅度60\%。求 AM 表达式，载波、上下边带及总功率，调制效率，以及无调制时的总功率。}
+\cproblem{5-8}{信道双边噪声谱密度 $P_n(f)=0.5\times10^{-8}$ W/Hz，传 DSB 抑制载波信号，基带限于5 kHz，载频100 kHz，发射功率60 dB，信道功率损耗70 dB。求理想带通的中心频率与带宽，解调输入、输出信噪比，以及输出噪声功率谱密度。功率分贝按题用瓦作为参考单位。}
+\cproblem{5-13}{AM 信道噪声单边谱密度 $10^{-7}$ W/Hz，调制频带5 kHz、载频100 kHz。接收输入的边带功率1 W、载波功率4 W，经合适带通后包络检波。求输入信噪比、输出信噪比及制度增益。}
+\cproblem{5-15}{单音调频波幅度10 V，瞬时频率
+\[f(t)=10^6+10^4\cos(2\pi\times10^3t)\ \mathrm{Hz}.\]
+求调频波表达式、峰值频偏、调频指数和带宽；若调制频率增至2 kHz，这三项如何变化；若峰值频偏加倍，调制信号幅度如何变化？}
+
+\chsect{第6章\quad 数字基带传输系统}
+\cproblem{6-1}{二进制序列10010011，以矩形脉冲画出单极性、双极性、单极性归零、双极性归零、空号差分（0变1不变）及传号差分（1变0不变）波形。}
+\cproblem{6-7}{给定1011000000000101，求 AMI 与 HDB3，并画波形。}
+\cproblem{6-11}{发送滤波器、信道、接收滤波器的总特性如图，传输速率为 $2/T_B$ Bd。分别验证各频响是否满足抽样点无 ISI 条件。
+\begin{center}\includegraphics[width=.9\linewidth]{assets/ex_c_course_611.png}\end{center}}
+
+\chsect{第7章\quad 数字带通传输系统}
+\cproblem{7-1}{信息序列1011001，码速率2000 Bd，载波为 $\sin(8\pi\times10^3t)$。求每码元内的载波周期数；画 OOK、2PSK、2DPSK 波形，比较特点；求三者第一谱零点带宽。}
+\cproblem{7-10}{二进制数字调制码速率 $10^6$ Bd，白噪声单边谱密度 $n_0=4\times10^{-16}$ W/Hz，要求 $P_e\le10^{-4}$。分别求相干2ASK、2FSK、2PSK、2DPSK 和非相干2ASK、2FSK、2DPSK 所需的解调器输入信号功率。}
+\cproblem{7-16}{2PSK 传输速率2400 bit/s。求主瓣带宽与频带利用率；基带采用 $\alpha=0.4$ 余弦滚降成形后再调制，求占用带宽与频带利用率；若带宽不变，码率增至7200 bit/s，应改为何种调制？}
+
+\chsect{第8章\quad 新型数字带通调制技术}
+\cproblem{8-1}{4PSK 传输速率2400 bit/s。求第一零点带宽及频带利用率；采用 $\alpha=0.4$ 成形时再求带宽与利用率；带宽不变而比特率加倍，应如何改变调制？}
+
+\chsect{第10章\quad 信源编码}
+\cproblem{10-2}{对 $m(t)=\cos2000\pi t+2\cos4000\pi t$ 理想抽样。为无失真恢复原信号，抽样间隔如何选择？取0.2 ms时画抽样信号频谱。}
+\cproblem{10-9}{$\mu$ 律压扩系统 $\mu=100$，压扩范围0—10 V。分别计算输入0、0.1、1、2.5、5、7.5、10 V时的压缩输出。}
+\cproblem{10-13}{$m(t)=A\sin2\pi f_0t$ 采用简单增量调制，阶梯 $\delta$ 和抽样率 $f_s$ 使其处于正常编码范围。证明所需 $f_s>\pi f_0$。}
+
+\chsect{第11章\quad 差错控制编码}
+\cproblem{11-7}{$(7,3)$ 码的生成矩阵为
+\[\mathbf G=\begin{bmatrix}1&0&0&1&1&1&0\\0&1&0&0&1&1&1\\0&0&1&1&1&0&1\end{bmatrix}.\]
+列出全部许用码组，求监督矩阵。}
+\cproblem{11-8}{$(7,4)$ 循环码的全部码组为
+\[\begin{array}{rrrr}
+0000000&1000101&0001011&1001110\\
+0010110&1010011&0011101&1011000\\
+0100111&1100010&0101100&1101001\\
+0110001&1110100&0111010&1111111
+\end{array}\]
+求生成多项式、生成矩阵并化为典型形式。}
+\cproblem{11-9}{对上题循环码求监督矩阵 $\mathbf H$ 及其典型形式。}
+
+\chsect{第12章\quad 正交编码与伪随机序列}
+\cproblem{12-1}{3级线性反馈移存器的特征多项式 $f(x)=1+x^2+x^3$。证明其为本原多项式。}
+\cproblem{12-3}{4级线性反馈移存器的特征多项式 $f(x)=x^4+x^3+x^2+x+1$。证明所产生序列不是 m 序列。}
+\cproblem{12-4}{9级线性反馈移存器产生 m 序列。求一个周期内各种可能长度游程的个数。}
+
+\chsect{第13章\quad 同步原理}
+\cproblem{13-1}{输入信噪比10 dB，载波同步相位误差 $10^\circ$。求此时2PSK误码率。}
+\cproblem{13-3}{接收信号信噪比20 dB，要求位同步误差不大于0.5\%。开环码元同步法中，窄带滤波器带宽应如何选择？}
+\cproblem{13-7}{二元系统信息率100 bit/s，信息码元等概，要求假同步平均每年至多一次。求最小群同步字长；信道误比特率 $10^{-5}$ 时求漏同步概率。}
+
+\clearpage
+\thispagestyle{empty}
+\vspace*{7cm}
+\begin{center}
+{\Huge\bfseries 第二部分}\\[14pt]
+{\Huge\bfseries 历年期末试卷}
+\end{center}
+\clearpage
+
+\paperhead{2019}
+\item 多项选择题（每小题2分，本大题共10分）：
+  \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+    \item 下列哪些是通信系统的主要性能指标？\\
+    A、码元速率\quad B、差错率\quad C、比特率\quad D、错误率
+    \item 连续信道容量与下列哪些量有关？\\
+    A、信道带宽\quad B、误码率\quad C、对数的底\quad D、信噪比
+    \item 下列哪些信号的直流分量为零？\\
+    A、双极性归零\quad B、单极性归零\quad C、双相码\quad D、CMI码
+    \item 下列哪些方式属于模拟调制？\\
+    A、FSK\quad B、PSK\quad C、SSB\quad D、PM
+    \item 本学期介绍了哪些同步？\\
+    A、扩频同步\quad B、曼彻斯特同步\quad C、载波同步\quad D、帧同步
+  \end{enumerate}
+\item 简述通信技术主要包括哪些技术？本课程主要讨论哪些技术？一个四进制数字通信系统设计要求误码率小于 $10^{-7}$，其码速率为 $1\ \mathrm{kB}$，接收端在1小时内收到错码10个，计算其误码率并判断是否满足要求。
+\item 简述有线信道中幅度—频率畸变的定义。设恒参信道可等效为电容 $C$ 串联、电阻 $R$ 并联的线性网络（输出取自 $R$ 两端），试求其传递函数 $H(\omega)$，并说明信号通过该信道会产生哪些失真？
+\item 什么叫多路复用？它有哪些方式？试给出三路信号频分复用系统组成原理框图。
+\item 给出NRZ和BRZ的名称并说明各有什么特点？已知2进制码元为 $100001100000000010$，试给出AMI码和HDB3码并画出相应的波形。
+\item 2PSK调制在相干解调时存在着什么问题？导致什么结果？如何改进？试给出2DPSK相干解调的原理框图。已知2PSK相干解调的误码率为 $10^{-6}$，求相应的2DPSK相干解调的误码率。
+\item 采用13折线A律编码，已知抽样值为 $-635\Delta$。(1) 求编码器输出的码组、量化电平和量化误差。(2) 写出对应于该7位码的均匀量化11位码（不含极性码）。
+\item 已知 $(7,3)$ 循环码的监督关系式为
+\[
+a_6+a_3+a_2+a_1=0,\quad
+a_5+a_2+a_1+a_0=0,\quad
+a_6+a_5+a_1=0,\quad
+a_5+a_4+a_0=0.
+\]
+试求：(1) 该循环码的典型监督矩阵；(2) 典型生成矩阵。
+\item 设误码率测量系统采用八进制表示为 $45$ 的本原多项式产生m序列。(1) 画出单程测量法的原理框图；(2) 试求其特征方程 $f(x)$；(3) 画出产生该m序列的原理图。
+\item 通信系统中有哪些同步？给出平方环法提取载波同步的原理框图，简述巴克码的特点。
+\paperend
+
+\paperhead{2020}
+\item 画出数字通信系统模型，说明各组成部分的功能。
+\item 说明有线信道幅度—频率畸变的定义、产生原因、对信号传输的影响及解决办法。
+\item 画出眼图模型，说明最佳抽样时刻、噪声容限、定时误差和过零失真在眼图中的含义。
+\item 说明差错控制编码的目的，写出最小码距与检错、纠错能力的关系。
+\item 画出2FSK键控调制框图和2FSK相干解调框图。
+\item 彩色图像由像素构成，每像素包含等概率亮度等级；已知每帧像素数与帧率。求信息传输速率，并在接收信噪比30dB时求最小信道带宽。
+\item 2PSK的信息传输速率为2400bit/s。求第一谱零点带宽；采用滚降系数$0.4$的升余弦成形后求带宽；若占用带宽不变、信息速率提高到7200bit/s，应采用何种调制？
+\item m序列的特征多项式以八进制数给出。转换为二进制系数，写特征多项式，画生成框图并求序列周期。
+\item 给定线性分组码的监督关系式，求编码效率、生成矩阵、监督矩阵、全部码组及检错纠错能力。
+\item 增量调制输入为$m(t)=A\sin(2\pi f_mt)$。求正常编码时$\delta,A,f_s,f_m$之间的关系，并证明$f_s>\pi f_m$。
+\item 给定二进制信息序列，写出AMI和HDB3码并画波形，说明两种码型的特点。
+\item 零均值、双边功率谱密度$n_0/2$的白噪声通过串联电阻$R$、并联输出电容$C$的一阶RC低通。求输出功率谱密度、自相关函数及平均功率。
+\paperend
+
+\paperhead{2021}
+\item 画数字通信系统模型，逐项说明各组成模块的功能。
+\item 解释狭义平稳、广义平稳随机过程，并说明二者关系。
+\item 写出连续高斯白噪声信道容量公式，解释各参数的意义以及参数间关系。
+\item 说明正交编码的定义、特性及用途。
+\item 举例说明伪随机序列，画出m序列发生器框图，比较m序列与随机序列。
+\item 四个符号以概率$0.4,0.3,0.2,0.1$独立出现，每符号持续$1\mu$s。求平均信息量、码元速率与信息速率。
+\item 平稳过程$X(t)$的功率谱为$P_X(f)$。系统把当前输入与延迟$T$的输入相加后微分，输出为$Y(t)$。判定输出是否平稳并求$P_Y(f)$。
+\item 调制信号$m(t)=\cos(2000\pi t)+\cos(4000\pi t)$，载波$c(t)=\cos(10^5\pi t)$。求单边带（SSB）信号的表达式并画频谱。
+\item 基带码元速率为500Bd，三种候选基带系统分别具有截止频率500Hz、1000Hz、2000Hz的三角形频率响应。判定各系统能否满足抽样点无码间串扰，并说明理由。
+\item 分别画出QPSK相位选择法调制框图及2DPSK相干解调加码反变换框图。
+\item A律13折线PCM编码的抽样值为$-95\Delta$。求8位编码、译码电平、量化误差及相应11位均匀量化幅度码。
+\item 已知线性分组码的监督关系式，求编码效率、生成矩阵、监督矩阵、全部许用码组以及检错纠错能力。
+\item 说明载波同步的目的，画平方环与Costas环的原理图，比较两者特点。
+\paperend
+
+\paperhead{2023}
+\item 说明单工、半双工、全双工工作方式及各自特点。
+\item 无线通信中造成信号衰落的主要原因是什么？对数字信号传输有何影响？
+\item 什么是门限效应？为什么AM包络检波存在门限效应，而相干解调没有相同的门限效应？
+\item 说明眼图的功能及眼图模型各参数的意义。
+\item 什么是码距、最小码距？纠正$t$个错码所需最小码距为多少？
+\item 高斯随机过程$n_i(t)$通过线性系统$h(t)$。求输出$n_o(t)$的均值、自相关函数、功率谱密度，并分析输出概率分布。
+\item 图像每帧有$2048\times2048$个像素，每像素有256个颜色与16个亮度电平，每秒60帧。求所需信息传输速率；若接收信噪比30dB，求最小信道带宽。
+\item 对二进制序列011000000001100，求AMI、HDB3码，并说明各自特点。
+\item 画出2FSK相干解调原理图。输入在发送1、0时分别为$a\cos\omega_1t+n_i(t)$、$a\cos\omega_2t+n_i(t)$，其中$n_i(t)$为零均值高斯白噪声。求解调输出、两类条件错误概率与总误码率。
+\item 增量调制阶梯为$\delta$，抽样频率为$f_s$，输入$m(t)=A\cos2\pi f_0t$。证明正常编码要求$f_s>\pi f_0$。
+\item 证明$g(x)=x^4+x^3+x^2+1$可作为$(7,3)$循环码的生成多项式；写出生成矩阵，求信息$m(x)=x+1$对应的码多项式。
+\item 分别画出利用伪随机序列测量误码率与时延的原理框图，说明各自原理及特点。
+\item DSB相干解调的本地载波存在频率误差$\Delta\omega$和相位误差$\Delta\theta$。求输出信号并说明误差的影响。
+\paperend
+
+\paperhead{2024}
+\item 各举一例说明恒参、随参信道，并列出各自特点。
+\item 定性说明误码率与码间串扰、信噪比、码速率及码元定时抖动的关系。
+\item 说明调频系统中预加重、去加重的目的。
+\item 说明数字通信系统的主要部分、优点与缺点。
+\item 写出无码间串扰的时域条件与频域条件。
+\item 信源等概率独立发送8个符号，每符号持续0.1ms。求平均信息量、信息速率及2h总信息量。若采用二进制编码，2h共发生27个错误比特，求误比特率；按3bit分组统计时，讨论误符号率与错误比特分布的关系。
+\item 视频每帧$2048\times1024$像素，每像素256个等概亮度等级，30帧/s。信噪比30dB，求最小信道带宽；采用压缩比5时再求带宽。
+\item 画AM调制框图。调制信号$m(t)=\cos2000\pi t$，载波$c(t)=2\cos10000\pi t$，画AM、DSB及SSB下边带的频谱。
+\item 对二进制序列100000000001100001写AMI、HDB3码，第一个1均编为$+1$；说明两种码型的特点。
+\item 说明频移键控的定义，画2FSK模拟调频法及键控法原理图，比较两者优缺点。
+\item A律13折线PCM码组为01010011，段内码采用自然二进制。求译码量化电平，并写出对应11位均匀量化幅度码。
+\item 用5级线性反馈移存器产生m序列。验证$f(x)=x^5+x^2+1$为本原多项式，画对应发生器框图，再画单程误码率测量框图。
+\item 画平方环提取载波的原理图；证明一般SSB信号$s(t)=m(t)\cos\omega_ct+\widehat m(t)\sin\omega_ct$不能用平方环直接恢复载波，其中$\widehat m(t)$为$m(t)$的希尔伯特变换。
+\paperend
+
+\paperhead{2025}
+\item 画点对点数字通信模型，说明各部分功能；解释广义平稳性、各态历经性；分别举地波、天波、视距和散射传播的实例。
+\item 写最小码距与检错纠错能力的关系。对$k$位信息，纠正1位错误至少需要多少监督位？若只检出1位错误，需要多少监督位？
+\item 说明载波同步、码元同步、群同步的目的，列出群同步性能指标。
+\item 五个独立符号的概率为$1/4,1/8,1/8,3/16,5/16$，发送速率1000个/s。求平均信息量、信息速率；改为等概率后重新计算。
+\item 彩色电视每帧$1024\times800$像素，每像素含三个颜色分量与一个强度分量，每分量各有8个等概等级，25帧/s。求信息传输速率；信噪比30dB时求最小带宽；带宽为8MHz时求所需信噪比。
+\item AM信号为$s_{\rm AM}(t)=[7+3\cos(3\pi\times10^4t)]\cos(5\pi\times10^6t)$。求调制频率、载频、载波功率、边带功率、总功率、调制系数和调制效率；求满调幅效率，并判断能否包络检波。
+\item 分别说明NRZ、BRZ码的特点与应用。对1000110000100100求AMI和HDB3码；再对11000011000001010进行编码。
+\item 2FSK的$f_1=1000$Hz、$f_2=1500$Hz、$R_B=200$Bd，信道噪声等效带宽1600Hz，接收输入信噪比6dB。求占用带宽，画相干解调框图并计算误码率。
+\item 对电话信号采用非均匀量化有何优点？A律13折线编码输入为$-629\Delta$。求8位码、译码电平、量化误差及相应11位均匀量化幅度码。
+\item 9级m序列本原多项式的八进制表示为1021。求特征多项式，画发生器原理图，说明m序列被称为伪随机序列的原因。
+\item 分别画出平方环和Costas环恢复载波的原理图，并比较两者优缺点。
+\paperend
+\end{document}
