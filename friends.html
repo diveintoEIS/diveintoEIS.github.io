@@ -74,9 +74,10 @@ td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
 .flist a{font-size:16px}
 .flist .furl{font-size:14px}
 h1.sub{font-size:31px;margin:40px 0 18px}
-.qr{display:flex;justify-content:flex-end;padding:6px 0 0}
-.qr img{display:block;width:190px;height:auto}
-@media(max-width:760px){.sidebar{position:static;width:auto;bottom:auto}.main{margin-left:0;padding:20px 16px 50px}.content{margin-top:0}}
+.qr-block{position:fixed;right:40px;bottom:30px;text-align:right;z-index:5}
+.qr-block h1.sub{margin:0 0 10px}
+.qr-block img{display:block;width:170px;height:auto;margin-left:auto}
+@media(max-width:760px){.sidebar{position:static;width:auto;bottom:auto}.main{margin-left:0;padding:20px 16px 50px}.content{margin-top:0}.qr-block{position:static;margin-top:36px}}
 </style></head><body data-root="">
 <aside class="sidebar">
 <a class="brand" href="index.html" aria-label="dive into EIS"><img src="assets/brand.png" alt="dive into EIS"></a>
@@ -95,8 +96,7 @@ h1.sub{font-size:31px;margin:40px 0 18px}
 <ul class="flist">
 <li><a href="https://afterrain-2005.github.io/" target="_blank" rel="noopener">afterRain</a></li>
 </ul>
-<h1 class="sub">QQ群</h1>
-<div class="qr"><img src="assets/qqqun.png" alt="QQ群二维码" width="190" height="190"></div>
+<div class="qr-block"><h1 class="sub">QQ群</h1><img src="assets/qqqun.png" alt="QQ群二维码" width="170" height="170"></div>
 </div>
 <div class="search-results" id="search-results" aria-live="polite"><div class="sr-meta-head" id="sr-meta"></div><div id="sr-list"></div></div>
 </div>
