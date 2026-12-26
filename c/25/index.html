@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>线性代数</title><style>
+@font-face{font-family:'PT Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../../assets/fonts/ptsans-400.woff2) format('woff2')}
+@font-face{font-family:'PT Sans';font-style:normal;font-weight:700;font-display:swap;src:url(../../assets/fonts/ptsans-700.woff2) format('woff2')}
+@font-face{font-family:'Heldane';font-style:normal;font-weight:300 400;font-display:swap;src:url(../../assets/fonts/HeldaneTextRegular.otf) format('opentype')}
+:root{--cardinal:#8c1515;--ink:#2e2d29;--muted:#646464;--line:#d9d9d9;--wash:#f4f4f4;--link:#1750a0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#fff;color:var(--ink);font-family:"PT Sans","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:20%;background:var(--cardinal);color:#fff;padding:24px 30px;overflow-y:auto}
+.sidebar .brand{display:block;font-family:'Heldane',Georgia,serif;font-weight:400;font-size:34px;letter-spacing:.01em;word-spacing:.14em;line-height:1.15;color:#fff;text-decoration:none;white-space:nowrap}
+.sidebar .brand:hover{text-decoration:none;color:#fff}
+.sidebar nav{margin-top:26px}
+.sidebar a{display:block;color:#fff;font-size:15px;padding:3px 0 3px 2px;line-height:1.35}
+.sidebar a:hover{text-decoration:underline}
+.sidebar a.on{font-weight:700}
+.main{margin-left:20%;padding:26px 40px 70px}
+h1{font-family:"FangSong","仿宋",STFangsong,"Heldane",serif;font-size:31px;font-weight:700;text-align:right;margin:0 0 18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;background:var(--wash);border:1px solid var(--line);padding:8px 10px}
+td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.num{text-align:right;white-space:nowrap;color:var(--muted)}
+.t2{white-space:nowrap;color:var(--muted)}
+.tree{font-size:15px}
+.tree details{margin:1px 0}
+.tree summary{cursor:pointer;padding:5px 0;list-style:none}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary .fn{font-weight:700}
+.tree summary .fn::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted);font-weight:400}
+.tree details[open]>summary .fn::before{content:"\25BE"}
+.tree .cnt{color:var(--muted);font-size:12px;margin-left:8px;font-weight:400}
+.tree .kids{padding-left:16px;border-left:1px solid #eee;margin-left:6px}
+.tree a.file{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px solid #f5f5f5}
+.tree a.file:hover{background:var(--wash)}
+.tree a.file .fn{font-weight:400;color:var(--link)}
+.tree a.file .sz{color:var(--muted);font-size:13px;white-space:nowrap}
+@media(max-width:760px){.sidebar{position:static;width:auto;bottom:auto}.main{margin-left:0;padding:20px 16px 50px}}
+</style></head><body>
+<aside class="sidebar">
+<a class="brand" href="../../index.html">Dive Into EIS</a>
+<nav><a href="../../c/01/index.html">C++</a><a href="../../c/02/index.html">Compilers_and_AI_Compilers</a><a href="../../c/03/index.html">Computer_Systems_CSAPP</a><a href="../../c/04/index.html">Deep_Learning_Systems</a><a href="../../c/05/index.html">HPC_and_Collective_Communication</a><a href="../../c/06/index.html">Parallel_Computing_and_GPU_Kernels</a><a href="../../c/07/index.html">信号与系统</a><a href="../../c/08/index.html">信号处理实验</a><a href="../../c/09/index.html">信息论</a><a href="../../c/10/index.html">大学物理</a><a href="../../c/11/index.html">大数据分析与处理_桂志鹏</a><a href="../../c/12/index.html">工程随机数学</a><a href="../../c/13/index.html">并行与分布式计算</a><a href="../../c/14/index.html">微处理器</a><a href="../../c/15/index.html">微机原理</a><a href="../../c/16/index.html">操作系统A</a><a href="../../c/17/index.html">数字信号处理</a><a href="../../c/18/index.html">数字系统基础</a><a href="../../c/19/index.html">数学物理方法</a><a href="../../c/20/index.html">数据结构</a><a href="../../c/21/index.html">模式识别_王玲玲</a><a href="../../c/22/index.html">电子线路</a><a href="../../c/23/index.html">电工实验</a><a href="../../c/24/index.html">电磁场理论</a><a href="../../c/25/index.html" class="on">线性代数</a><a href="../../c/26/index.html">通信原理</a><a href="../../c/27/index.html">高等数学</a></nav>
+</aside>
+<main class="main">
+<h1>线性代数</h1>
+<div class="tree"><details><summary><span class="fn">PPT</span><span class="cnt">8</span></summary><div class="kids"><a class="file" href="../../courses/线性代数/PPT/Algebra48-2024.pdf" target="_blank" rel="noopener"><span class="fn">Algebra48-2024.pdf</span><span class="sz">895 KB</span></a><a class="file" href="../../courses/线性代数/PPT/线性代数 (1).pdf" target="_blank" rel="noopener"><span class="fn">线性代数 (1).pdf</span><span class="sz">781 KB</span></a><a class="file" href="../../courses/线性代数/PPT/线性代数 (2).pdf" target="_blank" rel="noopener"><span class="fn">线性代数 (2).pdf</span><span class="sz">313 KB</span></a><a class="file" href="https://github.com/diveintoEIS/diveintoEIS.github.io/releases/download/textbooks/fea32af936d6d.pdf" target="_blank" rel="noopener"><span class="fn">线性代数 (3).pdf</span><span class="sz">3.0 MB</span></a><a class="file" href="https://github.com/diveintoEIS/diveintoEIS.github.io/releases/download/textbooks/f78e717cc177d.pdf" target="_blank" rel="noopener"><span class="fn">线性代数 (4).pdf</span><span class="sz">2.7 MB</span></a><a class="file" href="https://github.com/diveintoEIS/diveintoEIS.github.io/releases/download/textbooks/f8710fefd6c77.pdf" target="_blank" rel="noopener"><span class="fn">线性代数 (5).pdf</span><span class="sz">2.7 MB</span></a><a class="file" href="https://github.com/diveintoEIS/diveintoEIS.github.io/releases/download/textbooks/fdc291586f418.pdf" target="_blank" rel="noopener"><span class="fn">线性代数 (6).pdf</span><span class="sz">1.6 MB</span></a><a class="file" href="https://github.com/diveintoEIS/diveintoEIS.github.io/releases/download/textbooks/f6376f5674d56.pdf" target="_blank" rel="noopener"><span class="fn">线性代数 (7).pdf</span><span class="sz">8.1 MB</span></a></div></details><a class="file" href="https://github.com/diveintoEIS/diveintoEIS.github.io/releases/download/textbooks/f96d99ebae7e8.zip" target="_blank" download rel="noopener"><span class="fn">线性代数试题.zip</span><span class="sz">7.5 MB</span></a></div>
+</main></body></html>
