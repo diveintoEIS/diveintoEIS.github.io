@@ -20,6 +20,21 @@ import time as _time
 STAMP = _time.strftime("%Y%m%d_%H%M%S")
 
 SKIP_DIRS = {".git", ".screenshots", ".tmp", "__pycache__", ".vscode"}
+# LaTeX / 编译中间产物：只在站点前端过滤，不动源文件与仓库历史
+SKIP_EXT = {".aux", ".out", ".log", ".toc", ".lof", ".lot", ".bbl", ".blg", ".fls",
+            ".fdb_latexmk", ".synctex", ".synctex.gz", ".run.xml", ".bcf", ".nav",
+            ".snm", ".vrb", ".xdv", ".dvi", ".idx", ".ind", ".ilg", ".glo", ".gls",
+            ".glg", ".lol", ".mtc", ".maf", ".brf", ".spl", ".ent", ".upa", ".upb",
+            ".xdy", ".bcf", ".gaux", ".synctex(busy)"}
+SKIP_FILE = {"desktop.ini", "thumbs.db", ".ds_store"}
+
+
+def is_intermediate(name):
+    low = name.lower()
+    if low in SKIP_FILE:
+        return True
+    return any(low.endswith(e) for e in SKIP_EXT)
+
 # 顶层「课程」排除项：散文件/临时/整理目录，不作为课程列出
 SKIP_COURSE = {"lessons.md", "tmp", "output", "desktop.ini", "电信生存手册_再開.md",
                "计算机学院", "Projects"}
@@ -68,6 +83,8 @@ def scan(src, tag):
         dirs[:] = [d for d in dirs
                    if d not in SKIP_DIRS and "安装包" not in d]
         for f in files:
+            if is_intermediate(f):
+                continue
             abs_p = os.path.join(root, f)
             try:
                 size = os.path.getsize(abs_p)

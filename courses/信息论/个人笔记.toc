@@ -1,8 +1,0 @@
-\contentsline {chapter}{第一章 绪论}{4}{chapter*.2}%
-\contentsline {chapter}{第二章 离散信源}{5}{chapter*.3}%
-\contentsline {chapter}{第三章 离散信道及其容量}{12}{chapter*.4}%
-\contentsline {chapter}{第四章 波形信源及其信道}{19}{chapter*.5}%
-\contentsline {chapter}{第五章 无失真信源编码定理}{23}{chapter*.6}%
-\contentsline {chapter}{第六章 有噪声信道编码定理}{32}{chapter*.7}%
-\contentsline {chapter}{第七章 保真度准则下的信源编码}{39}{chapter*.8}%
-\contentsline {chapter}{第八章 无失真的信源编码}{42}{chapter*.9}%
