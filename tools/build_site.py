@@ -121,7 +121,7 @@ body{background:#fff;color:var(--ink);font-family:"Heldane","PT Sans","Source Ha
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 .sidebar{position:fixed;top:0;left:0;bottom:0;width:20%;background:var(--cardinal);color:#fff;padding:24px 30px;overflow-y:auto;display:flex;flex-direction:column}
-.sidebar .brand{display:block;font-family:'Penna',Georgia,serif;font-weight:700;font-size:36px;letter-spacing:.01em;word-spacing:.14em;line-height:1.15;color:#fff;text-decoration:none;white-space:nowrap;text-align:right}
+.sidebar .brand{display:block;font-family:'Penna';font-weight:700;font-size:36px;letter-spacing:.01em;word-spacing:.14em;line-height:1.15;color:#fff;text-decoration:none;white-space:nowrap;text-align:right}
 .sidebar .brand:hover{text-decoration:none;color:#fff}
 .search{margin:22px -30px 0}
 .search input{display:block;width:100%;border:0;border-radius:0;-webkit-appearance:none;appearance:none;background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.4;padding:9px 30px;outline:none;margin:0}
@@ -371,7 +371,15 @@ def main():
         old = DST + "_old_" + STAMP
         os.rename(DST, old)
         print(f"旧数据已保留：{old}")
-    os.rename(STAGE, DST)
+    for _try in range(8):
+        try:
+            os.rename(STAGE, DST)
+            break
+        except PermissionError:
+            import time as _t
+            _t.sleep(1)
+    else:
+        os.rename(STAGE, DST)
 
     def sidebar_html(prefix, cur=None):
         normal, others = [], []
