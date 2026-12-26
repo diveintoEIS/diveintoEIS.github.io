@@ -29,6 +29,21 @@ SKIP_EXT = {".aux", ".out", ".log", ".toc", ".lof", ".lot", ".bbl", ".blg", ".fl
 SKIP_FILE = {"desktop.ini", "thumbs.db", ".ds_store"}
 
 
+def is_junk_path(parts):
+    """站点不收录：任何层级的 .workbuddy 工作目录、浏览器「网页另存为」的 _files 资源目录、
+    以及知乎网页快照（xxx - 知乎.html）。"""
+    for part in parts:
+        low = part.lower()
+        if low == ".workbuddy":
+            return True
+        if low.endswith("_files") and os.sep not in part:
+            return True
+    name = parts[-1]
+    if name.lower().endswith((".html", ".htm")) and "知乎" in name:
+        return True
+    return False
+
+
 def is_intermediate(name):
     low = name.lower()
     if low in SKIP_FILE:
@@ -75,15 +90,23 @@ def esc(s):
             .replace(">", "&gt;").replace('"', "&quot;"))
 
 
+def rel_parts(p):
+    return p.split(os.sep)
+
+
 def scan(src, tag):
     """返回 {course: [ {name, abs, size, sizeText, tree} ]}，按目录结构归类。"""
     by_course = defaultdict(list)
     for root, dirs, files in os.walk(src):
         # 跳过隐藏/临时目录，以及任何「安装包」目录
         dirs[:] = [d for d in dirs
-                   if d not in SKIP_DIRS and "安装包" not in d]
+                   if d not in SKIP_DIRS and "安装包" not in d
+                   and d.lower() != ".workbuddy"
+                   and not d.lower().endswith("_files")]
         for f in files:
             if is_intermediate(f):
+                continue
+            if is_junk_path(rel_parts(os.path.relpath(os.path.join(root, f), src))):
                 continue
             abs_p = os.path.join(root, f)
             try:
