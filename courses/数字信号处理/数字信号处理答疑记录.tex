@@ -1,0 +1,531 @@
+\documentclass[11pt,a4paper,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{geometry,booktabs,longtable,array,enumitem,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric,decorations.pathreplacing,decorations.pathmorphing}
+\geometry{left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=15pt}
+\linespread{1.18}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=2em}
+\allowdisplaybreaks
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{数字信号处理答疑记录}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\ctexset{
+  section={format=\normalsize\bfseries,beforeskip=10pt,afterskip=6pt},
+  subsection={format=\normalsize\bfseries,beforeskip=8pt,afterskip=4pt},
+  subsubsection={format=\normalsize\bfseries,beforeskip=6pt,afterskip=3pt}
+}
+\tikzset{
+  block/.style={draw,rectangle,minimum height=8mm,minimum width=21mm,align=center,inner sep=3pt},
+  smallblock/.style={draw,rectangle,minimum height=7mm,minimum width=17mm,align=center,inner sep=2pt},
+  sum/.style={draw,circle,minimum size=7mm,inner sep=0pt},
+  branch/.style={circle,fill=black,inner sep=1.2pt},
+  line/.style={-Latex,thick},
+  plain/.style={thick}
+}
+\newcommand{\figbox}[2]{%
+  \par\medskip\noindent
+  \begin{minipage}{\linewidth}
+  \centering
+  \resizebox{0.90\linewidth}{!}{#1}\par
+  \smallskip #2
+  \end{minipage}
+  \par\medskip
+}
+\newcommand{\defeq}{\mathrel{\triangleq}}
+
+\begin{document}
+
+\section*{说明}
+本文档记录数字信号处理课程学习过程中的答疑内容，只收录提问与解释，不逐题收录试卷解答。各节按提问时间顺序追加。
+
+\section{DFT 频谱分析：频率轴的换算与幅度刻度的读取}
+
+\subsection{问题来源}
+调幅信号
+\[
+x(t)=\bigl[a+b\cos(2\pi\cdot100t)\bigr]\cos(2\pi\cdot600t)
+\]
+以 $f_s=3\ \mathrm{kHz}$ 采样，分别取 $N=64,512,12000$ 点做 DFT，谱图上标注了若干峰值位置与幅度，要求确定实际频率分量与 $a,b$。
+
+\subsection{信号展开}
+由积化和差
+\[
+x(t)=a\cos(2\pi\cdot600t)+\frac{b}{2}\cos(2\pi\cdot500t)+\frac{b}{2}\cos(2\pi\cdot700t),
+\]
+故频谱只有三根谱线，载波 $600\ \mathrm{Hz}$ 幅度为 $a$，上下边频 $500$、$700\ \mathrm{Hz}$ 幅度各为 $b/2$，边频间隔等于调制频率 $100\ \mathrm{Hz}$。
+
+\subsection{频率轴：bin 号与物理频率}
+第 $k$ 个频点对应
+\[
+f_k=k\frac{f_s}{N},\qquad \Delta f=\frac{f_s}{N}.
+\]
+需要特别注意：MATLAB 的 \texttt{X} 数组下标从 $1$ 开始，若图中标注 \texttt{X: m}，则实际 bin 号为 $k=m-1$，于是
+\[
+f=(m-1)\frac{f_s}{N}.
+\]
+这一条是本题最容易出错的地方。
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+\toprule
+$N$ & $\Delta f/\mathrm{Hz}$ & 标签 $m$ & $f=(m-1)\Delta f$\\
+\midrule
+64   & 46.875 & 14, 16 & 609.4, 703.1\\
+512  & 5.859  & 86, 103, 121 & 498.0, 597.7, 703.1\\
+12000& 0.25   & 2001, 2401, 2801 & 500.0, 600.0, 700.0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+可见粗分辨率下标签频率与真值有偏差，这是栅栏效应使峰值落到最近 bin 上造成的，不是频率本身发生了改变。由 $N=12000$ 的结果可确定三根谱线为 $500$、$600$、$700\ \mathrm{Hz}$。
+
+\subsection{幅度刻度：$\lvert X[k]\rvert$ 与余弦振幅的关系}
+对实余弦 $A\cos(2\pi f_0t)$，若 $f_0$ 正好落在 bin 上，则
+\[
+|X[k]|=\frac{AN}{2}\quad\Longrightarrow\quad A=\frac{2|X[k]|}{N}.
+\]
+$N=12000$ 时 $\Delta f=0.25\ \mathrm{Hz}$，而 $500$、$600$、$700\ \mathrm{Hz}$ 都是 $0.25$ 的整数倍，三根谱线正好落在 bin 上，没有泄漏，可以直接换算：
+\[
+a=\frac{2\times3600}{12000}=0.6,\qquad
+\frac{b}{2}=\frac{2\times1200}{12000}=0.2\ \Rightarrow\ b=0.4.
+\]
+
+若不想依赖 $N$ 与归一化方式，可用比值法：
+\[
+\frac{|X(2001)|}{|X(2401)|}=\frac{b/2}{a}=\frac{1200}{3600}=\frac13
+\ \Rightarrow\ b=\frac{2a}{3}.
+\]
+
+\subsection{为什么不能用 $N=512$ 或 $N=64$ 直接读幅度}
+$N=512$ 时 $600\ \mathrm{Hz}$ 位于 bin $102.4$，落在两个 bin 之间，能量泄漏到邻近频点，峰值为 $116.5$，小于
+\[
+\frac{AN}{2}=0.6\times256=153.6.
+\]
+若仍套用 $A=2|X|/N$，会得到 $A\approx0.455$，明显偏小。$N=64$ 时 $\Delta f=46.875\ \mathrm{Hz}$，$500$ 与 $600\ \mathrm{Hz}$ 只差 $2.1$ 个 bin，三条谱线互相叠加，更无法直接读数。
+
+用 $a=0.6$、$b=0.4$ 复算三个点数的 DFT，得到的标签值与谱图完全一致：
+\begin{center}
+\begin{tabular}{c|ccc}
+\toprule
+$N$ & 峰值 1 & 峰值 2 & 峰值 3\\
+\midrule
+64    & 18.731 & 8.482 & ---\\
+512   & 45.678 & 116.483 & 33.325\\
+12000 & 1200   & 3600    & 1200\\
+\bottomrule
+\end{tabular}
+\end{center}
+这说明 $N=64$ 与 $N=512$ 图中峰值偏离 $AN/2$ 完全是泄漏与相邻谱线叠加的结果。
+
+\subsection{小结}
+\begin{enumerate}
+\item 频率分辨率只由 $\Delta f=f_s/N$（即观测时长 $T_0=N/f_s$）决定；
+\item 能否精确读出幅度，取决于谱线是否落在 bin 上，即是否满足栅栏效应之外的条件；
+\item 用 $N$ 足够大且频率恰为 $\Delta f$ 整数倍的那组数据读幅度，误差最小；
+\item 用同一条记录中两根谱线的幅度比值，可以得到与 $N$、归一化无关的约束。
+\end{enumerate}
+
+\section{IIR 数字滤波器设计：脉冲响应不变法与双线性变换法}
+
+\subsection{共同的设计指标}
+低通数字滤波器，采样周期 $T=1$：
+\[
+\omega_p=0.2\pi,\quad \omega_s=0.5\pi,\quad
+\alpha_p=1\ \mathrm{dB},\quad \alpha_s=15\ \mathrm{dB}.
+\]
+两种方法都先用巴特沃斯模拟原型 $|H_a(j\Omega)|^2=\dfrac{1}{1+(\Omega/\Omega_c)^{2N}}$，但频率映射不同，因此预畸变得到的模拟指标也不同。
+
+\subsection{巴特沃斯阶数公式}
+\[
+N\ge\frac{\lg\left(\dfrac{10^{0.1\alpha_s}-1}{10^{0.1\alpha_p}-1}\right)}
+{2\lg(\Omega_s/\Omega_p)} .
+\]
+本题
+\[
+\frac{10^{1.5}-1}{10^{0.1}-1}=\frac{30.6228}{0.25893}=118.3,
+\qquad \lg 118.3=2.0729.
+\]
+
+\subsection{路线一：双线性变换法}
+\subsubsection{预畸变}
+\[
+\Omega_p=\frac2T\tan\frac{\omega_p}{2}=2\tan 0.1\pi=0.64984,
+\qquad
+\Omega_s=\frac2T\tan\frac{\omega_s}{2}=2\tan 0.25\pi=2.0000.
+\]
+\[
+\frac{\Omega_s}{\Omega_p}=3.0777,\quad
+N\ge\frac{2.0729}{2\lg 3.0777}=2.12\ \Rightarrow\ N=3.
+\]
+截止频率的允许区间
+\[
+\Omega_{c,\min}=\frac{\Omega_p}{(10^{0.1\alpha_p}-1)^{1/6}}=0.8140,
+\qquad
+\Omega_{c,\max}=\frac{\Omega_s}{(10^{0.1\alpha_s}-1)^{1/6}}=1.1306 .
+\]
+取 $\Omega_c=0.8140$。
+
+\subsubsection{模拟原型}
+$N=3$ 的巴特沃斯多项式为 $s^3+2\Omega_c s^2+2\Omega_c^2s+\Omega_c^3$，故
+\[
+H_a(s)=\frac{0.5393}{s^3+1.6280s^2+1.3251s+0.5393},
+\]
+极点
+\[
+p_{1,2}=-0.4070\pm j0.7049,\qquad p_3=-0.8140 .
+\]
+
+\subsubsection{代入变换式}
+取 $K=2/T=2$，$q=z^{-1}$，$s=2\dfrac{1-q}{1+q}$，得
+\[
+H(z)=\frac{0.030467+0.091400q+0.091400q^2+0.030467q^3}
+{1-1.482585q+0.929644q^2-0.203325q^3}.
+\]
+零点为 $z=-1$（三重），极点为
+\[
+z=0.5306\pm j0.4482,\qquad z=0.4215 .
+\]
+实测
+\[
+\begin{array}{c|c}
+\omega & |H(e^{j\omega})|_{\mathrm{dB}}\\ \hline
+0 & 0.00\\
+0.2\pi & -1.00\\
+0.5\pi & -23.44\\
+\pi & -\infty
+\end{array}
+\]
+通带、阻带都恰好满足，$\omega=\pi$ 处因零点全在 $z=-1$ 而衰减无穷大。
+
+\subsection{路线二：脉冲响应不变法}
+\subsubsection{线性映射，不做预畸变}
+\[
+\Omega_p=\frac{\omega_p}{T}=0.62832,\qquad
+\Omega_s=\frac{\omega_s}{T}=1.57080 .
+\]
+\[
+\frac{\Omega_s}{\Omega_p}=2.5,\quad
+N\ge\frac{2.0729}{2\lg 2.5}=2.60\ \Rightarrow\ N=3 .
+\]
+\[
+\Omega_c=0.78706\quad(\text{允许区间 }[0.7871,\ 0.8880]).
+\]
+
+\subsubsection{模拟原型与部分分式}
+\[
+H_a(s)=\frac{0.48748}{s^3+1.5740s^2+1.2388s+0.48748}
+=\sum_{k=1}^{3}\frac{A_k}{s-p_k},
+\]
+\[
+p_{1,2}=-0.3935\pm j0.6816,\quad p_3=-0.7870,
+\]
+\[
+A_{1,2}=-0.3935\mp j0.2272,\quad A_3=0.7870,
+\qquad \sum_k A_k=0 .
+\]
+
+\subsubsection{离散化}
+\[
+h[n]=T\,h_a(nT)\ \Longrightarrow\
+H(z)=\sum_{k=1}^{3}\frac{T A_k}{1-e^{p_kT}z^{-1}} .
+\]
+$T=1$ 时
+\[
+e^{p_3T}=0.4552,\qquad
+e^{p_{1,2}T}=0.5239\pm j0.4246,
+\]
+合并共轭对得
+\[
+H(z)=\frac{0.13904q+0.08263q^2}
+{1-1.50310q+0.93220q^2-0.20721q^3}.
+\]
+极点为 $z=0.5239\pm j0.4246$、$z=0.4552$，零点为 $z=\infty$ 与 $z=-0.5943$。
+
+实测
+\[
+\begin{array}{c|c}
+\omega & |H(e^{j\omega})|_{\mathrm{dB}}\\ \hline
+0 & -0.009\\
+0.2\pi & -0.985\\
+0.5\pi & -18.09\\
+\pi & -36.20
+\end{array}
+\]
+高频端只能衰减到 $-36\ \mathrm{dB}$，这是频谱周期延拓造成的混叠底，无法继续下降。
+
+\subsection{两种方法的性质对比}
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{c|c|c}
+\toprule
+ & 脉冲响应不变法 & 双线性变换法\\
+\midrule
+映射关系 & $\omega=\Omega T$，线性 & $\Omega=\frac2T\tan\frac{\omega}{2}$，非线性\\
+模拟原型 $\Omega_c$ & $0.7870$ & $0.8140$\\
+预畸变 & 不需要 & 必须\\
+混叠 & 有 & 无\\
+零点来源 & 由部分分式展开产生 & 模拟零点（含无穷远零点）映射\\
+本例零点 & $z=\infty,\ z=-0.5943$ & $z=-1$（三重）\\
+$\omega=\pi$ 处衰减 & $-36.2\ \mathrm{dB}$ & 无穷大\\
+时域波形 & $h[n]=Th_a(nT)$ 保持 & 不保持\\
+$H(z)$ 与 $T$ 的关系 & 有关（$T$ 越小混叠越小） & 无关（预畸变后 $T$ 抵消）\\
+适用对象 & 限带系统，低通、带通 & 幅频特性分段常数的低通、高通、带通、带阻\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection{由本例看出的结论}
+\begin{enumerate}
+\item 两法都要求先确定模拟原型。差别全在频率映射上：双线性先把数字临界频率预畸变到模拟域，脉冲响应不变则直接按 $\Omega=\omega/T$ 取。
+\item 双线性变换把所有无穷远零点映到 $z=-1$，所以阻带在高频端衰减极快；脉冲响应不变法零点由展开式决定，高频端被混叠托住，本例只能到 $-36\ \mathrm{dB}$。
+\item 脉冲响应不变法保持 $h[n]=T h_a(nT)$，时域逼近好，但频谱周期延拓必然混叠，阶数再高也无法消除阻带底。
+\item 双线性变换的频率压缩使幅频特性在 $\pi$ 附近严重变形，因此只适合分段常数的幅频指标；同时必须预畸变，否则截止频率偏移。
+\item 同一指标下两种方法所需的阶数不一定相同。本例碰巧都是 $N=3$；若阻带更靠近通带，脉冲响应不变法因 $\Omega_s/\Omega_p$ 更小，往往需要更高阶。
+\end{enumerate}
+
+\section{指标字母的含义、巴特沃斯阶数的确定与预畸变}
+
+\subsection{指标的字母含义}
+\begin{center}
+\begin{tabular}{c|l}
+\toprule
+符号 & 含义\\
+\midrule
+$\omega_p$ & 通带边缘角频率（数字角频率，rad），$\omega=2\pi f/f_s$\\
+$\omega_s$ & 阻带边缘角频率（数字角频率，rad）\\
+$\alpha_p$ & 通带内允许的最大衰减，单位 dB，越小要求越严\\
+$\alpha_s$ & 阻带内要求的最小衰减，单位 dB，越大要求越严\\
+$T$ & 采样周期，$T=1/f_s$\\
+$\Omega$ & 模拟角频率（rad/s），只在设计中间过程中出现\\
+$N$ & 滤波器阶数，等于极点数\\
+$\Omega_c$ & 巴特沃斯原型的 $-3.01\ \mathrm{dB}$ 点（不是 $\Omega_p$，也不是 $\Omega_s$）\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+定义式
+\[
+\alpha(\omega)=-20\lg|H(e^{j\omega})|,
+\]
+指标要求
+\[
+0\le\alpha(\omega)\le\alpha_p\quad(0\le\omega\le\omega_p),
+\qquad
+\alpha(\omega)\ge\alpha_s\quad(\omega_s\le\omega\le\pi).
+\]
+$\omega_p<\omega<\omega_s$ 是过渡带，没有指标要求，它的宽度决定阶数。
+
+例：$\omega_p=0.2\pi$ 表示通带边缘为 $0.1f_s$；$\alpha_p=1$ 表示通带内幅度不得低于 $-1\ \mathrm{dB}$（即 $|H|\ge0.891$）；$\alpha_s=15$ 表示阻带内幅度不得高于 $-15\ \mathrm{dB}$（即 $|H|\le0.178$）。
+
+\subsection{巴特沃斯阶数的确定}
+巴特沃斯幅平方特性为
+\[
+|H_a(j\Omega)|^2=\frac{1}{1+(\Omega/\Omega_c)^{2N}}.
+\]
+代入两端的指标：
+\[
+\alpha_p=10\lg\left[1+\left(\frac{\Omega_p}{\Omega_c}\right)^{2N}\right]
+\Rightarrow
+\left(\frac{\Omega_p}{\Omega_c}\right)^{2N}=10^{0.1\alpha_p}-1,
+\]
+\[
+\alpha_s=10\lg\left[1+\left(\frac{\Omega_s}{\Omega_c}\right)^{2N}\right]
+\Rightarrow
+\left(\frac{\Omega_s}{\Omega_c}\right)^{2N}=10^{0.1\alpha_s}-1.
+\]
+两式相除，$\Omega_c$ 被消掉：
+\[
+\left(\frac{\Omega_s}{\Omega_p}\right)^{2N}
+=\frac{10^{0.1\alpha_s}-1}{10^{0.1\alpha_p}-1},
+\]
+于是
+\[
+\boxed{
+N\ge\frac{\lg\dfrac{10^{0.1\alpha_s}-1}{10^{0.1\alpha_p}-1}}
+{2\lg(\Omega_s/\Omega_p)}
+}.
+\]
+
+直观理解：分子衡量“要从通带电平降到阻带电平需要多少 dB 落差”，分母衡量“频率相对变化 $\Omega_s/\Omega_p$ 每增加一倍能提供多少陡度”。落差越大、过渡带越窄，$N$ 越大。巴特沃斯的渐近斜率是每十倍频程 $20N\ \mathrm{dB}$。
+
+\subsection{预畸变的两个参数}
+双线性变换的频率关系是
+\[
+\Omega=\frac{2}{T}\tan\frac{\omega}{2},
+\qquad
+\omega=2\arctan\frac{\Omega T}{2}.
+\]
+公式里有两个量：
+
+\begin{enumerate}
+\item $\omega$：数字角频率，指标直接给出，例如 $\omega_p=0.2\pi$，单位 rad；
+\item $\Omega$：模拟角频率，单位 rad/s，是模拟原型的自变量。
+\end{enumerate}
+
+所谓预畸变，就是先把数字临界频率 $\omega_p,\omega_s$ 用上式换算成 $\Omega_p,\Omega_s$，再拿 $\Omega_p,\Omega_s$ 去设计模拟原型。原因是双线性变换的频率映射不是线性的：模拟原型的 $-3\ \mathrm{dB}$ 点 $\Omega_c$ 变换后落在
+\[
+\omega_c=2\arctan\frac{\Omega_cT}{2},
+\]
+而不是 $\Omega_cT$。若跳过预畸变、直接令 $\Omega_p=\omega_p/T$，则变换回数字域后真正满足 $1\ \mathrm{dB}$ 的频率会偏离 $\omega_p$，指标就不达标。
+
+注意：脉冲响应不变法用的是 $\Omega=\omega/T$，是线性关系，不需要预畸变；此时若再做预畸变反而会算错。
+
+\subsection{$\Omega_c$ 的允许区间}
+阶数 $N$ 取整确定之后，$\Omega_c$ 仍有自由度。由通带条件
+\[
+10\lg\left[1+\left(\frac{\Omega_p}{\Omega_c}\right)^{2N}\right]\le\alpha_p
+\ \Longrightarrow\
+\Omega_c\ \ge\ \frac{\Omega_p}{(10^{0.1\alpha_p}-1)^{1/(2N)}}\defeq\Omega_{c,\min}.
+\]
+由阻带条件
+\[
+10\lg\left[1+\left(\frac{\Omega_s}{\Omega_c}\right)^{2N}\right]\ge\alpha_s
+\ \Longrightarrow\
+\Omega_c\ \le\ \frac{\Omega_s}{(10^{0.1\alpha_s}-1)^{1/(2N)}}\defeq\Omega_{c,\max}.
+\]
+因此只要
+\[
+\boxed{\Omega_{c,\min}\le\Omega_c\le\Omega_{c,\max}},
+\]
+两个指标同时满足。区间内任取一点都合法：
+
+\begin{itemize}
+\item 取 $\Omega_c=\Omega_{c,\min}$：通带恰好用满 $\alpha_p$ 的预算，阻带衰减最大，曲线最“靠左”；
+\item 取 $\Omega_c=\Omega_{c,\max}$：阻带恰好满足 $\alpha_s$，通带最平坦；
+\item 取两者几何平均：兼顾两侧余量。
+\end{itemize}
+
+若 $N$ 不够，会出现 $\Omega_{c,\min}>\Omega_{c,\max}$，区间为空，说明该阶数无解，必须加 $N$。$N$ 恰好等于阶数公式给出的下界时，区间退化为一个点。
+
+本例双线性路线：$N=3$，
+\[
+\Omega_{c,\min}=0.8140,\qquad \Omega_{c,\max}=1.1306,
+\]
+取 $0.8140$，于是 $\omega_p$ 处恰好 $-1.000\ \mathrm{dB}$，$\omega_s$ 处达到 $-23.4\ \mathrm{dB}$（优于 $15\ \mathrm{dB}$ 的要求）。
+
+\subsection{两条路线串起来看}
+\[
+\begin{array}{c|c|c}
+& \text{双线性} & \text{脉冲响应不变}\\ \hline
+\omega_p,\omega_s\to & \Omega=\frac2T\tan\frac{\omega}{2} & \Omega=\frac{\omega}{T}\\
+N & \text{同一公式，用各自的 }\Omega_p,\Omega_s & \text{同左}\\
+\Omega_c & \in[\Omega_{c,\min},\Omega_{c,\max}] & \in[\Omega_{c,\min},\Omega_{c,\max}]\\
+\text{最后一步} & s=\frac2T\frac{1-z^{-1}}{1+z^{-1}} & H(z)=\sum\frac{TA_k}{1-e^{p_kT}z^{-1}}
+\end{array}
+\]
+
+同一组数字指标，两种映射给出的 $\Omega_p,\Omega_s$ 不同，所以模拟原型不同（本例 $\Omega_c$ 分别为 $0.8140$ 与 $0.7871$），但阶数公式和允许区间的用法完全一样。
+
+\section{低通与带通抽样定理：为什么仅知道带宽不够}
+
+\subsection{低通抽样定理}
+设 $x(t)$ 的最高频率为 $f_H$（带宽 $B=f_H$），则当
+\[
+\boxed{f_s\ge 2f_H}
+\]
+时，采样后各频谱副本
+\[
+\frac1T\sum_k X(f-kf_s)
+\]
+互不重叠，可用理想低通（截止 $f_s/2$）无失真恢复。$2f_H$ 称为奈奎斯特速率。
+
+\subsection{带通抽样定理}
+设信号占据 $[f_L,f_H]$，带宽
+\[
+B=f_H-f_L .
+\]
+采样后要求整个频带落在某一个奈奎斯特区
+\[
+\left[\frac{kf_s}{2},\ \frac{(k+1)f_s}{2}\right],
+\qquad k=0,1,2,\dots
+\]
+内，即
+\[
+\frac{kf_s}{2}\le f_L,\qquad f_H\le\frac{(k+1)f_s}{2}.
+\]
+整理得
+\[
+\boxed{
+\frac{2f_H}{k+1}\le f_s\le\frac{2f_L}{k},
+\qquad k=1,2,\dots,\left\lfloor\frac{f_H}{B}\right\rfloor
+}
+\]
+$k=0$ 时退化为低通条件 $f_s\ge2f_H$。
+
+每条 $k$ 给出一个允许区间，区间可能为空（说明该 $k$ 不可用）。$k$ 取越大，允许的 $f_s$ 越低。必要条件始终是
+\[
+f_s\ge 2B .
+\]
+
+\subsection{仅按带宽给采样率为什么不够}
+$f_s=2B$ 只是必要条件。能否取到 $2B$，取决于频带的位置，即 $f_L$ 是否为 $B$ 的整数倍。
+
+无混叠要求每次折叠后频带内部不自我重叠。若 $f_L=mB$（$f_H=(m+1)B$），取 $k=m$ 得
+\[
+\frac{2(m+1)B}{m+1}=2B\le f_s\le\frac{2mB}{m}=2B,
+\]
+即 $f_s=2B$ 恰好等于允许区间端点，可以临界使用。
+
+若 $f_L$ 不是 $B$ 的整数倍，则任何 $k$ 都无法让区间包含 $2B$，必须提高采样率。
+
+\subsection{两个对比例子}
+带宽同为 $B=1\ \mathrm{kHz}$。
+
+\subsubsection*{例一：$f_L=3\ \mathrm{kHz}$，$f_H=4\ \mathrm{kHz}$}
+\[
+\left\lfloor\frac{4}{1}\right\rfloor=4,
+\]
+\[
+\begin{array}{c|c}
+k & \text{允许的 }f_s/\mathrm{kHz}\\ \hline
+1 & [4,\ 6]\\
+2 & [2.667,\ 3]\\
+3 & [2,\ 2]\ \text{（单点）}
+\end{array}
+\]
+$f_L/B=3$ 为整数，故 $f_s=2\ \mathrm{kHz}=2B$ 可用，是临界情况。
+
+\subsubsection*{例二：$f_L=3.5\ \mathrm{kHz}$，$f_H=4.5\ \mathrm{kHz}$}
+\[
+\begin{array}{c|c}
+k & \text{允许的 }f_s/\mathrm{kHz}\\ \hline
+1 & [4.5,\ 7]\\
+2 & [3,\ 3.5]\\
+3 & [2.25,\ 2.333]\\
+4 & \varnothing
+\end{array}
+\]
+此时 $f_s=2B=2\ \mathrm{kHz}$ \textbf{不可用}：$[3.5,4.5]$ 跨越 $f_s=2$ 的整数倍位置，折叠后频带的两半互相重叠。最低可用采样率为 $2.25\ \mathrm{kHz}$。
+
+两个例子的带宽完全相同，但允许的采样率完全不同，可见只给带宽无法判断。
+
+\subsection{与 2025 年第 2 题的联系}
+该题频带为 $200\ \mathrm{Hz}$—$2.4\ \mathrm{kHz}$，$B=2.2\ \mathrm{kHz}$，
+\[
+\left\lfloor\frac{2.4}{2.2}\right\rfloor=1,\qquad
+k=1:\ \frac{2\times2.4}{2}=2.4\le f_s\le\frac{2\times0.2}{1}=0.4,
+\]
+区间为空，只能用 $k=0$，即 $f_s\ge4.8\ \mathrm{kHz}$。题给 $f_s=6\ \mathrm{kHz}$ 满足条件，故数字频率支撑区间为
+\[
+\omega\in\left[2\pi\frac{200}{6000},\ 2\pi\frac{2400}{6000}\right]
+=\left[\frac{\pi}{15},\ 0.8\pi\right].
+\]
+
+\subsection{易错点}
+\begin{enumerate}
+\item 带通采样可以低于 $2f_H$，但 $f_s$ 只能取离散的若干区间，不能任意取。
+\item $f_s=2B$ 只在 $f_L$ 为 $B$ 整数倍时成立，其余情况会发生带内自重叠。
+\item 区间端点一般含等号，但端点处是临界状态，实际系统需留保护带，通常取区间中点附近。
+\item 采样后若要在数字域选带，必须先清楚频带被折叠到了哪个奈奎斯特区，否则滤波器设计的位置会错。
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,95 @@
+\documentclass[10.5pt,a4paper,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\usepackage{amsmath,amssymb,geometry,enumitem,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\geometry{left=20mm,right=20mm,top=18mm,bottom=18mm}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=2em}
+\pagestyle{empty}
+\tikzset{
+  block/.style={draw,rectangle,minimum height=8mm,minimum width=20mm,align=center,inner sep=2pt},
+  line/.style={-Latex,thick},
+  sum/.style={draw,circle,minimum size=7mm,inner sep=0pt}
+}
+
+\begin{document}
+
+\begin{center}
+{\zihao{3}\bfseries 2023年第12题：伪随机序列测量误码率与时延}
+\end{center}
+
+\section*{一、利用伪随机序列测量误码率}
+
+\begin{center}
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[node distance=6mm]
+\node[block] (pn) {伪随机序列\\发生器};
+\node[block,right=of pn] (mod) {调制器};
+\node[block,right=of mod] (ch) {被测信道};
+\node[block,right=of ch] (dem) {解调判决};
+\node[block,right=of dem] (align) {同步校准};
+\node[sum,right=of align] (xor) {$\oplus$};
+\node[block,right=of xor] (count) {误码计数\\$N_e$};
+\draw[line] (pn)--node[above] {$a_k$}(mod);
+\draw[line] (mod)--(ch);\draw[line] (ch)--(dem);
+\draw[line] (dem)--node[above] {$\widehat a_k$}(align);\draw[line] (align)--(xor);\draw[line] (xor)--(count);
+\node[block,below=10mm of align] (ref) {本地同序列\\发生器};
+\draw[line] (ref)-|(xor.south);
+\node[block,below=10mm of count] (total) {总码元计数\\$N$};
+\draw[line] (dem.south)|-(ref.west);
+\end{tikzpicture}}
+
+误码率测量原理框图
+\end{center}
+
+发送端发送已知伪随机序列$a_k$，接收端解调得到$\widehat a_k$。将本地参考序列与接收序列同步后逐位异或：
+\[
+e_k=a_k\oplus\widehat a_k.
+\]
+异或输出为1表示该位发生错误。统计$N$个码元中的误码数$N_e$，得到
+\[
+\boxed{P_e=\frac{N_e}{N}}.
+\]
+
+\textbf{特点：}伪随机序列近似实际随机数据，且确定、可重复，便于自动比较和长时间测量；统计码元越多，测量越准确；接收序列与本地参考序列必须严格同步，否则会产生大量假误码。
+
+\section*{二、利用伪随机序列测量时延}
+
+\begin{center}
+\resizebox{0.94\linewidth}{!}{%
+\begin{tikzpicture}[node distance=7mm]
+\node[block] (pn) {伪随机序列\\发生器};
+\node[block,right=of pn] (mod) {调制器};
+\node[block,right=of mod] (ch) {被测信道\\时延$\tau_0$};
+\node[block,right=of ch] (dem) {接收解调};
+\node[block,right=of dem] (corr) {相关器};
+\node[block,right=of corr] (peak) {峰值检测};
+\node[right=of peak] (out) {$\widehat\tau_0$};
+\draw[line] (pn)--(mod);\draw[line] (mod)--(ch);\draw[line] (ch)--(dem);\draw[line] (dem)--(corr);\draw[line] (corr)--(peak);\draw[line] (peak)--(out);
+\node[block,below=11mm of corr] (delay) {可变延时\\$\tau$};
+\node[block,left=of delay] (ref) {本地参考序列};
+\draw[line] (pn.south)|-(ref.west);\draw[line] (ref)--(delay);\draw[line] (delay)--(corr.south);
+\end{tikzpicture}}
+
+时延测量原理框图
+\end{center}
+
+设发送序列为$x(t)$，接收信号为
+\[
+y(t)=Ax(t-\tau_0)+n(t).
+\]
+将接收信号与延时$\tau$的本地序列作互相关：
+\[
+R_{yx}(\tau)\approx A R_{xx}(\tau-\tau_0).
+\]
+伪随机序列的自相关函数在零位移处有尖锐峰值，所以当$\tau=\tau_0$时相关输出最大：
+\[
+\boxed{\widehat\tau_0=\underset{\tau}{\operatorname{arg\,max}}\,R_{yx}(\tau)}.
+\]
+
+\textbf{特点：}相关检测抗噪声、抗干扰能力强；码片宽度$T_c$越小，时延分辨率越高，约有$\Delta\tau\approx T_c$；无模糊测量范围受序列周期$NT_c$限制；多径信道中可能出现多个相关峰。
+
+\end{document}

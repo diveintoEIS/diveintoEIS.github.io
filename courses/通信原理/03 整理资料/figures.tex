@@ -1,0 +1,222 @@
+% 所有复习提纲插图均由 TikZ/PGF 原生绘制，不引用外部位图。
+\tikzset{
+  blk/.style={draw,rounded corners=1pt,minimum width=15mm,minimum height=7mm,align=center,inner sep=2pt},
+  sblk/.style={draw,minimum width=11mm,minimum height=6mm,align=center,inner sep=1.5pt},
+  sum/.style={draw,circle,minimum size=5mm,inner sep=0pt},
+  tap/.style={circle,fill=black,inner sep=1.2pt},
+  arr/.style={-{Latex[length=2mm]},thick},
+  darr/.style={-{Latex[length=2mm]},thick,dashed},
+  axis/.style={-{Latex[length=1.8mm]},thin},
+  every node/.style={font=\small}
+}
+
+\newcommand{\FigChain}[1]{%
+\begin{tikzpicture}[node distance=7mm]
+  \foreach \lab [count=\i] in {#1}{%
+    \node[blk] (n\i) at ({(\i-1)*2.3},0) {\lab};
+    \ifnum\i>1\pgfmathtruncatemacro{\j}{\i-1}\draw[arr] (n\j)--(n\i);\fi}
+\end{tikzpicture}}
+
+\newcommand{\FigTwoBranch}[6]{%
+\begin{tikzpicture}[node distance=7mm]
+\node[blk] (in) {#1};
+\node[blk,right=9mm of in,yshift=7mm] (u1) {#2};
+\node[blk,right=7mm of u1] (u2) {#3};
+\node[blk,right=9mm of in,yshift=-7mm] (l1) {#4};
+\node[blk,right=7mm of l1] (l2) {#5};
+\node[sum,right=12mm of u2,yshift=-7mm] (s) {$+$};
+\node[blk,right=7mm of s] (o) {#6};
+\draw[arr] (in.east)--++(4mm,0)|-(u1.west); \draw[arr] (in.east)--++(4mm,0)|-(l1.west);
+\draw[arr] (u1)--(u2); \draw[arr] (l1)--(l2); \draw[arr] (u2.east)-|(s.north); \draw[arr] (l2.east)-|(s.south); \draw[arr] (s)--(o);
+\end{tikzpicture}}
+
+\newcommand{\FigSpectrum}{%
+\begin{tikzpicture}[x=7mm,y=8mm]
+\draw[axis] (-5,0)--(5.2,0) node[right] {$f$};
+\draw[axis] (0,0)--(0,2.2) node[above] {$|X(f)|$};
+\draw[thick] (-4,0)--(-3,1.2)--(-2,0) (2,0)--(3,1.2)--(4,0);
+\draw[thick] (0,0)--(0,1.8); \node[below] at (-3,0){$-f_c$}; \node[below] at (3,0){$f_c$};
+\end{tikzpicture}}
+
+\newcommand{\FigWave}{%
+\begin{tikzpicture}[x=7mm,y=7mm]
+\draw[axis] (-.2,0)--(8.3,0) node[right] {$t$};
+\draw[axis] (0,-1.6)--(0,1.8);
+\draw[thick,domain=0:8,samples=180] plot (\x,{(0.72+0.25*cos(45*\x))*cos(360*\x)});
+\draw[dashed,domain=0:8,samples=80] plot (\x,{0.72+0.25*cos(45*\x)});
+\draw[dashed,domain=0:8,samples=80] plot (\x,{-0.72-0.25*cos(45*\x)});
+\end{tikzpicture}}
+
+\newcommand{\FigEye}{%
+\begin{tikzpicture}[x=12mm,y=8mm]
+\draw[axis] (-.1,0)--(4.2,0) node[right] {$t/T_B$};
+\draw[axis] (0,-1.6)--(0,1.7);
+\foreach \a in {-0.10,-0.05,0,0.05,0.10}{
+ \draw[thin,domain=0:4,samples=100] plot (\x,{(1+\a)*cos(90*\x)});
+ \draw[thin,domain=0:4,samples=100] plot (\x,{-(1+\a)*cos(90*\x)});}
+\draw[dashed] (2,-1.25)--(2,1.25); \node[above] at (2,1.25){最佳抽样时刻};
+\end{tikzpicture}}
+
+\newcommand{\FigFFT}{%
+\begin{tikzpicture}[x=15mm,y=5mm]
+\foreach \i in {0,...,7}{\node[left] (x\i) at (0,-\i) {$x[\i]$}; \node[right] (X\i) at (4,-\i) {$X[\i]$};}
+\foreach \i in {0,...,7}{\draw[thin] (0,-\i)--(1,-\i); \draw[thin] (3,-\i)--(4,-\i);}
+\foreach \a/\b in {0/4,1/5,2/6,3/7}{\draw (1,-\a)--(2,-\a);\draw (1,-\a)--(2,-\b);\draw (1,-\b)--(2,-\a);\draw (1,-\b)--(2,-\b);}
+\foreach \a/\b in {0/2,1/3,4/6,5/7}{\draw (2,-\a)--(3,-\a);\draw (2,-\a)--(3,-\b);\draw (2,-\b)--(3,-\a);\draw (2,-\b)--(3,-\b);}
+\node[above] at (1,-.1){第1级};\node[above] at (2,-.1){第2级};\node[above] at (3,-.1){第3级};
+\end{tikzpicture}}
+
+\newcommand{\FigFIR}{%
+\begin{tikzpicture}[node distance=8mm]
+\node (x) {$x[n]$}; \node[sblk,right=of x] (d1) {$z^{-1}$}; \node[sblk,right=of d1] (d2) {$z^{-1}$}; \node[sblk,right=of d2] (d3) {$z^{-1}$};
+\node[sum,below=15mm of d2] (s) {$\Sigma$}; \node[right=8mm of s] (y) {$y[n]$};
+\draw[arr] (x)--(d1)--(d2)--(d3);
+\foreach \n/\lab in {x/$b_0$,d1/$b_1$,d2/$b_2$,d3/$b_3$}{\draw[arr] (\n.south)--node[right]{\lab}(s);}
+\draw[arr] (s)--(y);
+\end{tikzpicture}}
+
+\newcommand{\FigIIR}{%
+\begin{tikzpicture}[node distance=8mm]
+\node (x) {$x[n]$}; \node[sum,right=of x] (s1) {$\Sigma$}; \node[sblk,right=of s1] (d1) {$z^{-1}$}; \node[sblk,right=of d1] (d2) {$z^{-1}$}; \node[sum,right=of d2] (s2) {$\Sigma$}; \node[right=of s2] (y) {$y[n]$};
+\draw[arr] (x)--(s1)--(d1)--(d2)--(s2)--(y);
+\draw[arr] (d1.south) |- ++(0,-9mm) -| node[pos=.25,below]{$-a_1$}(s1.south);
+\draw[arr] (d2.south) |- ++(0,-16mm) -| node[pos=.25,below]{$-a_2$}(s1.south);
+\draw[arr] (s1.north) |- ++(0,9mm) -| node[pos=.25,above]{$b_0$}(s2.north);
+\draw[arr] (d1.north) |- ++(0,16mm) -| node[pos=.25,above]{$b_1$}(s2.north);
+\end{tikzpicture}}
+
+\newcommand{\FigARQ}[1]{%
+\begin{tikzpicture}[x=8mm,y=8mm]
+\draw[axis] (0,2)--(10.5,2) node[right]{发送端}; \draw[axis] (0,0)--(10.5,0) node[right]{接收端};
+\foreach \i in {1,...,6}{\draw[fill=white] ({1.4*\i-1},1.75) rectangle ++(.8,.5);\node at ({1.4*\i-.6},2){\i};}
+\draw[darr] (1,1.75)--(1.8,.25) node[midway,left]{数据}; \draw[darr] (2.2,.25)--(3,1.75) node[midway,right]{ACK};
+\draw[darr] (4,1.75)--(4.8,.25) node[midway,left]{#1}; \draw[darr] (5.2,.25)--(6,1.75) node[midway,right]{NAK};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (4,-.3)--(8,-.3) node[midway,below=4pt]{重发区间};
+\end{tikzpicture}}
+
+\newcommand{\FigLFSR}{%
+\begin{tikzpicture}[node distance=5mm]
+\node[sum] (s) {$\oplus$};
+\foreach \i in {1,...,5}{\node[sblk,right=of s] (r\i) {$D_{\i}$};\ifnum\i=1\draw[arr](s)--(r1);\else\pgfmathtruncatemacro{\j}{\i-1}\draw[arr](r\j)--(r\i);\fi}
+\draw[arr] (r5.east)--++(6mm,0) node[right]{$c_n$};
+\draw[arr] (r5.south)|-++(0,-8mm)-|(s.south); \draw[arr] (r2.south)|-++(0,-8mm)-|(s.south);
+\end{tikzpicture}}
+
+\newcommand{\FigConstellation}{%
+\begin{tikzpicture}[x=9mm,y=9mm]
+\draw[axis] (-2.5,0)--(2.7,0) node[right]{$I$}; \draw[axis] (0,-2.5)--(0,2.7) node[above]{$Q$};
+\foreach \x in {-1,1}{\foreach \y in {-1,1}{\fill (\x,\y) circle (1.6pt);}}
+\node[above right] at (1,1){$00$};\node[above left] at (-1,1){$01$};\node[below left] at (-1,-1){$11$};\node[below right] at (1,-1){$10$};
+\end{tikzpicture}}
+
+\newcommand{\FigPoleZero}{%
+\begin{tikzpicture}[x=10mm,y=10mm]
+\draw[axis] (-2,0)--(2.2,0) node[right]{Re}; \draw[axis] (0,-2)--(0,2.2) node[above]{Im}; \draw (0,0) circle (1);
+\foreach \p in {(0.6,0.5),(-0.6,0.5),(0.6,-0.5),(-0.6,-0.5)}{\draw[thick] \p ++(-.09,-.09)--++(.18,.18) \p ++(-.09,.09)--++(.18,-.18);}
+\foreach \z in {(1.35,0),(-1.35,0)}{\draw[thick] \z circle (.09);}
+\end{tikzpicture}}
+
+\newcommand{\FigChirp}{%
+\begin{tikzpicture}[x=8mm,y=8mm]
+\draw[axis] (0,0)--(8.3,0) node[right]{$t$}; \draw[axis] (0,-1.5)--(0,1.7);
+\draw[thick,domain=0:8,samples=260] plot (\x,{sin(20*\x*\x)});
+\end{tikzpicture}}
+
+\newcommand{\FigCircuitEnvelope}{%
+\begin{circuitikz}[american]
+\draw (0,0) node[left]{AM} to[D] (2,0) -- (5,0) node[right]{$A_0+m(t)$};
+\draw (2,0) to[R,l=$R$] (2,-1.6) -- (5,-1.6) -- (5,0);
+\draw (3.5,0) to[C,l=$C$] (3.5,-1.6);
+\end{circuitikz}}
+
+\newcommand{\FigDelayLine}{%
+\begin{tikzpicture}[node distance=6mm]
+\node (x){$x[n]$}; \node[sblk,right=of x](d1){$z^{-1}$};\node[sblk,right=of d1](d2){$z^{-1}$};\node[sblk,right=of d2](d3){$z^{-1}$};
+\node[sum,below=13mm of d2](s){$\Sigma$};\node[right=of s](y){$y[n]$};
+\draw[arr](x)--(d1)--(d2)--(d3);\foreach\n/\c in{x/$c_0$,d1/$c_1$,d2/$c_2$,d3/$c_3$}{\draw[arr](\n.south)--node[right]{\c}(s);}\draw[arr](s)--(y);
+\end{tikzpicture}}
+
+% DSP 图
+\expandafter\def\csname fig@d_system\endcsname{\FigChain{模拟输入,ADC,DSP,DAC,模拟输出}}
+\expandafter\def\csname fig@d_fft_dit\endcsname{\FigFFT}
+\expandafter\def\csname fig@d_fft_dif_complete\endcsname{\FigFFT}
+\expandafter\def\csname fig@d_design\endcsname{\FigChain{技术指标,模拟原型,频率变换,离散化,实现结构}}
+\expandafter\def\csname fig@d_windows\endcsname{\begin{tikzpicture}\node[draw,align=left]{矩形窗：主瓣窄、旁瓣高\\Hann窗：旁瓣较低\\Hamming窗：第一旁瓣更低\\Blackman窗：阻带衰减大};\end{tikzpicture}}
+\expandafter\def\csname fig@d_review_ex93\endcsname{\FigSpectrum}
+\expandafter\def\csname fig@d_review_ex94\endcsname{\FigChain{频率指标,选择窗函数,估计长度,求理想响应,加窗}}
+\expandafter\def\csname fig@d_fir_direct\endcsname{\FigFIR}
+\expandafter\def\csname fig@d_fir_cascade\endcsname{\FigChain{$H_1(z)$,$H_2(z)$,$H_3(z)$}}
+\expandafter\def\csname fig@d_fir_sym\endcsname{\FigFIR}
+\expandafter\def\csname fig@d_iir_direct\endcsname{\FigIIR}
+\expandafter\def\csname fig@d_canonical\endcsname{\FigIIR}
+\expandafter\def\csname fig@d_iir_cascade\endcsname{\FigChain{二阶节1,二阶节2,二阶节3}}
+\expandafter\def\csname fig@d_iir_transpose\endcsname{\FigIIR}
+
+% 通信原理图
+\expandafter\def\csname fig@c_model\endcsname{\FigChain{信源,发送设备,信道,接收设备,信宿}}
+\expandafter\def\csname fig@c_channel\endcsname{\FigChain{$e_i(t)$,$f[\cdot]$,$+$,$e_o(t)$}}
+\expandafter\def\csname fig@c_channel_code\endcsname{\FigTwoBranch{输入符号}{$P(0|0)$}{输出0}{$P(1|0)$}{输出1}{判决}}
+\expandafter\def\csname fig@c_am\endcsname{\begin{tabular}{c@{\quad}c}\FigWave&\FigSpectrum\end{tabular}}
+\expandafter\def\csname fig@c_am_mod\endcsname{\FigChain{$m(t)$,$+A_0$,$\times\cos\omega_ct$,$s_{AM}(t)$}}
+\expandafter\def\csname fig@c_ssb\endcsname{\FigTwoBranch{$m(t)$}{$\times\cos\omega_ct$}{直通}{$\mathcal H\{\cdot\}$}{$\times\sin\omega_ct$}{SSB}}
+\expandafter\def\csname fig@c_noise\endcsname{\FigChain{$s(t)+n(t)$,BPF,解调器,LPF,$m_o(t)$}}
+\expandafter\def\csname fig@c_envelope_detector\endcsname{\FigCircuitEnvelope}
+\expandafter\def\csname fig@c_nbfm_demod\endcsname{\FigChain{NBFM,BPF,乘法器,LPF,微分器,$m_o(t)$}}
+\expandafter\def\csname fig@c_fmnoise\endcsname{\FigChain{$s_{FM}+n$,BPF,限幅器,鉴频器,LPF}}
+\expandafter\def\csname fig@c_preemph\endcsname{\FigChain{$m(t)$,预加重,FM信道,鉴频器,去加重}}
+\expandafter\def\csname fig@c_fdm\endcsname{\FigTwoBranch{信号组1}{调制$f_1$}{BPF}{信号组2}{调制$f_2$}{相加与传输}}
+\expandafter\def\csname fig@c_baseband\endcsname{\FigChain{码元,发送滤波器,信道,接收滤波器,抽样判决}}
+\expandafter\def\csname fig@c_eye\endcsname{\FigEye}
+\expandafter\def\csname fig@c_partial\endcsname{\FigChain{$a_k$,预编码,$b_k$,相关编码,$c_k$,模2判决}}
+\expandafter\def\csname fig@c_eq\endcsname{\FigDelayLine}
+\expandafter\def\csname fig@c_askgen\endcsname{\FigChain{单极性码,电子开关,载波,2ASK}}
+\expandafter\def\csname fig@c_askdemod\endcsname{\FigTwoBranch{2ASK}{相乘器}{LPF}{包络检波}{LPF}{抽样判决}}
+\expandafter\def\csname fig@c_fskgen\endcsname{\FigTwoBranch{二进制码}{振荡器$f_1$}{开关}{反相码}{振荡器$f_2$}{2FSK}}
+\expandafter\def\csname fig@c_fskdemod\endcsname{\FigTwoBranch{2FSK}{BPF $f_1$}{相干解调}{BPF $f_2$}{相干解调}{比较判决}}
+\expandafter\def\csname fig@c_fsk_env\endcsname{\FigTwoBranch{2FSK}{BPF $f_1$}{包络检波}{BPF $f_2$}{包络检波}{比较判决}}
+\expandafter\def\csname fig@c_psk\endcsname{\FigChain{双极性码,乘法器,载波,2PSK,相干解调}}
+\expandafter\def\csname fig@c_dpsk\endcsname{\FigChain{信息码,差分编码,2PSK调制,2DPSK}}
+\expandafter\def\csname fig@c_dpsk_coh\endcsname{\FigChain{2DPSK,相干解调,抽样判决,差分译码}}
+\expandafter\def\csname fig@c_dpskdiff\endcsname{\FigTwoBranch{2DPSK}{直通}{乘法器}{延迟$T_B$}{直通}{低通判决}}
+\expandafter\def\csname fig@c_qdpsk\endcsname{\FigTwoBranch{串并变换}{I支路}{乘$\cos$}{Q支路}{乘$\sin$}{相加}}
+\expandafter\def\csname fig@c_qpsk\endcsname{\FigConstellation}
+\expandafter\def\csname fig@c_qpsk_phase\endcsname{\FigChain{二比特码元,相位选择器,四相载波,QPSK}}
+\expandafter\def\csname fig@c_qam_mod\endcsname{\FigTwoBranch{比特流}{I映射}{乘$\cos$}{Q映射}{乘$\sin$}{16QAM}}
+\expandafter\def\csname fig@c_qam_demod\endcsname{\FigTwoBranch{16QAM}{相干I路}{判决}{相干Q路}{判决}{并串变换}}
+\expandafter\def\csname fig@c_ofdm\endcsname{\FigChain{串并变换,IFFT,加循环前缀,信道,去前缀,FFT}}
+\expandafter\def\csname fig@c_sampling\endcsname{\FigChain{$m(t)$,抽样器,量化器,编码器,信道,译码重建}}
+\expandafter\def\csname fig@c_pcm\endcsname{\FigChain{抽样,量化,PCM编码,信道,译码,低通重建}}
+\expandafter\def\csname fig@c_decode\endcsname{\FigChain{极性码,段落译码,段内译码,D/A,重建电平}}
+\expandafter\def\csname fig@c_tdm\endcsname{\FigChain{多路输入,电子开关,时隙复用,同步信道,分路输出}}
+\expandafter\def\csname fig@c_dpcm\endcsname{\FigChain{样值,减预测值,量化编码,本地译码,预测器}}
+\expandafter\def\csname fig@c_dm\endcsname{\FigChain{比较器,一位量化,积分器,阶梯波,低通恢复}}
+\expandafter\def\csname fig@c_speech\endcsname{\FigChain{激励源,声门模型,声道滤波器,辐射模型,语音}}
+\expandafter\def\csname fig@c_arq_stopwait\endcsname{\FigARQ{数据}}
+\expandafter\def\csname fig@c_arq_goback\endcsname{\FigARQ{连续发送}}
+\expandafter\def\csname fig@c_arq_selective\endcsname{\FigARQ{选择帧}}
+\expandafter\def\csname fig@c_crc\endcsname{\FigLFSR}
+\expandafter\def\csname fig@c_lfsr\endcsname{\FigLFSR}
+\expandafter\def\csname fig@c_spread\endcsname{\FigChain{信息码,乘PN码,扩频调制,信道,相关解扩}}
+\expandafter\def\csname fig@c_mseq_single\endcsname{\FigChain{m序列,调制器,被测信道,解调器,误码计数}}
+\expandafter\def\csname fig@c_mseqdelay\endcsname{\FigChain{本地PN,相关器,时延估计,接收PN}}
+\expandafter\def\csname fig@c_scramble\endcsname{\FigTwoBranch{输入码}{加扰器}{传输}{同步序列}{解扰器}{输出码}}
+\expandafter\def\csname fig@c_square_complete\endcsname{\FigChain{已调信号,平方器,BPF,二分频,载波}}
+\expandafter\def\csname fig@c_costas\endcsname{\FigTwoBranch{接收信号}{乘$\cos$}{LPF}{乘$\sin$}{LPF}{环路滤波器}}
+\expandafter\def\csname fig@c_pll\endcsname{\FigChain{输入,鉴相器,环路滤波器,VCO,输出}}
+\expandafter\def\csname fig@c_symbolsync\endcsname{\FigTwoBranch{接收码}{超前门}{能量比较}{滞后门}{能量比较}{时钟调整}}
+\expandafter\def\csname fig@c_delayloop\endcsname{\FigChain{接收PN,超前相关,差分,环路滤波,码钟发生器}}
+\expandafter\def\csname fig@c_barker\endcsname{\FigChain{接收码流,滑动相关,门限判决,同步保护,帧定位}}
+
+% 习题图（保留定义，复习提纲不调用）
+\expandafter\def\csname fig@ex_c_course_22\endcsname{\begin{tikzpicture}[x=7mm,y=7mm]\draw[axis](0,0)--(8,0);\draw[axis](0,-1.3)--(0,1.5);\draw[thick] plot coordinates{(0,1)(1,1)(1,-1)(2,-1)(2,1)(3,1)(3,-1)(4,-1)(4,1)(5,1)(5,-1)(6,-1)(6,1)(7,1)};\end{tikzpicture}}
+\expandafter\def\csname fig@ex_c_course_312\endcsname{\FigChain{$X(t)$,$1+e^{-sT}$,$s$,$Y(t)$}}
+\expandafter\def\csname fig@ex_c_course_611\endcsname{\FigSpectrum}
+\expandafter\def\csname fig@ex_d2025_poles\endcsname{\FigPoleZero}
+\expandafter\def\csname fig@ex_d2025_chirp\endcsname{\FigChirp}
+
+\newcommand{\tikzfig}[1]{%
+  \ifcsname fig@#1\endcsname
+    \csname fig@#1\endcsname
+  \else
+    \begin{tikzpicture}\node[draw,minimum width=.75\linewidth,minimum height=18mm]{#1};\end{tikzpicture}
+  \fi}

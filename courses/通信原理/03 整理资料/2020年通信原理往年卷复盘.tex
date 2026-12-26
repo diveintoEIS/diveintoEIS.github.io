@@ -1,0 +1,608 @@
+\documentclass[11pt,a4paper,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{geometry,booktabs,longtable,array,enumitem,fancyhdr,multicol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric,decorations.pathmorphing}
+\geometry{left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=15pt}
+\linespread{1.18}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=2em}
+\allowdisplaybreaks
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{2020年通信原理往年卷复盘}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\ctexset{section={format=\large\bfseries,beforeskip=15pt,afterskip=8pt}}
+\tikzset{
+  block/.style={draw,rectangle,minimum height=8mm,minimum width=19mm,align=center,inner sep=3pt},
+  smallblock/.style={draw,rectangle,minimum height=7mm,minimum width=15mm,align=center,inner sep=2pt},
+  sum/.style={draw,circle,minimum size=7mm,inner sep=0pt},
+  line/.style={-Latex,thick},
+  plain/.style={thick}
+}
+\newcounter{problem}
+\newenvironment{problem}[1][]{%
+  \refstepcounter{problem}\clearpage
+  \section*{题\theproblem\if\relax\detokenize{#1}\relax\else\quad #1\fi}%
+}{\par}
+\newenvironment{answer}{\par\noindent\textbf{解}\quad}{\par}
+\newcommand{\conclusion}[1]{\par\medskip\noindent\textbf{结论}\quad #1\par}
+\newcommand{\xor}{\mathbin{\oplus}}
+
+\begin{document}
+
+\begin{titlepage}
+\vspace*{0.22\textheight}
+{\zihao{1}\bfseries 2020年通信原理往年卷复盘\par}
+\vspace{18mm}
+{\zihao{4} 题目与完整解答\par}
+\vfill
+{\zihao{-4} 按原卷顺序整理\par}
+\end{titlepage}
+
+\begin{problem}[数字通信系统]
+画出数字通信系统的一般模型，并说明各组成部分的作用。
+\end{problem}
+
+\begin{answer}
+数字通信系统的一般模型如下。
+
+\begin{center}
+\resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}[node distance=8mm]
+\node[block] (src) {信源};
+\node[block,right=of src] (sc) {信源编码};
+\node[block,right=of sc] (cc) {信道编码};
+\node[block,right=of cc] (mod) {数字调制};
+\node[block,right=of mod] (ch) {信道};
+\node[block,right=of ch] (dem) {数字解调};
+\node[block,right=of dem] (cd) {信道译码};
+\node[block,right=of cd] (sd) {信源译码};
+\node[block,right=of sd] (sink) {信宿};
+\node[above=7mm of ch] (noise) {噪声};
+\draw[line] (src)--(sc); \draw[line] (sc)--(cc); \draw[line] (cc)--(mod);
+\draw[line] (mod)--(ch); \draw[line] (ch)--(dem); \draw[line] (dem)--(cd);
+\draw[line] (cd)--(sd); \draw[line] (sd)--(sink); \draw[line] (noise)--(ch);
+\end{tikzpicture}}
+\end{center}
+
+\begin{enumerate}
+\item 信源：产生要传送的消息，可以是语音、图像、数据等。
+\item 信源编码：完成模数转换和压缩编码，减少冗余，提高传输有效性。
+\item 信道编码：按一定规则加入监督码元，使接收端能够检错或纠错，提高可靠性。
+\item 数字调制：把数字基带信号变换为适合信道传输的已调信号。
+\item 信道：传输信号的物理媒介；信号在其中受到衰减、失真和噪声干扰。
+\item 数字解调：由接收信号恢复数字基带序列。
+\item 信道译码：利用监督码元检错或纠错，恢复信息码元。
+\item 信源译码：完成解压缩和数模转换，恢复原始消息。
+\item 信宿：消息的最终接收者。
+\end{enumerate}
+
+同步系统为收、发两端提供载波同步、位同步、群同步和网同步，是各部分正确工作的共同条件。
+\end{answer}
+
+\conclusion{数字通信系统以“信源编码提高有效性、信道编码提高可靠性、调制实现频谱搬移”为主线。}
+
+\begin{problem}[有线信道的幅频失真与相频失真]
+说明有线信道中幅频失真和相频失真的定义、产生原因、影响及解决办法。
+\end{problem}
+
+\begin{answer}
+设信道频率响应为
+\[
+H(\omega)=|H(\omega)|e^{j\varphi(\omega)}.
+\]
+信号无失真传输的条件为
+\[
+H(\omega)=Ke^{-j\omega t_d},\qquad
+|H(\omega)|=K,\qquad \varphi(\omega)=-\omega t_d,
+\]
+其中，$K$为与频率无关的增益，$t_d$为固定时延。
+
+\textbf{幅频失真。}若信号频带内$|H(\omega)|$不是常数，不同频率分量受到的衰减不同，称为幅频失真。线路的电阻、电感和电容具有频率选择性，集肤效应、耦合网络、滤波器以及有限带宽都会造成幅频响应不平坦。其结果是频谱各分量的幅度比例改变，脉冲展宽并产生码间串扰。
+
+幅度均衡器应满足
+\[
+|H_{\mathrm e}(\omega)|\,|H_{\mathrm c}(\omega)|\approx K,
+\qquad
+|H_{\mathrm e}(\omega)|\approx\frac{K}{|H_{\mathrm c}(\omega)|}.
+\]
+模拟系统可采用桥式T型网络、格形网络或有源RC网络；数字系统可采用FIR、IIR、横向滤波器或频域均衡器。
+
+\textbf{相频失真。}若$\varphi(\omega)$不是关于$\omega$的线性函数，则群时延
+\[
+\tau_g(\omega)=-\frac{d\varphi(\omega)}{d\omega}
+\]
+随频率改变，不同频率分量到达接收端的时间不同，称为相频失真。线路色散、谐振网络、滤波器的非线性相位以及多径传播均会引起相频失真。其结果同样是波形展宽、振铃和码间串扰。
+
+相位均衡器应满足
+\[
+\varphi_{\mathrm e}(\omega)+\varphi_{\mathrm c}(\omega)\approx-\omega t_d,
+\]
+常用全通网络修正相位而尽量保持幅度不变：
+\[
+|H_{\mathrm{ap}}(\omega)|=1.
+\]
+数字系统也可利用FIR线性相位滤波器、IIR全通节或自适应均衡器实现相位补偿。
+\end{answer}
+
+\conclusion{幅频均衡补偿幅度起伏，相位均衡补偿群时延起伏；总目标是使等效信道满足$H(\omega)=Ke^{-j\omega t_d}$。}
+
+\begin{problem}[眼图]
+什么是眼图？说明最佳抽样时刻、噪声容限、定时误差和过零失真在眼图中的含义。
+\end{problem}
+
+\begin{answer}
+把接收端均衡后波形按码元周期$T_s$分段，并在示波器上同步叠加，得到的图形称为眼图。眼图是码间串扰和噪声共同作用的直观表示。
+
+\begin{center}
+\begin{tikzpicture}[x=2.5cm,y=1.6cm]
+\draw[->] (-1.15,0)--(1.25,0) node[right] {$t$};
+\draw[->] (0,-1.15)--(0,1.20) node[above] {$y$};
+\foreach \s in {-1,1}{
+  \draw[thick] plot[smooth] coordinates {(-1,\s) (-.55,0.85*\s) (0,0) (.55,-0.85*\s) (1,-\s)};
+  \draw[thick] plot[smooth] coordinates {(-1,\s) (-.55,0.85*\s) (0,0) (.55,0.85*\s) (1,\s)};
+}
+\draw[dashed] (-.58,-1.05)--(-.58,1.05);
+\draw[dashed] (.58,-1.05)--(.58,1.05);
+\draw[<->] (0.10,-0.78)--(0.10,0.78) node[midway,right] {眼高};
+\draw[<->] (-.48,0.15)--(.48,0.15) node[midway,above] {眼宽};
+\node[below] at (0,-1.18) {最佳抽样时刻};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item 最佳抽样时刻：眼睛张开最大处的中心时刻。在此处抽样，判决量与门限的距离最大，抗噪声能力最强。
+\item 噪声容限：最佳抽样时刻上下两条轨迹到判决门限的最小垂直距离。眼高越大，噪声容限越大。
+\item 定时误差：抽样时刻偏离最佳抽样时刻的允许范围。眼睛在水平方向的开口越宽，对定时误差越不敏感。
+\item 过零失真：各条轨迹与零电平交点在时间轴上的分散程度。过零点越集中，定时抖动越小；过零点越分散，过零失真越严重。
+\end{enumerate}
+\end{answer}
+
+\conclusion{眼高衡量抗噪声能力，眼宽衡量定时误差容限，交叉点的水平散布衡量过零失真。}
+
+\begin{problem}[差错控制编码]
+说明差错控制编码的目的，并写出最小码距与检错、纠错能力的关系。
+\end{problem}
+
+\begin{answer}
+差错控制编码在信息码元中加入按一定规则生成的监督码元，使接收端能够发现或纠正传输错误，从而提高数字通信系统的可靠性。
+
+设码的最小汉明距离为$d_{\min}$。
+\begin{enumerate}
+\item 保证检出不超过$e$个错误的条件为
+\[
+d_{\min}\ge e+1.
+\]
+\item 保证纠正不超过$t$个错误的条件为
+\[
+d_{\min}\ge 2t+1.
+\]
+\item 同时纠正$t$个错误并检出$e$个错误（$e>t$）的条件为
+\[
+d_{\min}\ge t+e+1.
+\]
+\end{enumerate}
+
+原因是：检错时，任一重量不超过$e$的错误图样不能把一个许用码字变成另一个许用码字；纠错时，以各许用码字为中心、半径为$t$的汉明球不能相交。
+\end{answer}
+
+\conclusion{$d_{\min}$越大，检错和纠错能力越强；常用结论为“检$e$需$e+1$，纠$t$需$2t+1$”。}
+
+\begin{problem}[2FSK调制与相干解调]
+画出2FSK键控调制框图和2FSK相干解调框图，并说明工作过程。
+\end{problem}
+
+\begin{answer}
+设二进制基带信号为$a_k\in\{0,1\}$，码元持续时间为$T_s$。2FSK信号可写为
+\[
+s(t)=
+\begin{cases}
+A\cos(2\pi f_1t+\varphi_1),&a_k=1,\\
+A\cos(2\pi f_2t+\varphi_2),&a_k=0.
+\end{cases}
+\]
+
+键控法调制框图如下。开关由二进制码元控制，在$f_1$与$f_2$两路载波之间选择。
+
+\begin{center}
+\resizebox{0.78\linewidth}{!}{%
+\begin{tikzpicture}[node distance=12mm]
+\node (in) {$a_k$};
+\node[block,right=of in] (sw) {电子开关};
+\node[block,above left=9mm and 13mm of sw] (o1) {振荡器$f_1$};
+\node[block,below left=9mm and 13mm of sw] (o2) {振荡器$f_2$};
+\node[right=18mm of sw] (out) {$s_{2\mathrm{FSK}}(t)$};
+\draw[line] (in)--(sw); \draw[line] (o1)--(sw); \draw[line] (o2)--(sw); \draw[line] (sw)--(out);
+\end{tikzpicture}}
+\end{center}
+
+相干解调采用两条匹配支路分别检测$f_1$和$f_2$分量：
+
+\begin{center}
+\resizebox{0.96\linewidth}{!}{%
+\begin{tikzpicture}[node distance=8mm]
+\node (in) {$r(t)$};
+\coordinate[right=7mm of in] (b);
+\node[smallblock,above right=7mm and 8mm of b] (bp1) {带通$f_1$};
+\node[smallblock,right=of bp1] (m1) {乘法器};
+\node[smallblock,right=of m1] (i1) {$\int_0^{T_s}$};
+\node[smallblock,below right=7mm and 8mm of b] (bp2) {带通$f_2$};
+\node[smallblock,right=of bp2] (m2) {乘法器};
+\node[smallblock,right=of m2] (i2) {$\int_0^{T_s}$};
+\node[sum,right=17mm of $(i1)!0.5!(i2)$] (sub) {$-$};
+\node[block,right=of sub] (dec) {抽样判决};
+\node[right=of dec] (out) {$\hat a_k$};
+\node[above=5mm of m1] (c1) {$\cos2\pi f_1t$};
+\node[below=5mm of m2] (c2) {$\cos2\pi f_2t$};
+\draw[plain] (in)--(b); \fill (b) circle (1.2pt);
+\draw[line] (b)|-(bp1); \draw[line] (b)|-(bp2);
+\draw[line] (bp1)--(m1); \draw[line] (m1)--(i1); \draw[line] (i1)-|(sub.north);
+\draw[line] (bp2)--(m2); \draw[line] (m2)--(i2); \draw[line] (i2)-|(sub.south);
+\draw[line] (c1)--(m1); \draw[line] (c2)--(m2); \draw[line] (sub)--(dec); \draw[line] (dec)--(out);
+\end{tikzpicture}}
+\end{center}
+
+在一个码元区间内，两支路的相关输出分别为$y_1$和$y_2$。判决规则为
+\[
+y_1-y_2
+\begin{cases}>0,&\hat a_k=1,\\<0,&\hat a_k=0.
+\end{cases}
+\]
+若两载波在$[0,T_s]$内正交，则
+\[
+\int_0^{T_s}\cos(2\pi f_1t)\cos(2\pi f_2t)\,dt=0,
+\]
+两路相关输出可以相互区分。
+\end{answer}
+
+\conclusion{2FSK用两个不同载频表示0和1；相干解调分别求两载频上的相关量，再比较大小。}
+
+\begin{problem}[彩色图像的信息速率与最小带宽]
+一幅彩色图像每帧含$10^5$个像素，每个像素有256个等概离散状态，每秒传送25帧。求信息速率。若信道信噪比为30\,dB，求理论最小带宽。
+\end{problem}
+
+\begin{answer}
+每个像素所含信息量为
+\[
+I_p=\log_2 256=8\ \text{bit}.
+\]
+每帧图像所含信息量为
+\[
+I_f=10^5\times8=8.0\times10^5\ \text{bit}.
+\]
+每秒25帧，因此信息速率为
+\[
+R_b=25I_f=25\times8.0\times10^5
+=2.0\times10^7\ \text{bit/s}=20\ \text{Mbit/s}.
+\]
+
+信噪比的线性值为
+\[
+\frac{S}{N}=10^{30/10}=1000.
+\]
+由香农公式
+\[
+C=B\log_2\left(1+\frac SN\right),
+\]
+令$C=R_b$，得到
+\[
+B_{\min}=\frac{R_b}{\log_2(1+S/N)}
+=\frac{2.0\times10^7}{\log_2(1001)}
+\approx2.01\times10^6\ \text{Hz}.
+\]
+\end{answer}
+
+\conclusion{$R_b=20\,\mathrm{Mbit/s}$，理论最小带宽$B_{\min}\approx2.01\,\mathrm{MHz}$。}
+
+\begin{problem}[2PSK带宽与多进制调制]
+2PSK系统的信息速率为$2400\,\mathrm{bit/s}$。求矩形基带脉冲条件下的第一谱零点带宽；若采用滚降系数$\alpha=0.4$的升余弦滚降系统，求传输带宽。若占用带宽不变而信息速率提高到$7200\,\mathrm{bit/s}$，应采用何种调制？
+\end{problem}
+
+\begin{answer}
+2PSK每个码元携带1 bit，故
+\[
+R_s=R_b=2400\ \text{Bd},\qquad T_s=\frac1{R_s}.
+\]
+
+宽度为$T_s$的矩形脉冲
+\[
+g(t)=\operatorname{rect}\!\left(\frac{t}{T_s}\right)
+\]
+的频谱为
+\[
+G(f)=T_s\operatorname{sinc}(fT_s),
+\qquad \operatorname{sinc}(x)=\frac{\sin\pi x}{\pi x}.
+\]
+第一零点在$f=\pm1/T_s=\pm R_s$。基带单边第一谱零点带宽为$R_s$，调制到载频后，正频带的上下边界相距$2R_s$，故
+\[
+B_{2\mathrm{PSK}}=2R_s=2R_b=4800\ \text{Hz}.
+\]
+
+升余弦系统的基带单边带宽为
+\[
+B_{\mathrm{bb}}=\frac{1+\alpha}{2T_s}
+=\frac{1+\alpha}{2}R_s.
+\]
+调制后的带通信号带宽为
+\[
+B_{2\mathrm{PSK}}=2B_{\mathrm{bb}}=(1+\alpha)R_s
+=1.4\times2400=3360\ \text{Hz}.
+\]
+
+保持占用带宽不变，即保持$R_s=2400\,\mathrm{Bd}$不变。所需每码元比特数为
+\[
+\log_2M=\frac{R_b'}{R_s}=\frac{7200}{2400}=3,
+\qquad M=2^3=8.
+\]
+因此应采用8PSK；其信息速率为
+\[
+R_b'=R_s\log_2 8=3R_s=7200\ \text{bit/s}.
+\]
+\end{answer}
+
+\conclusion{矩形脉冲第一谱零点带宽为$4800\,\mathrm{Hz}$；$\alpha=0.4$时带宽为$3360\,\mathrm{Hz}$；同带宽传$7200\,\mathrm{bit/s}$采用8PSK。}
+
+\begin{problem}[$m$序列]
+已知$m$序列反馈移位寄存器的特征多项式用八进制表示为$(1021)_8$。写出二进制形式和特征多项式，画出反馈移位寄存器，并求序列周期。
+\end{problem}
+
+\begin{answer}
+逐位把八进制数换成三位二进制数：
+\[
+(1021)_8=(001\ 000\ 010\ 001)_2=(1000010001)_2.
+\]
+从最高次到常数项依次对应$x^9,x^8,\ldots,x,1$，所以
+\[
+f(x)=x^9+x^4+1.
+\]
+在本题采用的递推约定下，反馈关系为
+\[
+a_k=a_{k-4}\xor a_{k-9}.
+\]
+
+\begin{center}
+\resizebox{0.96\linewidth}{!}{%
+\begin{tikzpicture}[node distance=4mm]
+\foreach \i in {1,...,9}{\node[smallblock] (d\i) at (1.55*\i,0) {$D_{\i}$};}
+\foreach \i in {1,...,8}{\pgfmathtruncatemacro{\j}{\i+1}\draw[line] (d\i)--(d\j);}
+\node[sum,left=12mm of d1] (x) {$\oplus$};
+\draw[line] (x)--(d1);
+\draw[line] (d9.east)--++(13mm,0) node[right] {输出};
+\draw[plain] (d4.south)--++(0,-9mm)-|(x.south);
+\draw[plain] (d9.south)--++(0,-15mm)-|(x.south);
+\node[below=2mm of d4] {抽头$x^4$};
+\node[below=2mm of d9] {抽头$x^9$};
+\end{tikzpicture}}
+\end{center}
+
+由于题给多项式为本原多项式，寄存器级数$n=9$，任取非全零初始状态，产生的$m$序列周期为
+\[
+P=2^n-1=2^9-1=511.
+\]
+全零状态经反馈后仍为全零，不能作为初始状态。
+\end{answer}
+
+\conclusion{$f(x)=x^9+x^4+1$，反馈递推式为$a_k=a_{k-4}\xor a_{k-9}$，周期$P=511$。}
+
+\begin{problem}[线性分组码]
+一个系统$(7,4)$线性分组码满足
+\[
+\begin{aligned}
+a_6\xor a_5\xor a_4\xor a_2&=0,\\
+a_6\xor a_5\xor a_3\xor a_1&=0,\\
+a_6\xor a_4\xor a_3\xor a_0&=0.
+\end{aligned}
+\]
+求编码效率、生成矩阵、监督矩阵、全部许用码字及检错纠错能力。
+\end{problem}
+
+\begin{answer}
+码字排列为
+\[
+\bm c=(a_6,a_5,a_4,a_3,a_2,a_1,a_0),
+\]
+前4位为信息位，后3位为监督位。编码效率为
+\[
+R_c=\frac{k}{n}=\frac47.
+\]
+由监督方程得到
+\[
+\begin{aligned}
+a_2&=a_6\xor a_5\xor a_4,\\
+a_1&=a_6\xor a_5\xor a_3,\\
+a_0&=a_6\xor a_4\xor a_3.
+\end{aligned}
+\]
+因此系统生成矩阵为
+\[
+G=\left[I_4\ Q\right]
+=\begin{bmatrix}
+1&0&0&0&1&1&1\\
+0&1&0&0&1&1&0\\
+0&0&1&0&1&0&1\\
+0&0&0&1&0&1&1
+\end{bmatrix}.
+\]
+相应的监督矩阵为
+\[
+H=\left[Q^{\mathrm T}\ I_3\right]
+=\begin{bmatrix}
+1&1&1&0&1&0&0\\
+1&1&0&1&0&1&0\\
+1&0&1&1&0&0&1
+\end{bmatrix},
+\qquad GH^{\mathrm T}=0.
+\]
+
+全部许用码字如下。
+\[
+\begin{array}{c|c@{\qquad}c|c}
+\text{信息组}&\text{码字}&\text{信息组}&\text{码字}\\\hline
+0000&0000000&1000&1000111\\
+0001&0001011&1001&1001100\\
+0010&0010101&1010&1010010\\
+0011&0011110&1011&1011001\\
+0100&0100110&1100&1100001\\
+0101&0101101&1101&1101010\\
+0110&0110011&1110&1110100\\
+0111&0111000&1111&1111111
+\end{array}
+\]
+
+任一非零码字的最小重量为3，所以$d_{\min}=3$。该码能够纠正1位错误，或者保证检出2位错误。接收码组$\bm r$的校正子为
+\[
+\bm S=H\bm r^{\mathrm T}.
+\]
+若$\bm S=000$，未检测到错误；若发生一位错误，$\bm S$等于$H$中错误位置对应的列。因为$H$的7列为互不相同的非零三位向量，所以能唯一指出单个错误的位置。
+\end{answer}
+
+\conclusion{$R_c=4/7$，$G=[I_4\ Q]$，$H=[Q^{\mathrm T}\ I_3]$，$d_{\min}=3$，能纠1位错或检2位错。}
+
+\begin{problem}[增量调制]
+增量调制的输入为$m(t)=A\sin(2\pi f_mt)$。写出正常编码的条件，并证明抽样频率$f_s$与最高信号频率$f_m$应满足$f_s>\pi f_m$。
+\end{problem}
+
+\begin{answer}
+增量调制每隔$T_s=1/f_s$比较输入信号与本地阶梯近似值。若输入大于近似值，发送“1”并使阶梯上升$\Delta$；若输入小于近似值，发送“0”并使阶梯下降$\Delta$。阶梯波的最大跟踪斜率为
+\[
+\left|\frac{d\hat m(t)}{dt}\right|_{\max}=\frac{\Delta}{T_s}=\Delta f_s.
+\]
+输入正弦信号的最大斜率为
+\[
+\left|\frac{dm(t)}{dt}\right|_{\max}
+=2\pi f_mA.
+\]
+为避免斜率过载，必须满足
+\[
+\Delta f_s\ge 2\pi f_mA,
+\qquad
+\Delta\ge\frac{2\pi f_mA}{f_s}.
+\]
+
+正常编码还要求量化台阶不能大到一次越过信号的峰峰值，即
+\[
+\Delta<2A.
+\]
+要使$\Delta$同时满足上述两个条件，必须有
+\[
+\frac{2\pi f_mA}{f_s}<2A.
+\]
+约去$2A$，得到
+\[
+\boxed{f_s>\pi f_m}.
+\]
+
+斜率过载和颗粒噪声是一对矛盾：$\Delta$太小，阶梯跟不上输入的快速变化；$\Delta$太大，在输入变化缓慢处会围绕输入上下跳动，颗粒噪声增大。
+\end{answer}
+
+\conclusion{避免斜率过载需$\Delta f_s\ge2\pi f_mA$；结合$\Delta<2A$可得$f_s>\pi f_m$。}
+
+\begin{problem}[AMI码与HDB3码]
+对二进制序列$00001001$编写AMI码和HDB3码，并画出波形。规定第一个非零脉冲为正。
+\end{problem}
+
+\begin{answer}
+AMI编码规则是：信息“0”编为零电平，信息“1”依次编为正、负交替的脉冲。因此
+\[
+00001001\quad\longrightarrow\quad 0000{+}00{-}.
+\]
+
+HDB3码把连续4个“0”替换为$000V$或$B00V$。$V$为破坏脉冲，与前一个非零脉冲同极性；$B$为调节脉冲，服从正常的正负交替。若从上一个破坏点以后非零脉冲数为奇数，用$000V$；若为偶数，用$B00V$。
+
+本序列开头尚无非零脉冲，计数为0，是偶数，因此开头的$0000$替换为$B00V$。规定第一个非零脉冲为正，故$B=+$、$V=+$。随后两个信息“1”按交替规则依次为$-$和$+$：
+\[
+00001001\quad\longrightarrow\quad {+}_B00{+}_V{-}00{+}.
+\]
+
+\begin{center}
+\resizebox{0.94\linewidth}{!}{%
+\begin{tikzpicture}[x=1.25cm,y=0.8cm]
+\foreach \i in {0,...,8}{\draw[gray!45] (\i,-3.4)--(\i,2.7);}
+\draw[->] (0,0)--(8.35,0);
+\foreach \i/\b in {0/0,1/0,2/0,3/0,4/1,5/0,6/0,7/1}{\node at (\i+.5,2.35) {\b};}
+\node[left] at (0,1.2) {AMI};
+\draw[thick] (0,0.9)--(4,0.9)--(4,1.7)--(5,1.7)--(5,0.9)--(7,0.9)--(7,0.1)--(8,0.1);
+\node[left] at (0,-1.8) {HDB3};
+\draw[thick] (0,-1.8)--(0,-1.0)--(1,-1.0)--(1,-1.8)--(3,-1.8)--(3,-1.0)--(4,-1.0)--(4,-1.8)--(4,-2.6)--(5,-2.6)--(5,-1.8)--(7,-1.8)--(7,-1.0)--(8,-1.0)--(8,-1.8);
+\node[above] at (.5,-1.0) {$B$}; \node[above] at (3.5,-1.0) {$V$};
+\end{tikzpicture}}
+\end{center}
+\end{answer}
+
+\conclusion{AMI码为$0000{+}00{-}$；HDB3码为${+}_B00{+}_V{-}00{+}$。}
+
+\begin{problem}[白噪声通过RC低通网络]
+零均值白噪声的双边功率谱密度为$S_n(f)=n_0/2$，通过由串联电阻$R$和并联电容$C$组成的低通网络，输出取电容两端。求输出噪声的功率谱密度、自相关函数和平均功率。
+\end{problem}
+
+\begin{answer}
+RC低通网络如下。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thick] (0,1)--(1,1);
+\draw[thick,decorate,decoration={zigzag,segment length=4mm,amplitude=1.5mm}] (1,1)--(3,1);
+\draw[thick] (3,1)--(4.5,1);
+\draw[thick] (3.6,1)--(3.6,.15);
+\draw[thick] (3.28,.15)--(3.92,.15);
+\draw[thick] (3.28,-.05)--(3.92,-.05);
+\draw[thick] (3.6,-.05)--(3.6,-.8)--(0,-.8);
+\draw[thick] (0,-.8)--(0,1);
+\node[above] at (2,1.15) {$R$};
+\node[right] at (3.92,.05) {$C$};
+\node[left] at (0,.1) {$n(t)$};
+\node[right] at (4.5,.1) {$y(t)$};
+\draw[->] (-.45,-.35)--(-.45,.65);
+\draw[->] (4.85,-.35)--(4.85,.65);
+\end{tikzpicture}
+\end{center}
+
+其频率响应为
+\[
+H(f)=\frac{1}{1+j2\pi fRC},
+\qquad
+|H(f)|^2=\frac{1}{1+(2\pi fRC)^2}.
+\]
+线性时不变系统的输出功率谱密度为
+\[
+S_y(f)=|H(f)|^2S_n(f)
+=\boxed{\frac{n_0/2}{1+(2\pi fRC)^2}}.
+\]
+
+由维纳--辛钦关系
+\[
+R_y(\tau)=\int_{-\infty}^{\infty}S_y(f)e^{j2\pi f\tau}\,df.
+\]
+利用傅里叶变换对
+\[
+\frac{1}{1+(2\pi fRC)^2}
+\quad\longleftrightarrow\quad
+\frac{1}{2RC}e^{-|\tau|/(RC)},
+\]
+得到
+\[
+R_y(\tau)=\boxed{\frac{n_0}{4RC}e^{-|\tau|/(RC)}}.
+\]
+
+平稳随机过程的平均功率等于自相关函数在$\tau=0$处的值：
+\[
+P_y=E[y^2(t)]=R_y(0)
+=\boxed{\frac{n_0}{4RC}}.
+\]
+也可由功率谱密度积分验证：
+\[
+P_y=\int_{-\infty}^{\infty}S_y(f)\,df
+=\frac{n_0}{4RC}.
+\]
+\end{answer}
+
+\conclusion{$S_y(f)=\dfrac{n_0/2}{1+(2\pi fRC)^2}$，$R_y(\tau)=\dfrac{n_0}{4RC}e^{-|\tau|/(RC)}$，$P_y=\dfrac{n_0}{4RC}$。}
+
+\end{document}

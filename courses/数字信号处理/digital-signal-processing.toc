@@ -1,0 +1,80 @@
+\contentsline {chapter}{第一部分\hskip 1em\relax 离散时间信号与系统}{4}{chapter*.2}%
+\contentsline {section}{离散时间系统特性}{4}{section*.3}%
+\contentsline {section}{数字信号处理系统}{4}{section*.4}%
+\contentsline {section}{离散时间信号}{4}{section*.5}%
+\contentsline {subsection}{线性卷积的列表法}{5}{subsection*.6}%
+\contentsline {section}{能量信号、功率信号与可和性}{7}{section*.7}%
+\contentsline {chapter}{第二部分\hskip 1em\relax CTFT、DTFT、DFT 与 FFT}{9}{chapter*.9}%
+\contentsline {section}{DTFT、DFT 的引入}{9}{section*.10}%
+\contentsline {subsection}{连续时间傅里叶变换（CTFT）}{9}{subsection*.11}%
+\contentsline {subsection}{时域抽样与 DTFT}{9}{subsection*.12}%
+\contentsline {subsection}{时域加窗、频域采样与 DFT}{10}{subsection*.13}%
+\contentsline {subsection}{圆周卷积}{11}{subsection*.14}%
+\contentsline {subsection}{四大变换的分工}{11}{subsection*.15}%
+\contentsline {subsection}{常用变换对}{12}{subsection*.16}%
+\contentsline {subsection}{Sinc 函数及其变换}{12}{subsection*.17}%
+\contentsline {subsection}{常用运算性质}{13}{subsection*.18}%
+\contentsline {subsection}{对称性}{13}{subsection*.19}%
+\contentsline {subsection}{四种变换的关系图}{13}{subsection*.20}%
+\contentsline {section}{DFT}{15}{section*.21}%
+\contentsline {section}{周期序列的 DFT}{16}{section*.22}%
+\contentsline {section}{DFT 性质}{17}{section*.23}%
+\contentsline {section}{频域采样定理}{19}{section*.24}%
+\contentsline {section}{非周期连续时间信号谱分析}{20}{section*.25}%
+\contentsline {subsection}{时域采样}{21}{subsection*.26}%
+\contentsline {subsection}{时域截断}{21}{subsection*.27}%
+\contentsline {subsection}{周期延拓}{22}{subsection*.28}%
+\contentsline {subsection}{计算 DFT}{23}{subsection*.29}%
+\contentsline {section}{FFT}{23}{section*.30}%
+\contentsline {subsection}{DIT（时间抽取）算法}{23}{subsection*.31}%
+\contentsline {subsection}{DIF（频率抽取）算法}{24}{subsection*.32}%
+\contentsline {subsection}{旋转因子的性质}{25}{subsection*.33}%
+\contentsline {subsection}{运算次数统计}{25}{subsection*.34}%
+\contentsline {subsection}{矩阵分解视角}{25}{subsection*.35}%
+\contentsline {subsection}{快速卷积}{27}{subsection*.36}%
+\contentsline {section}{综合题目}{27}{section*.37}%
+\contentsline {chapter}{第三部分\hskip 1em\relax Z 变换与系统函数}{30}{chapter*.39}%
+\contentsline {section}{Z 变换与收敛域}{30}{section*.40}%
+\contentsline {subsection}{定义}{30}{subsection*.41}%
+\contentsline {subsection}{收敛域}{30}{subsection*.42}%
+\contentsline {subsection}{有理 Z 变换、零点与极点}{31}{subsection*.43}%
+\contentsline {subsection}{逆 Z 变换}{31}{subsection*.44}%
+\contentsline {subsection}{常用 Z 变换对}{31}{subsection*.45}%
+\contentsline {subsection}{Z 变换定理}{31}{subsection*.46}%
+\contentsline {subsection}{系统函数的 Z 域判据}{32}{subsection*.47}%
+\contentsline {chapter}{第四部分\hskip 1em\relax 变换域 LTI 系统}{34}{chapter*.49}%
+\contentsline {section}{数字滤波器频率响应}{34}{section*.50}%
+\contentsline {subsection}{全通滤波器}{35}{subsection*.51}%
+\contentsline {subsection}{最小相位系统}{36}{subsection*.52}%
+\contentsline {subsection}{梳状滤波器}{37}{subsection*.53}%
+\contentsline {subsection}{低阶数字滤波器}{38}{subsection*.54}%
+\contentsline {subsection}{零相位响应滤波器}{39}{subsection*.55}%
+\contentsline {chapter}{第五部分\hskip 1em\relax 采样与重构}{43}{chapter*.57}%
+\contentsline {section}{连续与离散时间信号的频谱}{43}{section*.58}%
+\contentsline {section}{采样}{43}{section*.59}%
+\contentsline {subsection}{带通采样定理}{45}{subsection*.60}%
+\contentsline {section}{采样综合题目}{47}{section*.61}%
+\contentsline {chapter}{第六部分\hskip 1em\relax IIR 与 FIR 滤波器设计}{50}{chapter*.63}%
+\contentsline {section}{IIR 滤波器设计}{50}{section*.64}%
+\contentsline {subsection}{理想滤波器频谱图}{50}{subsection*.65}%
+\contentsline {subsection}{滤波器指标}{50}{subsection*.66}%
+\contentsline {subsection}{模拟巴特沃斯低通滤波器}{50}{subsection*.67}%
+\contentsline {subsection}{频带转换}{53}{subsection*.68}%
+\contentsline {subsection}{模数映射}{55}{subsection*.69}%
+\contentsline {subsection}{模数直接变换}{56}{subsection*.70}%
+\contentsline {section}{FIR 滤波器设计}{57}{section*.71}%
+\contentsline {subsection}{线性相位 FIR 滤波器}{57}{subsection*.72}%
+\contentsline {subsection}{窗函数法}{59}{subsection*.73}%
+\contentsline {subsection}{频率抽样法}{61}{subsection*.74}%
+\contentsline {section}{有限字长效应}{62}{section*.75}%
+\contentsline {section}{FIR 与 IIR 滤波器比较}{63}{section*.76}%
+\contentsline {section}{滤波器题目}{64}{section*.77}%
+\contentsline {chapter}{第七部分\hskip 1em\relax 系统框图与滤波器结构}{67}{chapter*.79}%
+\contentsline {section}{框图与流图}{67}{section*.80}%
+\contentsline {section}{由框图求传输函数}{67}{section*.81}%
+\contentsline {section}{等效结构}{68}{section*.82}%
+\contentsline {section}{滤波器结构的计算复杂度}{69}{section*.83}%
+\contentsline {section}{滤波器结构}{69}{section*.84}%
+\contentsline {subsection}{IIR 滤波器结构}{69}{subsection*.85}%
+\contentsline {subsection}{FIR 滤波器结构}{72}{subsection*.86}%
+\contentsline {section}{本章小结}{73}{section*.87}%
