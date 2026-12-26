@@ -113,7 +113,6 @@ STYLE = r"""
 @font-face{font-family:'PT Sans';font-style:normal;font-weight:400;font-display:swap;src:url(__ROOT__assets/fonts/ptsans-400.woff2) format('woff2')}
 @font-face{font-family:'PT Sans';font-style:normal;font-weight:700;font-display:swap;src:url(__ROOT__assets/fonts/ptsans-700.woff2) format('woff2')}
 @font-face{font-family:'Heldane';font-style:normal;font-weight:300 400;font-display:swap;src:url(__ROOT__assets/fonts/HeldaneTextRegular.otf) format('opentype')}
-@font-face{font-family:'Penna';font-style:normal;font-weight:300 700;font-display:swap;src:url(__ROOT__assets/fonts/penna.otf) format('opentype')}
 :root{--cardinal:#8c1515;--ink:#2e2d29;--muted:#646464;--line:#d9d9d9;--wash:#f4f4f4;--link:#1750a0}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -121,8 +120,9 @@ body{background:#fff;color:var(--ink);font-family:"Heldane","PT Sans","Source Ha
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 .sidebar{position:fixed;top:0;left:0;bottom:0;width:20%;background:var(--cardinal);color:#fff;padding:24px 30px;overflow-y:auto;display:flex;flex-direction:column}
-.sidebar .brand{display:block;font-family:'Penna';font-weight:700;font-size:36px;letter-spacing:.01em;word-spacing:.14em;line-height:1.15;color:#fff;text-decoration:none;white-space:nowrap;text-align:right}
+.sidebar .brand{display:block;line-height:0;text-align:right}
 .sidebar .brand:hover{text-decoration:none;color:#fff}
+.sidebar .brand img{display:inline-block;height:36px;width:auto;vertical-align:top}
 .search{margin:22px -30px 0}
 .search input{display:block;width:100%;border:0;border-radius:0;-webkit-appearance:none;appearance:none;background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.4;padding:9px 30px;outline:none;margin:0}
 .search input::placeholder{color:#8a8a8a}
@@ -178,15 +178,16 @@ td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
 .ftree a.file:hover{background:var(--wash);text-decoration:none}
 .ftree a.file .fn{color:var(--link);word-break:break-all}
 .ftree a.file .sz{color:var(--muted);font-size:13px;white-space:nowrap}
-.flist{list-style:none;margin:0;padding:0}
+.flist{list-style:none;margin:0;padding:0;text-align:right}
 .flist li{padding:6px 0}
 .flist a{font-size:16px}
 .flist .furl{font-size:14px}
+h1.sub{font-size:31px;margin:40px 0 18px}
 @media(max-width:760px){.sidebar{position:static;width:auto;bottom:auto}.main{margin-left:0;padding:20px 16px 50px}.content{margin-top:0}}
 """
 
 SIDEBAR = r"""<aside class="sidebar">
-<a class="brand" href="__HOME__">dive into EIS</a>
+<a class="brand" href="__HOME__" aria-label="dive into EIS"><img src="__PREFIX__assets/brand.png" alt="dive into EIS"></a>
 <div class="search"><input id="q" type="search" placeholder="搜索课程…" autocomplete="off" spellcheck="false" aria-label="搜索课程"></div>
 <nav>__NAV__</nav>
 <div class="side-foot"><a href="__PREFIX__friends.html">友链</a><a class="gh" href="https://github.com/diveintoEIS/diveintoEIS.github.io" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
@@ -269,7 +270,10 @@ __SIDEBAR__
 <div class="content-body" id="content-body">
 <ul class="flist">
 <li><a href="https://whu-eis-courseware.pages.dev/" target="_blank" rel="noopener">WHU EIS Courseware：<span class="furl">https://whu-eis-courseware.pages.dev/</span></a></li>
-<li><a href="https://afterrain-2005.github.io/" target="_blank" rel="noopener">贡献者：<span class="furl">https://afterrain-2005.github.io/</span></a></li>
+</ul>
+<h1 class="sub">贡献者</h1>
+<ul class="flist">
+<li><a href="https://afterrain-2005.github.io/" target="_blank" rel="noopener">afterRain</a></li>
 </ul>
 </div>
 __SEARCH_RESULTS__
