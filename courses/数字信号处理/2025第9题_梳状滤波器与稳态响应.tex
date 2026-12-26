@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{geometry,booktabs,array,enumitem,fancyhdr}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\geometry{left=22mm,right=22mm,top=22mm,bottom=22mm,headheight=15pt}
+\linespread{1.18}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=2em}
+\allowdisplaybreaks
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{2025 年数字信号处理期末 第 9 题：$h[n]=\delta[n]+\delta[n-3]$ 的全部分析}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\ctexset{
+  section={format=\normalsize\bfseries,beforeskip=10pt,afterskip=6pt},
+  subsection={format=\normalsize\bfseries,beforeskip=8pt,afterskip=4pt}
+}
+\newcommand{\figbox}[2]{%
+  \par\medskip\noindent
+  \begin{minipage}{\linewidth}
+  \centering
+  #1\par
+  \smallskip {\small #2}
+  \end{minipage}
+  \par\medskip
+}
+\begin{document}
+
+\begin{center}
+{\large\bfseries 第 9 题：$h[n]=\delta[n]+\delta[n-3]$}
+\end{center}
+
+\section*{一、题面与系统函数}
+
+\textbf{题目}：已知 $h[n]=\delta[n]+\delta[n-3]$。画零极点图、幅频响应、相频响应；求
+$x_1[n]=2\delta[n]+2\delta[n-2]+4\delta[n-3]$ 的输出；求 $x_2[n]=\sin(\pi n/3)$ 的稳态响应。
+
+\[
+H(z)=\sum_{n}h[n]z^{-n}=1+z^{-3}=z^{-3}\bigl(z^{3}+1\bigr).
+\]
+
+\textbf{极点}：因子 $z^{-3}$ 给出 $z=0$ 处\textbf{三重极点}。
+
+\textbf{零点}：解 $z^{3}=-1=e^{j(\pi+2k\pi)}$，
+\[
+z_k=e^{j\frac{\pi+2k\pi}{3}},\qquad k=0,1,2
+\ \Longrightarrow\
+z=e^{j60^\circ},\quad z=e^{j180^\circ}=-1,\quad z=e^{-j60^\circ}.
+\]
+三个零点都落在单位圆上，对应数字频率
+\[
+\omega=\frac{\pi}{3},\qquad \omega=\pi,\qquad \omega=\frac{5\pi}{3}\ \Bigl(\equiv-\frac{\pi}{3}\Bigr).
+\]
+极点全在原点，故系统\textbf{稳定}；$h[n]$ 为有限长（$N=4$），是 \uppercase\expandafter{\romannumeral2} 型（偶对称、长度偶数）线性相位 FIR，因此必在 $z=-1$ 处有零点，与上面结果一致。
+
+\section*{二、频率响应推导}
+
+\[
+\begin{aligned}
+H(e^{j\omega})&=1+e^{-j3\omega}
+=e^{-j\frac{3\omega}{2}}\left(e^{j\frac{3\omega}{2}}+e^{-j\frac{3\omega}{2}}\right)\\
+&=2\cos\!\left(\frac{3\omega}{2}\right)e^{-j\frac{3\omega}{2}}.
+\end{aligned}
+\]
+
+于是
+\[
+\boxed{\ |H(e^{j\omega})|=2\left|\cos\frac{3\omega}{2}\right|\ },
+\qquad
+\boxed{\ \varphi(\omega)=-\frac{3\omega}{2}+\begin{cases}0,&\cos\frac{3\omega}{2}>0,\\[2pt] \pi,&\cos\frac{3\omega}{2}<0.\end{cases}\ }
+\]
+
+\begin{itemize}
+\item 幅度为 $2\left|\cos\frac{3\omega}{2}\right|$：$\omega=0$ 处 $|H|=2$（直流增益 $=\sum h[n]=2$）；零点出现在 $\frac{3\omega}{2}=\frac{\pi}{2}+k\pi$，即 $\omega=\frac{\pi}{3},\pi,\frac{5\pi}{3}$，与三个单位圆零点完全对应。
+\item 相位是 $-3\omega/2$ 的直线，但在幅度过零处\textbf{跳变} $\pi$。这正是"广义线性相位"：振幅函数 $A(\omega)=2\cos\frac{3\omega}{2}$ 可以取负值，负号折算成 $180^\circ$ 相位跳变。
+\item \textbf{群延迟} $\tau_g=-\dfrac{d\varphi}{d\omega}=1.5$ 个样本，为常数，与 $\left(\dfrac{N-1}{2}=\dfrac{4-1}{2}\right)$ 一致。
+\item 因 $h[n]$ 只有相隔 $3$ 的两个非零抽头，$|H|$ 以 $2\pi/3$ 为周期重复三次，形成\textbf{梳状滤波器}（三个陷波点）。
+\end{itemize}
+
+\section*{三、零极点图}
+
+\figbox{
+\begin{tikzpicture}[scale=2.1]
+  \draw[->,thick] (-1.5,0)--(1.65,0) node[right]{$\mathrm{Re}$};
+  \draw[->,thick] (0,-1.5)--(0,1.6) node[above]{$\mathrm{Im}$};
+  \draw[gray,dashed] (0,0) circle (1);
+  \draw (0.04,1)--(-0.04,1) node[left,font=\scriptsize,xshift=-1pt]{$1$};
+  \draw (0.04,-1)--(-0.04,-1) node[left,font=\scriptsize,xshift=-1pt]{$-1$};
+  % zeros
+  \foreach \a in {60,-60}{
+    \draw (\a:1) node[circle,draw,thick,inner sep=1.6pt,fill=white]{};
+  }
+  \draw (180:1) node[circle,draw,thick,inner sep=1.6pt,fill=white]{};
+  \node[above right,font=\small,xshift=3pt] at (60:1) {$z=e^{j\pi/3}$};
+  \node[below right,font=\small,xshift=3pt] at (-60:1) {$z=e^{-j\pi/3}$};
+  \node[below left,font=\small,xshift=-2pt] at (-1,0) {$z=-1$};
+  % pole
+  \draw[thick] (-0.09,-0.09)--(0.09,0.09);
+  \draw[thick] (-0.09,0.09)--(0.09,-0.09);
+  \node[below right,font=\small,xshift=4pt,yshift=-2pt] at (0.02,-0.12) {3 重极点 $z=0$};
+\end{tikzpicture}
+}{图 1\quad 零极点图：三个零点位于单位圆上（$\omega=\pi/3,\ \pi,\ 5\pi/3$），原点三重极点}
+
+\section*{四、幅频响应}
+
+\figbox{
+\begin{tikzpicture}
+\begin{axis}[
+  width=14cm,height=5.6cm,
+  xlabel={$\omega$（度）}, ylabel={$|H(e^{j\omega})|$},
+  xtick={-180,-120,-60,0,60,120,180},
+  ytick={0,1,2},
+  ymin=0,ymax=2.4,xmin=-185,xmax=185,
+  grid=major,grid style={gray!25},
+  legend style={draw=none,font=\small,at={(0.02,0.96)},anchor=north west},
+  tick label style={font=\small}, label style={font=\small}
+]
+\addplot[domain=-180:180,samples=361,very thick,blue] {2*abs(cos(1.5*x))};
+\addlegendentry{$|H|=2\left|\cos\frac{3\omega}{2}\right|$}
+\end{axis}
+\end{tikzpicture}
+}{图 2\quad 幅频响应：$\omega=0$ 取最大值 $2$；$\omega=\pm60^\circ$ 与 $180^\circ$ 处为零（三个陷波）；以 $120^\circ$（$2\pi/3$）为周期重复}
+
+\section*{五、相频响应}
+
+\figbox{
+\begin{tikzpicture}
+\begin{axis}[
+  width=14cm,height=5.6cm,
+  xlabel={$\omega$（度）}, ylabel={$\varphi(\omega)$（度）},
+  xtick={-180,-120,-60,0,60,120,180},
+  ytick={-180,-90,0,90,180},
+  ymin=-200,ymax=200,xmin=-185,xmax=185,
+  grid=major,grid style={gray!25},
+  legend style={draw=none,font=\small,at={(0.02,0.04)},anchor=south west},
+  tick label style={font=\small}, label style={font=\small}
+]
+\addplot[domain=-60:60,samples=60,very thick,blue] {-1.5*x};
+\addplot[domain=60:180,samples=80,very thick,blue] {-1.5*x+180};
+\addplot[domain=-180:-60,samples=80,very thick,blue] {-1.5*x+180};
+\addlegendentry{$\varphi=-\frac{3\omega}{2}$（加 $180^\circ$ 跳变）}
+\draw[dashed,gray] (axis cs:60,-200)--(axis cs:60,200);
+\draw[dashed,gray] (axis cs:-60,-200)--(axis cs:-60,200);
+\draw[dashed,gray] (axis cs:180,-200)--(axis cs:180,200);
+\end{axis}
+\end{tikzpicture}
+}{图 3\quad 相频响应：斜率恒为 $-3/2$（群延迟 $1.5$），在 $\omega=\pm60^\circ$、$180^\circ$（幅度过零处）各跳变 $180^\circ$}
+
+\section*{六、$x_1[n]$ 的输出}
+
+\begin{align*}
+y_1[n]&=x_1[n]*h[n]=x_1[n]+x_1[n-3]\\
+&=2\delta[n]+2\delta[n-2]+4\delta[n-3]+2\delta[n-3]+2\delta[n-5]+4\delta[n-6].
+\end{align*}
+合并 $\delta[n-3]$ 项：
+\[
+\boxed{\,y_1[n]=2\delta[n]+2\delta[n-2]+6\delta[n-3]+2\delta[n-5]+4\delta[n-6]\,}
+\]
+非零值列表：
+\begin{center}
+\begin{tabular}{c|ccccccc}
+\toprule
+$n$ & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+$y_1[n]$ & 2 & 0 & 2 & 6 & 0 & 2 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\figbox{
+\begin{tikzpicture}
+\begin{axis}[
+  width=13cm,height=4.6cm,
+  xlabel={$n$}, ylabel={$y_1[n]$},
+  xtick={0,1,2,3,4,5,6}, ytick={0,2,4,6},
+  ymin=0,ymax=7,xmin=-0.5,xmax=6.8,
+  grid=major,grid style={gray!25},
+  tick label style={font=\small}, label style={font=\small}
+]
+\addplot[ycomb,mark=*,thick,blue] coordinates {(0,2)(2,2)(3,6)(5,2)(6,4)};
+\end{axis}
+\end{tikzpicture}
+}{图 4\quad $y_1[n]$ 的杆图：长度 $4+4-1=7$，$n=0,1,\dots,6$}
+
+\section*{七、$x_2[n]$ 的稳态响应}
+
+输入为单频正弦 $\omega_0=\pi/3$，稳态输出应为
+\[
+y_2[n]=|H(e^{j\omega_0})|\sin\!\left(\omega_0 n+\varphi(\omega_0)\right).
+\]
+但 $\omega_0=\pi/3$ 恰好是零点：
+\[
+H(e^{j\pi/3})=1+e^{-j\pi}=1-1=0,
+\qquad
+|H(e^{j\pi/3})|=2\left|\cos\frac{\pi}{2}\right|=0.
+\]
+因此
+\[
+\boxed{\,y_2[n]=0\quad(n\to\infty\text{ 的稳态})\,}
+\]
+
+因为 $h[n]$ 只有 $4$ 个点，稳态其实从 $n=3$ 就严格成立，无需等很长时间。直接验证：
+\[
+\begin{aligned}
+y_2[n]&=x_2[n]+x_2[n-3]=\sin\frac{\pi n}{3}+\sin\frac{\pi(n-3)}{3}\\
+&=\sin\frac{\pi n}{3}+\sin\!\left(\frac{\pi n}{3}-\pi\right)
+=\sin\frac{\pi n}{3}-\sin\frac{\pi n}{3}=0,\qquad n\ge 3.
+\end{aligned}
+\]
+前三个样本因 $x_2[n-3]=0$ 而有瞬态：
+\begin{center}
+\begin{tabular}{c|cccc}
+\toprule
+$n$ & 0 & 1 & 2 & $\ge 3$\\
+\midrule
+$y_2[n]$ & $0$ & $\sin\frac{\pi}{3}=0.866$ & $\sin\frac{2\pi}{3}=0.866$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{八、物理意义与易错点}
+
+\begin{itemize}
+\item \textbf{这是一个"陷波"三点梳状滤波器}：把 $h[n]$ 看成"原信号 + 延迟 3 个样本的信号"，延时叠加在 $\omega=\pi/3,\pi,5\pi/3$ 处反相相消，故这些频率被完全抑制；在 $\omega=2\pi/3,4\pi/3$ 处同相相加，增益加倍为 $2$。
+\item \textbf{零点求解别漏根}：$z^{3}=-1$ 有三个根（$60^\circ,-60^\circ,180^\circ$），只写 $-1$ 是错的。
+\item \textbf{极点写成"三重"}：$H(z)=1+z^{-3}$ 通分后分母是 $z^{3}$，原点极点为三重；判稳定只看模 $0<1$，无影响。
+\item \textbf{幅度要加绝对值}：$A(\omega)=2\cos\frac{3\omega}{2}$ 在 $\omega>\pi/3$ 时为负，若直接当幅度画会得到负值，与"幅度非负"矛盾；负号对应相位的 $180^\circ$ 跳变。
+\item \textbf{相位不是一条完整直线}：它是分段直线，每遇一个零点跳 $\pi$；但因斜率恒为 $-3/2$，群延迟仍为常数 $1.5$，故仍属线性相位系统。
+\item \textbf{稳态响应不要硬套公式}：$|H(e^{j\omega_0})|=0$ 时输出为 $0$，此时相位 $\varphi(\omega_0)$ 无意义（$\pm90^\circ$ 都对），不必纠缠。
+\item \textbf{输出长度}：$x_1$ 长 $4$（$n=0\sim3$），$h$ 长 $4$，线性卷积长 $4+4-1=7$（$n=0\sim6$）；$n=3$ 处两个分量叠加成 $6$，容易漏算。
+\end{itemize}
+
+\end{document}

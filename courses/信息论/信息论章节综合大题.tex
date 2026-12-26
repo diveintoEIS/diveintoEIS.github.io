@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\usepackage{amsmath,amssymb,bm,mathtools,geometry,enumitem,fancyhdr,hyperref}
+\geometry{left=22mm,right=20mm,top=20mm,bottom=20mm,headheight=14pt}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\linespread{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\allowdisplaybreaks
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 信息论章节综合大题}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\Q}[1]{\par\medskip\noindent\textbf{#1}\par}
+\newcommand{\A}[1]{\par\medskip\noindent\textbf{#1}\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 信息论章节综合大题}\\[4pt]
+{\small 每章一题，每题约 5 问，覆盖该章主要考法}
+\end{center}
+
+\section*{题目部分}
+
+\Q{\hypertarget{q:1}{}\hyperlink{a:1}{第 1 题（第一章 绪论）}}
+离散信源 \(X\) 有 4 个符号，概率分别为
+\[
+P(x_1)=\frac12,\quad P(x_2)=\frac14,\quad
+P(x_3)=\frac18,\quad P(x_4)=\frac18.
+\]
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item 求各符号的自信息 \(I(x_i)\)；
+\item 求信源熵 \(H(X)\)；
+\item 若收到消息“\(X\ne x_1\)”，求剩余信源的条件熵，并求获得的信息量；
+\item 用 Jensen 不等式证明 \(H(X)\le\log_2 4\)；
+\item 若另一信源 \(Y\) 等概取 4 个符号，比较 \(H(X)\) 与 \(H(Y)\)，说明最大熵条件。
+\end{enumerate}
+
+\Q{\hypertarget{q:2}{}\hyperlink{a:2}{第 2 题（第二章 离散信源）}}
+二元随机变量 \((X,Y)\) 的联合分布为
+\[
+P(0,0)=0.3,\quad P(0,1)=0.2,\quad
+P(1,0)=0.1,\quad P(1,1)=0.4.
+\]
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item 求 \(H(X),H(Y),H(XY),H(Y|X),H(X|Y)\)；
+\item 验证强可加性 \(H(XY)=H(X)+H(Y|X)=H(Y)+H(X|Y)\)；
+\item 判断 \(X,Y\) 是否独立，并比较 \(H(Y|X)\) 与 \(H(Y)\)；
+\item 另设二元一阶马尔可夫信源，转移矩阵
+\[
+P=\begin{bmatrix}0.8&0.2\\0.3&0.7\end{bmatrix},
+\]
+求状态极限概率和信源熵 \(H_\infty\)；
+\item 求该马尔可夫信源的冗余度。
+\end{enumerate}
+
+\Q{\hypertarget{q:3}{}\hyperlink{a:3}{第 3 题（第三章 离散信道及其容量）}}
+三元循环对称信道
+\[
+P=\begin{bmatrix}
+0.6&0.3&0.1\\
+0.1&0.6&0.3\\
+0.3&0.1&0.6
+\end{bmatrix}.
+\]
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item 若输入等概，求输出分布、\(H(Y|X)\) 和 \(I(X;Y)\)；
+\item 求信道容量 \(C\) 及达到容量的输入分布；
+\item 用 KKT 条件验证等概输入达到容量；
+\item 若输入分布为 \(P(X)=(\frac12,\frac13,\frac16)\)，求输出分布、\(I(X;Y)\) 及相对信道冗余度；
+\item 若信源熵 \(H(S)=0.25\) bit/symbol，能否通过该信道无失真传输？
+\end{enumerate}
+
+\Q{\hypertarget{q:4}{}\hyperlink{a:4}{第 4 题（第四章 波形信源及其信道）}}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item 连续随机变量 \(X\in[-2,2]\)，求每个自由度的最大微分熵及最大熵分布；
+\item 若 \(E[(X-m)^2]\le3\)，求最大微分熵及最大熵分布；
+\item 若 \(X\ge0\) 且 \(E[X]\le2\)，求最大微分熵及最大熵分布；
+\item 带宽 \(B=4\) kHz，在（1）的峰值约束下，求每秒最大信息量；
+\item 若发送功率 \(P=3\) mW，噪声单边功率谱密度 \(n_0=10^{-6}\) W/Hz，带宽 \(B=4\) kHz，求高斯信道容量。
+\end{enumerate}
+
+\Q{\hypertarget{q:5}{}\hyperlink{a:5}{第 5 题（第五章 无失真信源编码定理）}}
+信源
+\[
+\begin{bmatrix}X\\P\end{bmatrix}=
+\begin{bmatrix}x_1&x_2&x_3&x_4\\
+0.4&0.3&0.2&0.1\end{bmatrix}.
+\]
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item 判断码 \(C=\{0,10,110,111\}\) 是否为即时码、唯一可译码；
+\item 求该码的平均码长和编码效率；
+\item 用香农第一定理给出二元编码平均码长的范围；
+\item 求二次扩展信源的熵，并给出每个原符号的理论最小码长；
+\item 若要求编码效率不低于 \(95\%\)，用香农第一定理估计所需扩展次数 \(N\)。
+\end{enumerate}
+
+\Q{\hypertarget{q:6}{}\hyperlink{a:6}{第 6 题（第六章 有噪声信道编码定理）}}
+二元对称信道
+\[
+P=\begin{bmatrix}0.99&0.01\\0.01&0.99\end{bmatrix}.
+\]
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item 求信道容量 \(C\)；
+\item 若信息率 \(R=0.8\) bit/符号和 \(R=0.95\) bit/符号，分别能否使错误概率任意小？
+\item 对 \((7,4)\) 汉明码，求 \(d_{\min}\)、可纠错位数、可检错位数和码率，并验证是否满足汉明界；
+\item 设校验矩阵
+\[
+H=\begin{bmatrix}
+1&0&1&0&1&0&1\\
+0&1&1&0&0&1&1\\
+0&0&0&1&1&1&1
+\end{bmatrix},
+\]
+收到 \(r=1011001\)，求伴随式并译码；
+\item 某四元输入信道 \(H(X|Y)=1.2\) bit，用费诺不等式估计平均错误概率的下界。
+\end{enumerate}
+
+\Q{\hypertarget{q:7}{}\hyperlink{a:7}{第 7 题（第七章 保真度准则下的信源编码）}}
+四元信源概率
+\[
+P(U)=\left(\frac12,\frac14,\frac18,\frac18\right),
+\]
+失真矩阵
+\[
+D=\begin{bmatrix}
+0&1&2&1\\
+1&0&1&2\\
+2&1&0&1\\
+1&2&1&0
+\end{bmatrix}.
+\]
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item 求 \(D_{\min}\) 和 \(D_{\max}\)；
+\item 试验信道满足 \(P(v_i|u_i)=0.8\)，\(P(v_{i+1}|u_i)=0.2\)（下标模 4），求平均失真度；
+\item 求 \(R(D_{\min})\) 和 \(R(D_{\max})\)；
+\item 二元等概信源、汉明失真时，写出 \(R(D)\)；
+\item 若允许失真 \(D=0.25\)，求 \(R(D)\)，并说明可靠传输所需信道容量条件。
+\end{enumerate}
+
+\Q{\hypertarget{q:8}{}\hyperlink{a:8}{第 8 题（第八章 无失真的信源编码方法）}}
+信源
+\[
+\begin{bmatrix}X\\P\end{bmatrix}=
+\begin{bmatrix}x_1&x_2&x_3&x_4\\
+0.4&0.3&0.2&0.1\end{bmatrix}.
+\]
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item 构造二元香农码，求平均码长和编码效率；
+\item 构造二元费诺码，求平均码长和编码效率；
+\item 构造二元霍夫曼码，求平均码长和编码效率，并比较三种编码；
+\item 二元信源 \(P(0)=0.7,P(1)=0.3\)，输出序列 \(0001000110\)，做游程变换，求 0、1 游程长度的分布、均值和熵，并说明游程编码为什么能压缩；
+\item 二元信源 \(P(0)=0.6,P(1)=0.4\)，对消息 \(010\) 做算术编码，写出区间、码字和译码过程。
+\end{enumerate}
+
+\clearpage
+\section*{参考答案}
+
+\A{\hypertarget{a:1}{}第 1 题答案\hfill\hyperlink{q:1}{【返回题目】}}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item
+\[
+I(x_1)=1,\quad I(x_2)=2,\quad I(x_3)=I(x_4)=3\ \text{bit}.
+\]
+\item
+\[
+H(X)=\frac12\cdot1+\frac14\cdot2+2\cdot\frac18\cdot3=1.75\ \text{bit/symbol}.
+\]
+\item 已知 \(X\ne x_1\) 时，条件分布为
+\[
+P(x_2|X\ne x_1)=\frac12,\quad
+P(x_3|X\ne x_1)=P(x_4|X\ne x_1)=\frac14.
+\]
+条件熵
+\[
+H(X|X\ne x_1)=1.5\ \text{bit}.
+\]
+获得的信息量
+\[
+1.75-1.5=0.25\ \text{bit}.
+\]
+\item 由 Jensen 不等式（\(\log\) 为凹函数）：
+\[
+H(X)=\sum_i p_i\log_2\frac1{p_i}
+\le\log_2\sum_i p_i\cdot\frac1{p_i}
+=\log_2 4=2.
+\]
+等号当且仅当各 \(p_i\) 相等。
+\item \(Y\) 等概，\(H(Y)=\log_2 4=2\) bit；\(H(X)=1.75<2\)。最大熵在等概分布取得。
+\end{enumerate}
+
+\A{\hypertarget{a:2}{}第 2 题答案\hfill\hyperlink{q:2}{【返回题目】}}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item
+\[
+P(X=0)=P(X=1)=0.5,\qquad P(Y=0)=0.4,\ P(Y=1)=0.6.
+\]
+\[
+H(X)=1,\qquad H(Y)=H_2(0.4)\approx0.97095,
+\]
+\[
+H(XY)\approx1.84644,
+\]
+\[
+H(Y|X)=H(XY)-H(X)\approx0.84644,
+\]
+\[
+H(X|Y)=H(XY)-H(Y)\approx0.87549.
+\]
+\item
+\[
+H(X)+H(Y|X)=1+0.84644=1.84644=H(XY),
+\]
+\[
+H(Y)+H(X|Y)=0.97095+0.87549=1.84644=H(XY).
+\]
+\item 因为
+\[
+P(0,0)=0.3\ne P(X=0)P(Y=0)=0.5\times0.4=0.2,
+\]
+所以不独立；且
+\[
+H(Y|X)\approx0.84644<H(Y)\approx0.97095.
+\]
+\item 由
+\[
+\begin{cases}
+\pi_0=0.8\pi_0+0.3\pi_1,\\
+\pi_0+\pi_1=1
+\end{cases}
+\]
+得
+\[
+\pi_0=0.6,\qquad \pi_1=0.4.
+\]
+\[
+H_\infty=\pi_0H_2(0.2)+\pi_1H_2(0.3)
+=0.6\times0.72193+0.4\times0.88129
+\approx0.78568.
+\]
+\item 冗余度
+\[
+R=1-\frac{H_\infty}{\log_2 2}=1-0.78568=0.21432.
+\]
+\end{enumerate}
+
+\A{\hypertarget{a:3}{}第 3 题答案\hfill\hyperlink{q:3}{【返回题目】}}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item 输入等概时，每列和均为 1，故输出等概 \(P(Y)=(\frac13,\frac13,\frac13)\)，\(H(Y)=\log_2 3\approx1.58496\)。
+每一行熵
+\[
+H_{\rm row}=H(0.6,0.3,0.1)\approx1.29546,
+\]
+故
+\[
+H(Y|X)=1.29546,\qquad
+I(X;Y)=1.58496-1.29546\approx0.28950.
+\]
+\item 该信道为对称信道：
+\[
+C=\log_2 3-H_{\rm row}\approx0.28950\ \text{bit/symbol}.
+\]
+达到容量的输入为等概分布。
+\item 等概输入时 \(q_j=\frac13\)，对任意输入 \(x_i\)：
+\[
+D(P_i\|q)=\sum_jP_{ij}\log_2\frac{P_{ij}}{1/3}
+=\log_2 3-H_{\rm row}=C.
+\]
+所有输入均满足 \(D(P_i\|q)=C\)，故满足 KKT 条件。
+\item 输入 \(p=(\frac12,\frac13,\frac16)\) 时：
+\[
+q_1=\frac{23}{60},\qquad q_2=\frac{11}{30},\qquad q_3=\frac14.
+\]
+\[
+H(Y)\approx1.56101,\qquad
+I(X;Y)=H(Y)-H_{\rm row}\approx0.26555.
+\]
+相对冗余度
+\[
+\frac{C-I}{C}\approx\frac{0.28950-0.26555}{0.28950}\approx8.27\%.
+\]
+\item \(C\approx0.28950>H(S)=0.25\)，所以可以通过该信道实现无失真可靠传输。
+\end{enumerate}
+
+\A{\hypertarget{a:4}{}第 4 题答案\hfill\hyperlink{q:4}{【返回题目】}}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \(X\in[-2,2]\)，最大熵分布为均匀分布，
+\[
+h_{\max}=\log_2(2-(-2))=\log_2 4=2\ \text{bit/自由度}.
+\]
+\item \(E[(X-m)^2]\le3\)，最大熵分布为高斯分布，
+\[
+h_{\max}=\frac12\log_2(2\pi e\cdot3)\approx2.8395\ \text{bit/自由度}.
+\]
+\item \(X\ge0,\ E[X]\le2\)，最大熵分布为指数分布，
+\[
+h_{\max}=\log_2(2e)\approx2.4427\ \text{bit/自由度}.
+\]
+\item 带宽 \(B=4\) kHz，每秒自由度 \(2B=8000\)，故
+\[
+R_{\max}=2B\cdot h_{\max}=8000\times2=16000\ \text{bit/s}.
+\]
+\item \(P=3\times10^{-3}\) W，\(N=n_0B=10^{-6}\times4000=4\times10^{-3}\) W，
+\[
+\frac PN=0.75,
+\]
+\[
+C=B\log_2\left(1+\frac PN\right)
+=4000\log_2 1.75
+\approx3229.4\ \text{bit/s}.
+\]
+\end{enumerate}
+
+\A{\hypertarget{a:5}{}第 5 题答案\hfill\hyperlink{q:5}{【返回题目】}}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \(C=\{0,10,110,111\}\) 中没有任何码字是其他码字的前缀，所以是即时码，也是唯一可译码。
+\item 码长 \(1,2,3,3\)：
+\[
+\bar L=0.4\times1+0.3\times2+0.2\times3+0.1\times3=1.9.
+\]
+\[
+H(X)\approx1.84644,
+\qquad
+\eta=\frac{1.84644}{1.9}\approx97.18\%.
+\]
+\item 香农第一定理：
+\[
+H(X)\le\bar L<H(X)+1,
+\]
+即
+\[
+1.84644\le\bar L<2.84644.
+\]
+\item
+\[
+H(X^2)=2H(X)\approx3.69288.
+\]
+每个原符号的理论最小码长为
+\[
+\frac{H(X^2)}2=H(X)\approx1.84644.
+\]
+\item 由
+\[
+\eta_N>\frac{NH}{NH+1},
+\]
+要求 \(\eta_N\ge0.95\)，则
+\[
+\frac{1.84644N}{1.84644N+1}\ge0.95
+\Longrightarrow N\ge10.29,
+\]
+故取
+\[
+N\ge11.
+\]
+\end{enumerate}
+
+\A{\hypertarget{a:6}{}第 6 题答案\hfill\hyperlink{q:6}{【返回题目】}}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item
+\[
+C=1-H_2(0.01)\approx1-0.08079=0.91921\ \text{bit/symbol}.
+\]
+\item \(R=0.8<C\)，存在编码使 \(P_E\to0\)；\(R=0.95>C\)，不能使错误概率任意小。
+\item \((7,4)\) 汉明码 \(d_{\min}=3\)，可纠 \(t=1\) 位错，可检 \(e=2\) 位错，码率
+\[
+R=\frac47\approx0.5714.
+\]
+汉明界：
+\[
+2^{n-k}=2^3=8=1+7=1+\binom71,
+\]
+满足等号，是完备码。
+\item 计算伴随式
+\[
+s=rH^T=(1,0,0).
+\]
+它是 \(H\) 的第 1 列，故第 1 位出错，纠正得
+\[
+c=0011001.
+\]
+\item 费诺不等式：
+\[
+H(X|Y)\le H_2(P_E)+P_E\log_2(q-1).
+\]
+取 \(q=4\)，由 \(H(X|Y)=1.2\) 得粗略下界
+\[
+P_E\ge\frac{1.2-1}{\log_2 3}\approx0.1262.
+\]
+\end{enumerate}
+
+\A{\hypertarget{a:7}{}第 7 题答案\hfill\hyperlink{q:7}{【返回题目】}}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item
+\[
+D_{\min}=\min_{i,j}d(u_i,v_j)=0.
+\]
+\[
+D_{\max}=\min_j\sum_ip_i d(u_i,v_j)
+=\min\{0.625,\ 0.875,\ 1.375,\ 1.125\}
+=0.625.
+\]
+\item 平均失真
+\[
+\bar D=\sum_i p_i\bigl[0.8d(u_i,v_i)+0.2d(u_i,v_{i+1})\bigr]
+=0.2\sum_i p_i\cdot1=0.2.
+\]
+\item
+\[
+H(U)=1.75\ \text{bit/symbol}.
+\]
+\[
+R(D_{\min})=R(0)=H(U)=1.75,
+\qquad
+R(D_{\max})=R(0.625)=0.
+\]
+\item 二元等概、汉明失真：
+\[
+R(D)=
+\begin{cases}
+1-H_2(D),&0\le D\le\frac12,\\
+0,&D\ge\frac12.
+\end{cases}
+\]
+\item
+\[
+R(0.25)=1-H_2(0.25)\approx1-0.81128=0.18872.
+\]
+可靠传输需信道容量满足
+\[
+C>R(D)=0.18872\ \text{bit/symbol}.
+\]
+\end{enumerate}
+
+\A{\hypertarget{a:8}{}第 8 题答案\hfill\hyperlink{q:8}{【返回题目】}}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item 香农码：
+\[
+x_1:00,\quad x_2:01,\quad x_3:101,\quad x_4:1110.
+\]
+码长 \(2,2,3,4\)，
+\[
+\bar L_{\rm Sh}=0.4\times2+0.3\times2+0.2\times3+0.1\times4=2.4,
+\]
+\[
+\eta_{\rm Sh}=\frac{1.84644}{2.4}\approx76.93\%.
+\]
+\item 费诺码：
+\[
+x_1:0,\quad x_2:10,\quad x_3:110,\quad x_4:111.
+\]
+码长 \(1,2,3,3\)，
+\[
+\bar L_{\rm F}=0.4\times1+0.3\times2+0.2\times3+0.1\times3=1.9,
+\]
+\[
+\eta_{\rm F}=\frac{1.84644}{1.9}\approx97.18\%.
+\]
+\item 霍夫曼码可取
+\[
+x_1:0,\quad x_2:10,\quad x_3:110,\quad x_4:111,
+\]
+\[
+\bar L_{\rm H}=1.9,\qquad \eta_{\rm H}\approx97.18\%.
+\]
+比较：霍夫曼码最优；本题费诺码与霍夫曼码相同；香农码效率最低。
+\item 游程变换：
+\[
+0001000110\longrightarrow 000|1|000|11|0
+\longrightarrow 3,1,3,2,1.
+\]
+0 游程长度 \(3,3,1\)，1 游程长度 \(1,2\)。
+
+理论分布：
+\[
+P(L_0=l)=0.7^{l-1}\times0.3,\qquad E[L_0]=\frac1{0.3}=\frac{10}{3},
+\]
+\[
+H(L_0)=\frac{H_2(0.3)}{0.3}\approx2.9376\ \text{bit/游程};
+\]
+\[
+P(L_1=l)=0.3^{l-1}\times0.7,\qquad E[L_1]=\frac1{0.7}=\frac{10}{7},
+\]
+\[
+H(L_1)=\frac{H_2(0.7)}{0.7}\approx1.2590\ \text{bit/游程}.
+\]
+原信源熵率
+\[
+H_2(0.7)\approx0.88129\ \text{bit/symbol}.
+\]
+因为
+\[
+\frac{H(L_0)}{E[L_0]}=\frac{H(L_1)}{E[L_1]}=H_2(0.7)<1,
+\]
+游程变换可逆且长游程多，对游程长度再作变长编码可逼近 \(0.88129\) bit/symbol，所以能压缩。
+\item 算术编码，\(P(0)=0.6,P(1)=0.4\)，消息 \(010\)：
+\[
+[0,1)\xrightarrow{0}[0,0.6)
+\xrightarrow{1}[0.36,0.6)
+\xrightarrow{0}[0.36,0.504).
+\]
+取
+\[
+0.375=(0.011)_2,
+\]
+码字为 \(011\)。
+
+译码：\(0.375\in[0,0.6)\to0\)；在 \([0,0.6)\) 中 \(0.375\in[0.36,0.6)\to1\)；在 \([0.36,0.6)\) 中 \(0.375\in[0.36,0.504)\to0\)，译出 \(010\)。
+\end{enumerate}
+
+\end{document}

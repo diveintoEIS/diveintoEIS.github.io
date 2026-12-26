@@ -1,0 +1,1012 @@
+\documentclass[12pt,a4paper,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,geometry,array,booktabs,enumitem,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\geometry{left=25mm,right=25mm,top=24mm,bottom=24mm}
+\usepackage[unicode,colorlinks=true,linkcolor=blue]{hyperref}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\linespread{1.20}
+\setlength{\emergencystretch}{4em}\sloppy
+\setlist{nosep,leftmargin=2.4em}
+\allowdisplaybreaks
+\pagestyle{plain}
+\newcommand{\blank}{\underline{\hspace{2.2cm}}}
+\begin{document}
+\begin{center}
+{\Large\bfseries 信息论综合习题集（42题）}
+\end{center}
+\vspace{6pt}
+
+\begin{enumerate}[label={},leftmargin=2.4em,itemsep=9pt,topsep=3pt]
+
+\item[\hypertarget{q:1}{}\hyperlink{a:1}{\textbf{1.}}] 设离散无记忆信源 $\left[\begin{smallmatrix}X\\P\end{smallmatrix}\right]=\left[\begin{smallmatrix}x_1&x_2\\0.8&0.2\end{smallmatrix}\right]$，通过干扰信道，输出 $Y=[y_1,y_2]$，$x_1$ 以 $5/6,1/6$ 转移到 $y_1,y_2$，$x_2$ 以 $3/4,1/4$ 转移到 $y_1,y_2$。求 $H(X)$、$H(X|Y)$、$H(Y|X)$ 和 $I(X;Y)$。
+
+\item[\hypertarget{q:2}{}\hyperlink{a:2}{\textbf{2.}}] 黑白信源 $P(\text{黑})=0.3$，$P(\text{白})=0.7$。（1）黑白消息前后无关联，求 $H(X)$；（2）前后有关联，$P(\text{白}|\text{白})=0.9$，$P(\text{黑}|\text{白})=0.1$，$P(\text{白}|\text{黑})=0.2$，$P(\text{黑}|\text{黑})=0.8$，求一阶马尔可夫信源熵 $H_2$；（3）分别求两种信源的冗余度并比较说明。
+
+\item[\hypertarget{q:3}{}\hyperlink{a:3}{\textbf{3.}}] 判断填空题：
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item 信道编码和信源编码可以分开进行，不影响信息传输的最优性。（\quad）
+\item 香农第一定理主要描述信道如何高效编码。（\quad）
+\item 香农信息论中确定事件肯定包含信息。（\quad）
+\item 自信息量从信息意义上表征事件肯定含有信息。（\quad）
+\item 香农信息理论主要讨论\blank 信息（语法、语用、语义）。
+\item 二元对称信道英文简称\blank，二元删除信道英文简称\blank。
+\item 信源编码增强信息传输的\blank 性，信道编码提高信息传输的\blank 性。
+\item 连续信源平均功率限定为 $P$，信号为\blank 分布时信源有最大熵，值是\blank。
+\item 香农公式 $C=$\blank，适用对象为\blank 信道（连续/离散）。
+\item 某视频每帧有 $10^6$ 个像素，分 16 个亮度等级且等概，信噪功率比 30 dB，每秒传 30 帧，所需信道带宽约为\blank。
+\end{enumerate}
+
+\item[\hypertarget{q:4}{}\hyperlink{a:4}{\textbf{4.}}] 离散无记忆信源 $\left[\begin{smallmatrix}X\\P(X)\end{smallmatrix}\right]=\left[\begin{smallmatrix}a_1=0&a_2=1&a_3=2&a_4=3\\3/8&1/4&1/4&1/8\end{smallmatrix}\right]$，发出消息
+\[
+202120130213001203210110321010021032011223210.
+\]
+求：（1）此消息的自信息是多少？（2）在此消息中平均每个符号携带的信息量是多少？
+
+\item[\hypertarget{q:5}{}\hyperlink{a:5}{\textbf{5.}}] 设信源
+\[
+\begin{bmatrix}X\\P(X)\end{bmatrix}=
+\begin{bmatrix}a_1&a_2&a_3&a_4&a_5&a_6\\
+0.2&0.19&0.18&0.17&0.16&0.17\end{bmatrix},
+\]
+求此信源的熵，并解释为什么算出的 $H(X)>\log_2 6$，不满足信源熵的极值性。
+
+\Needspace{10cm}
+\item[\hypertarget{q:6}{}\hyperlink{a:6}{\textbf{6.}}] 一阶马尔可夫信源状态集 $\{s_1,s_2,s_3\}$，符号集 $\{a_1,a_2,a_3\}$，状态转移关系如图：$s_1$ 经 $a_1$ 以 $1/4$ 回 $s_1$，经 $a_2$ 以 $1/4$ 到 $s_2$，经 $a_3$ 以 $1/2$ 到 $s_3$；$s_2$ 经 $a_2$ 以 $3/4$ 留在 $s_2$，经 $a_3$ 以 $1/4$ 到 $s_3$；$s_3$ 经 $a_1$ 以 $1$ 到 $s_1$。求：（1）状态极限概率和符号极限概率；（2）各状态下输出符号的条件熵；（3）$H_\infty$。
+\begin{center}
+\begin{tikzpicture}[->,>=Stealth,shorten >=1pt,auto,node distance=2.6cm,semithick,
+  state/.style={circle,draw,minimum size=0.8cm,inner sep=2pt}]
+\node[state] (s1) at (0,0) {$s_1$};
+\node[state] (s2) at (4,0) {$s_2$};
+\node[state] (s3) at (2,-2.4) {$s_3$};
+\path (s1) edge[loop above] node[above] {$a_1,\ \frac14$} (s1);
+\path (s1) edge[bend left=18] node[above] {$a_2,\ \frac14$} (s2);
+\path (s1) edge[bend left=15] node[left] {$a_3,\ \frac12$} (s3);
+\path (s2) edge[loop above] node[above] {$a_2,\ \frac34$} (s2);
+\path (s2) edge[bend left=15] node[right] {$a_3,\ \frac14$} (s3);
+\path (s3) edge[bend left=15] node[below] {$a_1,\ 1$} (s1);
+\end{tikzpicture}
+\end{center}
+
+\item[\hypertarget{q:7}{}\hyperlink{a:7}{\textbf{7.}}] 4 输入 4 输出循环对称信道，每个输入以 $1/2$ 转移到“对应输出”和“下一个输出”，信道矩阵为
+\[
+P=\begin{bmatrix}
+\frac12&\frac12&0&0\\
+0&\frac12&\frac12&0\\
+0&0&\frac12&\frac12\\
+\frac12&0&0&\frac12
+\end{bmatrix}.
+\]
+求信道容量及达到容量的输入分布。
+
+\item[\hypertarget{q:8}{}\hyperlink{a:8}{\textbf{8.}}] 求下列信道的信道容量：
+\[
+(1)\ P=\begin{bmatrix}0&0&1&0\\1&0&0&0\\0&0&0&1\\0&1&0&0\end{bmatrix},
+\qquad
+(2)\ P=\begin{bmatrix}1&0&0\\1&0&0\\0&1&0\\0&1&0\\0&0&1\\0&0&1\end{bmatrix}.
+\]
+
+\item[\hypertarget{q:9}{}\hyperlink{a:9}{\textbf{9.}}] 信道转移矩阵 $P=\begin{bmatrix}1&0\\\frac12&\frac12\end{bmatrix}$，求：（1）信道容量 $C$；（2）达到容量的输入概率分布 $P(X)$。
+
+\item[\hypertarget{q:10}{}\hyperlink{a:10}{\textbf{10.}}] 二元对称信道 $P=\begin{bmatrix}\frac23&\frac13\\\frac13&\frac23\end{bmatrix}$。（1）若 $P(0)=3/4$，$P(1)=1/4$，求 $H(X)$、$H(X|Y)$、$H(Y|X)$、$I(X;Y)$；（2）求信道容量及达到容量时的输入分布。
+
+\item[\hypertarget{q:11}{}\hyperlink{a:11}{\textbf{11.}}] 求下述信道的信道容量（以 $p,q$ 为变量）：
+\[
+P=\begin{bmatrix}
+\bar p&p&0&0\\
+p&\bar p&0&0\\
+0&0&\bar q&q\\
+0&0&q&\bar q
+\end{bmatrix},\qquad \bar p+p=1,\ \bar q+q=1.
+\]
+
+\item[\hypertarget{q:12}{}\hyperlink{a:12}{\textbf{12.}}] 火星到地球通信信道信噪比为 3 倍，频带为 $1\,\mathrm{kHz}$，求最大可能传输的消息率。若增大发射功率使信噪比提高到 7 倍，理论上同样的信息率所需频带为多少？
+
+\item[\hypertarget{q:13}{}\hyperlink{a:13}{\textbf{13.}}] 计算连续随机变量 $X$ 的微分熵：（1）指数分布 $p(x)=\lambda e^{-\lambda x}$，$x\ge0$（$\lambda>0$）；（2）拉普拉斯分布 $p(x)=\frac12\lambda e^{-\lambda|x|}$，$-\infty<x<\infty$（$\lambda>0$）。
+
+\item[\hypertarget{q:14}{}\hyperlink{a:14}{\textbf{14.}}] 高斯有色噪声加性波形信道中噪声功率谱密度为
+\[
+N(f)=\begin{cases}
+N_0/2,& f_0-\frac W2\le f\le f_0+\frac W2,\\
+0,&\text{其他},
+\end{cases}
+\]
+信号总平均功率受限于 $P$，求信道容量 $C$。
+
+\item[\hypertarget{q:15}{}\hyperlink{a:15}{\textbf{15.}}] 连续消息通过某放大器，输出最大瞬时电压为 $b$，最小瞬时电压为 $a$。问输出消息在每个自由度上的最大熵是多少？若放大器带宽为 $F$，单位时间内输出最大信息量是多少？
+
+\item[\hypertarget{q:16}{}\hyperlink{a:16}{\textbf{16.}}] 二元无记忆信源 $P(0)=0.8$，$P(1)=0.2$。对序列
+\[
+000101110010001
+\]
+作游程变换，写出游程长度序列；求 0 游程长度和 1 游程长度的概率分布、均值和熵，并说明游程编码为什么能压缩。
+
+\item[\hypertarget{q:17}{}\hyperlink{a:17}{\textbf{17.}}] 信源有 6 个消息，概率分别为 $1/2,1/4,1/16,1/16,1/16,1/16$，给出 6 种码：
+\begin{center}
+\small
+\begin{tabular}{cccccccc}
+\toprule
+消息 & $P(a_i)$ & A & B & C & D & E & F\\
+\midrule
+$a_1$ & 1/2 & 000 & 0 & 0 & 0 & 0 & 0\\
+$a_2$ & 1/4 & 001 & 01 & 10 & 10 & 10 & 100\\
+$a_3$ & 1/16 & 010 & 011 & 110 & 110 & 1100 & 101\\
+$a_4$ & 1/16 & 011 & 0111 & 1110 & 1110 & 1101 & 110\\
+$a_5$ & 1/16 & 100 & 01111 & 11110 & 1011 & 1110 & 111\\
+$a_6$ & 1/16 & 101 & 011111 & 111110 & 1101 & 1111 & 011\\
+\bottomrule
+\end{tabular}
+\end{center}
+（1）哪些是唯一可译码？（2）哪些是非延长码（即时码）？（3）对所有唯一可译码求平均码长 $\bar L$。
+
+\item[\hypertarget{q:18}{}\hyperlink{a:18}{\textbf{18.}}] 信源
+\[
+\begin{bmatrix}X\\P(X)\end{bmatrix}=
+\begin{bmatrix}x_1&x_2&x_3&x_4&x_5&x_6&x_7\\
+0.20&0.19&0.18&0.17&0.15&0.10&0.01\end{bmatrix}.
+\]
+（1）构造二元香农码，求平均码长和编码效率；（2）构造二元霍夫曼码，求平均码长和编码效率。（要求有编码过程）
+
+\item[\hypertarget{q:19}{}\hyperlink{a:19}{\textbf{19.}}] 信源
+\[
+\begin{bmatrix}X\\P(X)\end{bmatrix}=
+\begin{bmatrix}x_1&x_2&x_3&x_4&x_5&x_6&x_7&x_8&x_9\\
+0.49&0.14&0.14&0.07&0.07&0.04&0.02&0.02&0.01\end{bmatrix}.
+\]
+（1）求 $H(X)$；（2）作二元霍夫曼编码并求编码效率；（3）作三元香农编码并求编码效率。
+
+\item[\hypertarget{q:20}{}\hyperlink{a:20}{\textbf{20.}}] 信源空间
+\[
+\begin{bmatrix}S\\P(s)\end{bmatrix}=
+\begin{bmatrix}s_1&s_2&s_3&s_4&s_5&s_6&s_7&s_8\\
+0.4&0.2&0.1&0.1&0.05&0.05&0.05&0.05\end{bmatrix},
+\]
+码符号集 $X=\{0,1,2\}$，试构造一种三元紧致码（三元霍夫曼码），求平均码长和编码效率。
+
+\item[\hypertarget{q:21}{}\hyperlink{a:21}{\textbf{21.}}] 信源 $\left[\begin{smallmatrix}S\\P(s)\end{smallmatrix}\right]=\left[\begin{smallmatrix}s_1&s_2\\0.8&0.2\end{smallmatrix}\right]$，每秒钟发出 $2.66$ 个信源符号。将此信源输出符号送入某二元无噪无损信道，信道每秒只传送 $2$ 个二元符号。问：（1）信源不通过编码能否直接与信道连接？（2）若通过适当编码能否在此信道中进行无失真传输？若能，试说明如何编码并说明原因。
+
+\item[\hypertarget{q:22}{}\hyperlink{a:22}{\textbf{22.}}] 已知二元信源 $\{0,1\}$，$p_0=\frac18$，$p_1=\frac78$，求序列 $1111110111110$ 的算术编码码字，并计算此序列的平均码长和编码效率。
+
+\item[\hypertarget{q:23}{}\hyperlink{a:23}{\textbf{23.}}] 有两个信源：
+\[
+\begin{bmatrix}X\\P(x)\end{bmatrix}=
+\begin{bmatrix}x_1&x_2&x_3&x_4&x_5&x_6&x_7\\
+0.20&0.19&0.18&0.17&0.15&0.10&0.01\end{bmatrix},
+\]
+\[
+\begin{bmatrix}Y\\P(y)\end{bmatrix}=
+\begin{bmatrix}y_1&y_2&y_3&y_4&y_5&y_6&y_7&y_8&y_9\\
+0.49&0.14&0.14&0.07&0.07&0.04&0.02&0.02&0.01\end{bmatrix}.
+\]
+（1）分别用霍夫曼编码编成二元变长唯一可译码，求编码效率；（2）分别用香农编码法编成二元变长唯一可译码，求编码效率（取 $l_i$ 为大于等于 $\log_2(1/p_i)$ 的整数）；（3）分别用费诺编码方法编成二元变长唯一可译码，求编码效率；（4）从 $X,Y$ 两种信源比较三种编码方法的优缺点。
+
+\item[\hypertarget{q:24}{}\hyperlink{a:24}{\textbf{24.}}] 离散无记忆信道
+\[
+P=\begin{bmatrix}0.5&0.3&0.2\\0.2&0.3&0.5\\0.3&0.3&0.4\end{bmatrix},
+\]
+输入 $P(a_1)=1/4$，$P(a_2)=1/4$，$P(a_3)=1/2$。求：（1）最小错误译码规则及平均差错率；（2）最大似然译码规则及平均差错率；（3）比较哪种差错率小并说明原因。
+
+\item[\hypertarget{q:25}{}\hyperlink{a:25}{\textbf{25.}}] 无记忆二元删除信道
+\[
+P=\begin{bmatrix}1-p&p&0\\0&p&1-p\end{bmatrix},
+\]
+试确定最佳译码准则并计算相应的错误概率（输入等概时）。
+
+\item[\hypertarget{q:26}{}\hyperlink{a:26}{\textbf{26.}}] 二元码 $C=\{00111,10010,01001,11100\}$。（1）求最小距离 $d_{\min}$；（2）求码率 $R$（码字等概）；（3）采用最小距离译码，接收序列 $10000,01100,00100$ 应译成什么码字？
+
+\item[\hypertarget{q:27}{}\hyperlink{a:27}{\textbf{27.}}] 写出费诺不等式并证明之。
+
+\item[\hypertarget{q:28}{}\hyperlink{a:28}{\textbf{28.}}] 信源
+\[
+\begin{bmatrix}U\\p(u)\end{bmatrix}=
+\begin{bmatrix}U_1&U_2&U_3&U_4\\
+\frac12p&\frac12(1-p)&\frac12(1-p)&\frac12p\end{bmatrix}\quad(p\le\tfrac12),
+\]
+失真矩阵
+\[
+D=\begin{bmatrix}0&0.5&0.5&1\\0.5&0&0.5&0.5\\0.5&0.5&0&0.5\\1&0.5&0.5&0\end{bmatrix}.
+\]
+求 $D_{\min},D_{\max},R(D_{\min}),R(D_{\max})$，以及达到 $D_{\min},D_{\max}$ 时的试验信道转移矩阵。
+
+\item[\hypertarget{q:29}{}\hyperlink{a:29}{\textbf{29.}}] 二元等概信源 $\left[\begin{smallmatrix}X\\P(X)\end{smallmatrix}\right]=\left[\begin{smallmatrix}0&1\\\frac12&\frac12\end{smallmatrix}\right]$，失真矩阵 $\begin{bmatrix}a&0\\0&a\end{bmatrix}$，求 $D_{\max},D_{\min},R(D)$。
+
+\item[\hypertarget{q:30}{}\hyperlink{a:30}{\textbf{30.}}] 给出信息熵的物理含义；叙述联合有失真信源信道编码定理及对实际通信系统设计的指导意义。
+
+\item[\hypertarget{q:31}{}\hyperlink{a:31}{\textbf{31.}}] 设单符号信源
+\[
+\begin{bmatrix}X\\P(X)\end{bmatrix}=
+\begin{bmatrix}x_1&x_2&x_3&x_4&x_5&x_6&x_7&x_8\\
+0.4&0.18&0.10&0.10&0.07&0.06&0.05&0.04\end{bmatrix}.
+\]
+若对其进行二元编码，要求编码效率大于 $90\%$，求信源序列长度 $N$。
+
+\item[\hypertarget{q:32}{}\hyperlink{a:32}{\textbf{32.}}] 设二元对称信道
+\[
+P=\begin{bmatrix}0.9&0.1\\0.1&0.9\end{bmatrix}.
+\]
+（1）求信道容量 $C$；（2）若信息传输率 $R=0.4$ bit/符号，能否找到一种编码使错误概率任意小？（3）若 $R=0.6$ bit/符号呢？用香农第二定理说明。
+
+\item[\hypertarget{q:33}{}\hyperlink{a:33}{\textbf{33.}}] 设信源
+\[
+\begin{bmatrix}X\\P(X)\end{bmatrix}=
+\begin{bmatrix}x_1&x_2&x_3&x_4&x_5\\
+0.4&0.2&0.2&0.1&0.1\end{bmatrix}.
+\]
+另有二元无记忆信源 $Y$，$P(0)=0.6,\ P(1)=0.4$，输出序列为
+\[
+0001100011100.
+\]
+完成下列各题：
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item 对 $X$ 构造二元香农码，求平均码长和编码效率；
+\item 对 $X$ 构造二元费诺码，求平均码长和编码效率；
+\item 对 $X$ 构造二元霍夫曼码，求平均码长和编码效率，并与香农码、费诺码比较；
+\item 对 $Y$ 的输出序列作游程变换，写出游程长度序列；求 0 游程和 1 游程长度的概率分布、均值和熵，并说明游程编码为什么能压缩；
+\item 对 $Y$ 的消息 $010$ 作二元算术编码，写出编码区间和最终码字，并说明译码过程。
+\end{enumerate}
+
+\item[\hypertarget{q:34}{}\hyperlink{a:34}{\textbf{34.}}] 某信源输出 A、B、C、D、E 五种符号，各符号独立出现，概率分别为 $1/8,1/8,1/8,1/2,1/8$。若符号的码元宽度为 $0.5\,\mu\mathrm{s}$。（1）求信息传输速率 $R_t$；（2）将这批数据通过带宽 $B=2000\,\mathrm{kHz}$ 的加性白高斯噪声信道传输，噪声单边功率谱密度 $n_0=10^{-9}\,\mathrm{W/Hz}$，求正确传输这些数据所需的最小发送功率 $P_0$。
+
+\item[\hypertarget{q:35}{}\hyperlink{a:35}{\textbf{35.}}] 已知对含 4 个符号的离散信源的二元码为 $C=\{0,10,01,1111\}$。回答：（1）该码是否为奇异码？（2）是否为非奇异码？（3）是否唯一可译码？说明理由。
+
+\item[\hypertarget{q:36}{}\hyperlink{a:36}{\textbf{36.}}] 信源
+\[
+\begin{bmatrix}S\\P(S)\end{bmatrix}=
+\begin{bmatrix}s_1&s_2\\0.9&0.1\end{bmatrix},
+\]
+每发出 3 个或 5 个信源符号。（1）求 3 次、5 次扩展信源的熵；（2）分别对 3 次、5 次扩展信源作二元霍夫曼编码，求平均码长（每扩展符号及每原符号）和编码效率；（3）比较说明扩展信源编码的意义。
+
+\item[\hypertarget{q:37}{}\hyperlink{a:37}{\textbf{37.}}] 填空：
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item 信源编码的目的是\blank{}，信道编码的目的是\blank{}。
+\item 二元离散信源的最大熵为\blank{}，在\blank{}时取得；最小熵为\blank{}。
+\item 游程是指\blank{}；游程编码记录的是\blank{}。
+\item 连续信源在限峰值 $a\le x\le b$ 下的最大熵为\blank{}；限平均功率 $P$ 下的最大熵为\blank{}。
+\item 二元对称信道 $P=\begin{bmatrix}1-p&p\\p&1-p\end{bmatrix}$ 的容量 $C=$\blank{}。
+\item 二元信源编码的效率 $\eta=$\blank{}。
+\item 二元变长唯一可译码的平均码长 $\bar L$ 满足\blank{}。
+\item 信道容量 $C$ 只取决于\blank{}；信息率失真函数 $R(D)$ 只取决于\blank{}。
+\item 香农第二定理：当 $R<C$ 时\blank{}；当 $R>C$ 时\blank{}。
+\item $(n,k)$ 线性分组码的码率 $R=$\blank{}；最小距离 $d_{\min}$ 越大，纠错能力\blank{}。
+\end{enumerate}
+
+\item[\hypertarget{q:38}{}\hyperlink{a:38}{\textbf{38.}}] 二元对称信道
+\[
+P=\begin{bmatrix}0.9&0.1\\0.1&0.9\end{bmatrix},
+\]
+输入 $P(0)=0.6,\ P(1)=0.4$。求 $H(X),H(Y),H(Y|X),H(X|Y),I(X;Y)$、信道容量 $C$ 及信道冗余度。
+
+\item[\hypertarget{q:39}{}\hyperlink{a:39}{\textbf{39.}}] 证明：对任意离散随机变量 $X_1,X_2,\dots,X_n$，有
+\[
+H(X_1X_2\cdots X_n)\le \sum_{i=1}^n H(X_i),
+\]
+并说明等号成立条件。
+
+\item[\hypertarget{q:40}{}\hyperlink{a:40}{\textbf{40.}}] 离散无记忆信道
+\[
+P=\begin{bmatrix}
+\frac12&\frac13&\frac16\\
+\frac16&\frac12&\frac13\\
+\frac13&\frac16&\frac12
+\end{bmatrix},
+\]
+输入 $P(x)=\left[\frac14,\frac14,\frac12\right]$。求最佳译码规则、极大似然译码规则及相应平均差错率。
+
+\item[\hypertarget{q:41}{}\hyperlink{a:41}{\textbf{41.}}] 设二元等概 DMS，失真函数为汉明失真：$d(x,y)=0$（$x=y$），$d(x,y)=1$（$x\ne y$）。写出失真矩阵，并求 $D_{\min},D_{\max},R(D_{\min}),R(D_{\max})$。
+
+\item[\hypertarget{q:42}{}\hyperlink{a:42}{\textbf{42.}}] 二元等概无记忆信源，汉明失真，允许平均失真 $D=0.1$。（1）求信息率失真函数 $R(D)$；（2）若信道容量 $C=0.6$ bit/符号，能否在平均失真不超过 $0.1$ 的条件下可靠传输？（3）若 $C=0.5$ bit/符号呢？用香农第三定理说明。
+
+\end{enumerate}
+
+\newpage
+\begin{center}
+{\Large\bfseries 参考答案}
+\end{center}
+\vspace{6pt}
+
+\hypertarget{a:1}{}\textbf{1.} 联合概率 $P(x_1y_1)=2/3,\ P(x_1y_2)=2/15,\ P(x_2y_1)=3/20,\ P(x_2y_2)=1/20$，故 $P(y_1)=49/60,\ P(y_2)=11/60$。
+\[
+H(X)=H(0.8,0.2)\approx0.7219,\qquad
+H(Y|X)=0.8H\!\left(\tfrac56,\tfrac16\right)+0.2H\!\left(\tfrac34,\tfrac14\right)\approx0.6823,
+\]
+\[
+H(Y)=H\!\left(\tfrac{49}{60},\tfrac{11}{60}\right)\approx0.6873,\qquad
+I(X;Y)=H(Y)-H(Y|X)\approx0.0050,
+\]
+\[
+H(X|Y)=H(X)-I(X;Y)\approx0.7169\ \text{bit/symbol}.
+\]
+
+\par\noindent\hfill\hyperlink{q:1}{【返回】}\par
+\hypertarget{a:2}{}\textbf{2.} （1）$H(X)=H(0.3,0.7)\approx0.8813$ bit/symbol。
+（2）平稳方程解得 $Q(\text{黑})=1/3,\ Q(\text{白})=2/3$，故
+\[
+H_2=\frac13H(0.8,0.2)+\frac23H(0.9,0.1)\approx\frac13\times0.7219+\frac23\times0.4690\approx0.5533\ \text{bit/symbol}.
+\]
+（3）$\gamma_1=1-0.8813=0.1187$，$\gamma_2=1-0.5533=0.4467$。由于 $H_2<H(X)$，说明符号间有记忆时平均不确定性减小、冗余度增大，信源更可压缩。
+
+\par\noindent\hfill\hyperlink{q:2}{【返回】}\par
+\hypertarget{a:3}{}\textbf{3.} （1）$\surd$；（2）$\times$（香农第一定理是信源编码定理）；（3）$\times$（确定事件概率为 1，自信息为 0）；（4）$\times$（概率为 1 的事件自信息为 0，并非“肯定含有信息”）；（5）语法；（6）BSC，BEC；（7）有效（有效性），可靠（可靠性）；（8）高斯，$\frac12\log_2(2\pi eP)$；（9）$B\log_2(1+S/N)$，连续；（10）约 $12\,\mathrm{MHz}$（$R=10^6\times4\times30=1.2\times10^8$ bit/s，$B=R/\log_2 1001\approx1.204\times10^7$ Hz）。
+
+\par\noindent\hfill\hyperlink{q:3}{【返回】}\par
+\hypertarget{a:4}{}\textbf{4.} 消息长度 $N=45$，各符号出现次数：$0$ 有 14 个，$1$ 有 13 个，$2$ 有 12 个，$3$ 有 6 个。消息概率
+\[
+P={\left(\frac38\right)}^{14}{\left(\frac14\right)}^{13}{\left(\frac14\right)}^{12}{\left(\frac18\right)}^{6},
+\]
+自信息
+\[
+I=-\log_2P=-\left(14\log_2\frac38+13\log_2\frac14+12\log_2\frac14+6\log_2\frac18\right)\approx87.81\ \text{bit}.
+\]
+平均每符号信息量 $I/N\approx87.81/45\approx1.9513$ bit/symbol（该信源熵 $H(X)\approx1.9056$ bit/symbol）。
+
+\par\noindent\hfill\hyperlink{q:4}{【返回】}\par
+\hypertarget{a:5}{}\textbf{5.} 按公式
+\[
+H(X)=-\sum_ip_i\log_2p_i\approx2.6571\ \text{bit/symbol}>\log_2 6\approx2.5850.
+\]
+原因是题给概率之和 $\sum_ip_i=1.07>1$，不是合法的概率分布，因此不能套用“离散信源最大熵为 $\log_2 6$”的结论。若先归一化 $q_i=p_i/1.07$，则
+\[
+H(q)\approx2.5809\le\log_2 6,
+\]
+满足极值性。最大熵定理的前提是 $\sum_i p_i=1$。
+
+\par\noindent\hfill\hyperlink{q:5}{【返回】}\par
+\hypertarget{a:6}{}\textbf{6.} 状态转移矩阵
+\[
+P=\begin{bmatrix}
+\frac14&\frac14&\frac12\\
+0&\frac34&\frac14\\
+1&0&0
+\end{bmatrix}.
+\]
+（1）由 $\pi=\pi P$ 得 $\pi_2=\pi_1,\ \pi_3=\frac34\pi_1$，归一化得
+\[
+\pi=\left(\frac4{11},\frac4{11},\frac3{11}\right).
+\]
+符号极限概率 $P(a_k)=\sum_i\pi_iP(a_k|s_i)$，得 $(4/11,4/11,3/11)$。
+（2）$H(X|s_1)=H(1/4,1/4,1/2)=1.5$；$H(X|s_2)=H(3/4,1/4)\approx0.8113$；$H(X|s_3)=0$（bit/symbol）。
+（3）
+\[
+H_\infty=\sum_i\pi_iH(X|s_i)=\frac4{11}\times1.5+\frac4{11}\times0.8113\approx0.8405\ \text{bit/symbol}.
+\]
+
+\par\noindent\hfill\hyperlink{q:6}{【返回】}\par
+\hypertarget{a:7}{}\textbf{7.} 该信道行对称、列和为 1，每行熵为 $H(1/2)=1$ bit。输入等概时输出等概，故
+\[
+C=\log_2 4-H(1/2)=2-1=1\ \text{bit/symbol},
+\]
+达到容量的输入为 $P(x_i)=1/4$。
+
+\par\noindent\hfill\hyperlink{q:7}{【返回】}\par
+\hypertarget{a:8}{}\textbf{8.} （1）置换矩阵是确定性无噪信道，输入等概时输出等概：
+\[
+C=\log_2 4=2\ \text{bit/symbol}.
+\]
+（2）6 输入、3 输出的确定性无噪信道，输出最多 3 种等概状态：
+\[
+C=\log_2 3\approx1.585\ \text{bit/symbol}.
+\]
+达到容量的条件：$P(x_1)+P(x_2)=P(x_3)+P(x_4)=P(x_5)+P(x_6)=1/3$。
+
+\par\noindent\hfill\hyperlink{q:8}{【返回】}\par
+\hypertarget{a:9}{}\textbf{9.} 设 $P(X=0)=p$，$P(X=1)=1-p$，则 $P(Y=1)=(1-p)/2=q$，$p=1-2q$，$0\le q\le1/2$。有
+\[
+I(X;Y)=H_2(q)-2q.
+\]
+令 $\log_2\frac{1-q}{q}-2=0$，得 $q=1/5$，$p=3/5$。故
+\[
+C=H_2(1/5)-\frac25=\log_2\frac54\approx0.3219\ \text{bit/symbol},
+\]
+\[
+P(X=0)=\frac35,\qquad P(X=1)=\frac25.
+\]
+
+\par\noindent\hfill\hyperlink{q:9}{【返回】}\par
+\hypertarget{a:10}{}\textbf{10.} （1）$H(X)=H(3/4,1/4)\approx0.8113$；输出 $P(Y=0)=7/12,\ P(Y=1)=5/12$，故 $H(Y)=H(7/12,5/12)\approx0.9799$；$H(Y|X)=H(1/3)\approx0.9183$；$I(X;Y)=H(Y)-H(Y|X)\approx0.0616$；$H(X|Y)=H(X)-I\approx0.7497$（bit/symbol）。
+（2）BSC 容量 $C=1-H(1/3)\approx1-0.9183=0.0817$ bit/symbol，输入等概 $P(0)=P(1)=1/2$ 时达到。
+
+\par\noindent\hfill\hyperlink{q:10}{【返回】}\par
+\hypertarget{a:11}{}\textbf{11.} 该信道是“两个 BSC 的并集”：每次使用选择其中一个 BSC，接收端由输出所在块知道所选子信道。设输入落在第一块的概率为 $\alpha$，两块内部分别取等概，则
+\[
+I(X;Y)=H(\alpha)+\alpha[1-H(p)]+(1-\alpha)[1-H(q)].
+\]
+令导数为零，最优
+\[
+\alpha=\frac{2^{1-H(p)}}{2^{1-H(p)}+2^{1-H(q)}},
+\]
+容量
+\[
+C=\log_2\!\left(2^{1-H(p)}+2^{1-H(q)}\right)\ \text{bit/symbol}.
+\]
+其中 $H(p)=-p\log_2p-(1-p)\log_2(1-p)$。
+
+\par\noindent\hfill\hyperlink{q:11}{【返回】}\par
+\hypertarget{a:12}{}\textbf{12.} $C_1=1000\log_2(1+3)=2000$ bit/s，故最大消息率 $2000$ bit/s。信噪比提高到 7 时，
+\[
+2000=B_2\log_2(1+7)=3B_2\Longrightarrow B_2=\frac{2000}{3}\approx666.7\ \mathrm{Hz}.
+\]
+
+\par\noindent\hfill\hyperlink{q:12}{【返回】}\par
+\hypertarget{a:13}{}\textbf{13.} 微分熵 $h(X)=-\int p(x)\log_2p(x)\,\mathrm dx$。
+（1）指数分布：
+\[
+h(X)=\log_2\frac{e}{\lambda}\ \text{bit}.
+\]
+（2）拉普拉斯分布：$E|X|=1/\lambda$，
+\[
+h(X)=\log_2\frac{2e}{\lambda}\ \text{bit}.
+\]
+
+\par\noindent\hfill\hyperlink{q:13}{【返回】}\par
+\hypertarget{a:14}{}\textbf{14.} 该噪声在宽度为 $W$ 的正频带内 PSD 为 $N_0/2$，考虑实信号负频对称，总噪声功率 $N=N_0W$。由香农公式
+\[
+C=W\log_2\left(1+\frac{P}{N_0W}\right)\ \text{bit/s}.
+\]
+
+\par\noindent\hfill\hyperlink{q:14}{【返回】}\par
+\hypertarget{a:15}{}\textbf{15.} 输出瞬时电压受限在 $[a,b]$，均匀分布时微分熵最大：
+\[
+h_{\max}=\log_2(b-a)\ \text{bit/自由度}.
+\]
+带宽为 $F$ 的实信号每秒约有 $2F$ 个自由度，故单位时间最大信息量
+\[
+R_{\max}=2F\log_2(b-a)\ \text{bit/s}.
+\]
+
+\par\noindent\hfill\hyperlink{q:15}{【返回】}\par
+\hypertarget{a:16}{}\textbf{16.} 游程变换：$000|1|0|111|00|1|000|1$，游程长度序列为
+\[
+3,1,1,3,2,1,3,1.
+\]
+对独立二元序列，$p_0=0.8,p_1=0.2$：
+\[
+P[L(0)=l]=p_0^{l-1}p_1=0.8^{l-1}\times0.2,\quad E[L(0)]=\frac1{p_1}=5,
+\]
+\[
+H[L(0)]=\frac{H_2(p_0)}{p_1}=\frac{0.7219}{0.2}\approx3.6096\ \text{bit/游程};
+\]
+\[
+P[L(1)=l]=p_1^{l-1}p_0=0.2^{l-1}\times0.8,\quad E[L(1)]=\frac1{p_0}=1.25,
+\]
+\[
+H[L(1)]=\frac{H_2(p_0)}{p_0}=\frac{0.7219}{0.8}\approx0.9024\ \text{bit/游程}.
+\]
+游程变换可逆，熵率不变，仍为 $H_2(0.8)\approx0.7219$ bit/symbol。由于 0 游程长、分布集中，对游程长度再作霍夫曼/算术编码可压缩。
+
+\par\noindent\hfill\hyperlink{q:16}{【返回】}\par
+\hypertarget{a:17}{}\textbf{17.} （1）唯一可译码：A、B、C、E。D 有歧义：$(10)(110)=(1011)(0)=10110$；F 有歧义：$(0)(110)=(011)(0)=0110$，故 D、F 不是唯一可译码。
+（2）非延长码（即时码）：A、C、E。B 中 0 是 01 等的前缀，D、F 也含前缀关系，不是即时码。
+（3）平均码长：
+\[
+\bar L_A=3,
+\]
+\[
+\bar L_B=\bar L_C=\frac12\times1+\frac14\times2+\frac1{16}(3+4+5+6)=2.125,
+\]
+\[
+\bar L_E=\frac12\times1+\frac14\times2+\frac1{16}\times4\times4=2.0.
+\]
+
+\par\noindent\hfill\hyperlink{q:17}{【返回】}\par
+\hypertarget{a:18}{}\textbf{18.} $H(X)\approx2.6087$ bit/symbol。
+（1）香农码：按累加概率二进制取前 $l_i=\lceil-\log_2p_i\rceil$ 位，得
+\[
+x_1:000,\ x_2:001,\ x_3:011,\ x_4:100,\ x_5:101,\ x_6:1110,\ x_7:1111110.
+\]
+\[
+\bar L_{\rm Sh}=3(0.20+0.19+0.18+0.17+0.15)+4\times0.10+7\times0.01=3.14,
+\]
+\[
+\eta_{\rm Sh}=\frac{2.6087}{3.14}\approx83.08\%.
+\]
+（2）霍夫曼码：取“小概率分支为 0、大概率分支为 1”，得一种码
+\[
+x_1:01,\ x_2:00,\ x_3:111,\ x_4:110,\ x_5:101,\ x_6:1001,\ x_7:1000,
+\]
+码长 $2,2,3,3,3,4,4$，
+\[
+\bar L_{\rm H}=2(0.20+0.19)+3(0.18+0.17+0.15)+4(0.10+0.01)=2.72,
+\]
+\[
+\eta_{\rm H}=\frac{2.6087}{2.72}\approx95.91\%.
+\]
+
+\par\noindent\hfill\hyperlink{q:18}{【返回】}\par
+\hypertarget{a:19}{}\textbf{19.} （1）$H(X)\approx2.3136$ bit/symbol。
+（2）二元霍夫曼码（小概率分支为 0）：
+\[
+x_1:0,\ x_2:110,\ x_3:111,\ x_4:1010,\ x_5:1011,\ x_6:1000,\ x_7:100111,\ x_8:10010,\ x_9:100110,
+\]
+码长 $1,3,3,4,4,4,6,5,6$，$\bar L=2.33$，
+\[
+\eta_{\rm H}=\frac{2.3136}{2.33}\approx99.29\%.
+\]
+（3）三元香农码：$l_i=\lceil-\log_3p_i\rceil$，累加概率写成三进制取前 $l_i$ 位：
+\[
+x_1:0,\ x_2:11,\ x_3:12,\ x_4:202,\ x_5:211,\ x_6:220,\ x_7:2211,\ x_8:2220,\ x_9:22220,
+\]
+码长 $1,2,2,3,3,3,4,4,5$，$\bar L_3=1.80$，
+\[
+\eta_3=\frac{H(X)}{1.80\log_2 3}=\frac{2.3136}{1.80\times1.5850}\approx81.09\%.
+\]
+
+\par\noindent\hfill\hyperlink{q:19}{【返回】}\par
+\hypertarget{a:20}{}\textbf{20.} $n=8,m=3$，需补 1 个零概率虚拟符号使 $n+s\equiv1\pmod2$。每次合并最小的 3 个：
+\[
+0+0.05+0.05=0.10,\quad 0.05+0.05+0.1=0.20,
+\]
+\[
+0.1+0.10+0.20=0.40,\quad 0.2+0.4+0.4=1.
+\]
+得一种三元霍夫曼码：
+\[
+s_1:0,\ s_2:1,\ s_3:222,\ s_4:20,\ s_5:211,\ s_6:212,\ s_7:220,\ s_8:221,
+\]
+码长 $1,1,3,2,3,3,3,3$，
+\[
+\bar L=0.4\times1+0.2\times1+0.1\times3+0.1\times2+0.05\times4\times3=1.7\ \text{三进制码元/符号}.
+\]
+$H_2(X)\approx2.5220$ bit/symbol，$H_3(X)=H_2/\log_2 3\approx1.5912$ trit/symbol，
+\[
+\eta=\frac{1.5912}{1.7}\approx93.6\%.
+\]
+
+\par\noindent\hfill\hyperlink{q:20}{【返回】}\par
+\hypertarget{a:21}{}\textbf{21.} $H(S)=H(0.8,0.2)\approx0.7219$ bit/symbol，信源信息率
+\[
+R_s=2.66\times0.7219\approx1.9203\ \text{bit/s}.
+\]
+信道容量 $C=2\times1=2$ bit/s。
+（1）不编码直接连接时，每秒需传 $2.66$ 个二元符号，超过信道每秒 $2$ 个二元符号的能力，不能直接连接。
+（2）可以无失真传输。因为 $H(S)=0.7219< C/2.66=2/2.66\approx0.7519$ bit/信源符号，满足香农第一定理条件。例如对 3 次扩展信源作霍夫曼编码：8 个序列概率为 $0.512,0.128\times3,0.032\times3,0.008$，平均码长 $2.184$ 个二元符号/3 个信源符号，即每信源符号 $0.728$ 个二元符号；所需速率 $2.66\times0.728\approx1.936<2$ 个二元符号/s，故可无失真传输。
+
+\par\noindent\hfill\hyperlink{q:21}{【返回】}\par
+\hypertarget{a:22}{}\textbf{22.} 序列含 11 个 1、2 个 0，$P(s)=(7/8)^{11}(1/8)^2\approx0.0035967$。按
+\[
+F(s1)=F(s)+P(s)p_0,\quad P(s1)=P(s)p_1;\qquad
+F(s0)=F(s),\quad P(s0)=P(s)p_0
+\]
+递推得最终区间
+\[
+[F(s),F(s)+P(s))\approx[0.578530,\ 0.582127).
+\]
+取 $l=\lceil-\log_2P(s)\rceil=9$，区间内 9 位二进制小数
+\[
+0.100101001_2=\frac{297}{512}=0.580078,
+\]
+故码字为 $100101001$。平均码长 $9/13\approx0.6923$ bit/信源符号；$H(X)=H(1/8,7/8)\approx0.5436$ bit/symbol，
+\[
+\eta=\frac{13H(X)}{9}=\frac{H(X)}{9/13}\approx78.5\%.
+\]
+
+\par\noindent\hfill\hyperlink{q:22}{【返回】}\par
+\hypertarget{a:23}{}\textbf{23.} $H(X)\approx2.6087$，$H(Y)\approx2.3136$ bit/symbol。
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+编码方法 & $X$ 平均码长 & $X$ 效率 & $Y$ 平均码长 / 效率\\
+\midrule
+霍夫曼 & 2.72 & 95.91\% & 2.33 / 99.29\%\\
+香农 & 3.14 & 83.08\% & 2.89 / 80.06\%\\
+费诺 & 2.74 & 95.21\% & 2.33 / 99.29\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+费诺码 $X$：$00,010,011,10,110,1110,1111$；$Y$：$0,100,101,1100,1101,1110,11110,111110,111111$（一种分法）。
+比较：霍夫曼码平均码长最短，是最优的异字头码；费诺码在分组概率接近时效率很高，本题对 $Y$ 甚至与霍夫曼相同，但分组不唯一、一般不保证最优；香农码方法系统唯一，但码长向上取整造成冗余较大，效率通常最低。三者均需已知信源概率，码表需传输。
+
+\par\noindent\hfill\hyperlink{q:23}{【返回】}\par
+\hypertarget{a:24}{}\textbf{24.} 联合概率矩阵
+\[
+\begin{array}{c|ccc}
+ &y_1&y_2&y_3\\\hline
+a_1&1/8&3/40&1/20\\
+a_2&1/20&3/40&1/8\\
+a_3&3/20&3/20&1/5
+\end{array}
+\]
+（1）最小错误（最大后验）规则：$F(y_1)=F(y_2)=F(y_3)=a_3$，$P_C=3/20+3/20+1/5=1/2$，$P_E=0.5$。
+（2）最大似然规则：$y_1\to a_1,\ y_3\to a_2$；$y_2$ 三列均为 0.3，可任选。若取 $a_3$，$P_C=1/8+3/20+1/8=2/5$，$P_E=0.6$；若取 $a_1$ 或 $a_2$，$P_E=0.675$。
+（3）最小错误规则差错率 $0.5$ 更小，因为它利用了先验概率 $P(a_3)=1/2$；最大似然只比较转移概率，不考虑先验。
+
+\par\noindent\hfill\hyperlink{q:24}{【返回】}\par
+\hypertarget{a:25}{}\textbf{25.} 最大后验（输入等概时即最大似然）译码：$y=0\to x=0$，$y=2\to x=1$；$y=1$ 为删除，$P(y=1|x=0)=P(y=1|x=1)=p$，等概时可任选，不等概时选先验较大的符号。等概输入时错误只发生在删除且猜错：
+\[
+P_E=\frac12\cdot p=\frac p2.
+\]
+一般输入 $P(x=0)=q$ 时，$P_E=p\min(q,1-q)$。
+
+\par\noindent\hfill\hyperlink{q:25}{【返回】}\par
+\hypertarget{a:26}{}\textbf{26.} （1）两两汉明距离中最小者为 $d_{\min}=3$。
+（2）$M=4,n=5$，$R=\frac{\log_2 4}{5}=\frac25=0.4$ bit/码符号。
+（3）距离表：
+\[
+\begin{array}{c|cccc}
+r & c_1(00111)&c_2(10010)&c_3(01001)&c_4(11100)\\\hline
+10000&4&1&3&2\\
+01100&3&4&2&1\\
+00100&2&3&3&2
+\end{array}
+\]
+故 $10000\to10010$，$01100\to11100$；$00100$ 到 $c_1,c_4$ 距离均为 2，可译为 $00111$ 或 $11100$。
+
+\par\noindent\hfill\hyperlink{q:26}{【返回】}\par
+\hypertarget{a:27}{}\textbf{27.} 费诺不等式：设输入 $X$ 有 $r$ 个符号，译码器由 $Y$ 给出估计 $\hat X(Y)$，平均错误概率 $P_E=P(X\ne\hat X(Y))$，则
+\[
+H(X|Y)\le H_2(P_E)+P_E\log_2(r-1)\le1+P_E\log_2(r-1).
+\]
+证明：令 $E=\mathbf 1\{X\ne\hat X(Y)\}$，则 $P(E=1)=P_E$，$H(E)=H_2(P_E)$，且 $H(E|X,Y)=0$。于是
+\[
+H(X|Y)\le H(X,E|Y)=H(E|Y)+H(X|E,Y)\le H_2(P_E)+H(X|E,Y).
+\]
+$E=0$ 时 $X=\hat X(Y)$ 由 $Y$ 确定，$H(X|E=0,Y)=0$；$E=1$ 时 $X$ 至多取其余 $r-1$ 个值，$H(X|E=1,Y)\le\log_2(r-1)$。故
+\[
+H(X|Y)\le H_2(P_E)+P_E\log_2(r-1).
+\]
+
+\par\noindent\hfill\hyperlink{q:27}{【返回】}\par
+\hypertarget{a:28}{}\textbf{28.} $D_{\min}=0$，取恒等试验信道达到，$R(D_{\min})=H(U)=1+H_2(p)$。各列加权失真为 $1/2,(1+p)/4,(1+p)/4,1/2$，因 $p\le1/2$，故
+\[
+D_{\max}=\frac{1+p}{4},\qquad R(D_{\max})=0.
+\]
+达到 $D_{\min}$：$P(v_j|u_i)=\delta_{ij}$；达到 $D_{\max}$：全输出 $v_2$（或全输出 $v_3$），即转移矩阵每行在 $v_2$ 列为 1、其余为 0。
+
+\par\noindent\hfill\hyperlink{q:28}{【返回】}\par
+\hypertarget{a:29}{}\textbf{29.} $D_{\min}=0$（取输出与输入相反的信道），$R(0)=H(U)=1$ bit/symbol；$D_{\max}=a/2$，$R(D_{\max})=0$。令 $V'=1-V$，则失真化为汉明失真 $a\cdot d_H(u,v')$，故
+\[
+R(D)=\begin{cases}
+1-H_2\!\left(\dfrac Da\right),&0\le D\le\dfrac a2,\\[4pt]
+0,&D\ge\dfrac a2.
+\end{cases}
+\]
+达到 $R(D)$ 的试验信道：$P(v=1-u|u)=1-D/a$，$P(v=u|u)=D/a$。
+
+\par\noindent\hfill\hyperlink{q:29}{【返回】}\par
+\hypertarget{a:30}{}\textbf{30.} （1）信息熵是信源输出消息的平均自信息量，表征平均不确定性；熵越大不确定性越大、平均信息量越多；等概时熵最大，确定性事件熵为 0；熵与最大熵之差反映信源冗余。
+（2）联合有失真信源信道编码定理：若信源率失真函数 $R(D)$ 与信道容量 $C$ 满足 $C\ge R(D)$（考虑速率时 $\frac{C}{T_c}\ge\frac{R(D)}{T_s}$），则存在信源—信道编码使平均失真不超过 $D$；若 $C<R(D)$ 则不可能。$C\ge R'\ge R(D)$ 时可分别设计信源编码（压缩到 $R'$、保证失真）和信道编码（使错误概率任意小）。
+（3）指导意义：给出限失真通信的理论边界；说明在 $C\ge R(D)$ 下信源编码与信道编码可分开设计，分别提高有效性和可靠性；设计时先由允许失真求 $R(D)$，再与信道容量比较，权衡带宽、功率与复杂度；是语音/图像压缩和联合信源信道编码的理论基础。
+
+\par\noindent\hfill\hyperlink{q:30}{【返回】}\par
+
+\hypertarget{a:31}{}\textbf{31.} 信源熵
+\[
+H(X)=-\sum_i p_i\log_2 p_i\approx2.55\ \text{bit/symbol}.
+\]
+二元变长编码效率下界
+\[
+\eta>\frac{H(X)}{H(X)+1/N}.
+\]
+令其大于 $0.9$：
+\[
+\frac{2.55}{2.55+1/N}>0.9
+\Longrightarrow \frac1N<2.55\left(\frac1{0.9}-1\right)\approx0.2833
+\Longrightarrow N>3.53.
+\]
+故取 $N=4$。
+
+\par\noindent\hfill\hyperlink{q:31}{【返回】}\par
+
+\hypertarget{a:32}{}\textbf{32.} （1）二元对称信道容量
+\[
+C=1-H_2(0.1)=1-\left[-0.1\log_2 0.1-0.9\log_2 0.9\right]\approx1-0.4690=0.5310\ \text{bit/符号}.
+\]
+（2）$R=0.4<C=0.5310$。由香农第二定理（有噪信道编码定理），只要码长 $n$ 足够长，总存在一种编码和相应译码，使平均错误概率任意小。
+（3）$R=0.6>C=0.5310$。由香农第二定理的逆定理，无论码长 $n$ 多长，都不存在使错误概率任意小的编码；错误概率不会趋于 0。
+
+\par\noindent\hfill\hyperlink{q:32}{【返回】}\par
+
+\hypertarget{a:33}{}\textbf{33.} 信源 $X$ 的熵：
+\[
+H(X)=-0.4\log_2 0.4-2\times0.2\log_2 0.2-2\times0.1\log_2 0.1
+\approx2.1219\ \text{bit/symbol}.
+\]
+
+（1）香农码：按概率降序排，$l_i=\lceil-\log_2p_i\rceil$，累加概率二进制取前 $l_i$ 位：
+\[
+\begin{array}{c|ccccc}
+x_i&x_1&x_2&x_3&x_4&x_5\\\hline
+p_i&0.4&0.2&0.2&0.1&0.1\\
+l_i&2&3&3&4&4\\
+P_i&0&0.4&0.6&0.8&0.9\\
+\text{码字}&00&011&100&1100&1110
+\end{array}
+\]
+\[
+\bar L_{\rm Sh}=0.4\times2+0.2\times3+0.2\times3+0.1\times4+0.1\times4=2.8,
+\]
+\[
+\eta_{\rm Sh}=\frac{H(X)}{\bar L_{\rm Sh}}\approx\frac{2.1219}{2.8}\approx75.78\%.
+\]
+
+（2）费诺码：一种可行的划分（每次尽量等分）：
+\[
+[0.4]\mid[0.2,0.2,0.1,0.1],
+\]
+\[
+[0.2,0.2]\mid[0.1,0.1].
+\]
+得
+\[
+x_1:0,\quad x_2:100,\quad x_3:101,\quad x_4:110,\quad x_5:111.
+\]
+\[
+\bar L_{\rm F}=0.4\times1+4\times0.2\times3=2.2,
+\]
+\[
+\eta_{\rm F}=\frac{2.1219}{2.2}\approx96.45\%.
+\]
+
+（3）霍夫曼码：先合并 $0.1+0.1=0.2$，再合并 $0.2+0.2=0.4$，最后与 $0.4$ 合并。一种编码为
+\[
+x_1:0,\quad x_2:110,\quad x_3:111,\quad x_4:100,\quad x_5:101.
+\]
+\[
+\bar L_{\rm H}=0.4\times1+4\times0.2\times3=2.2,
+\]
+\[
+\eta_{\rm H}=\frac{2.1219}{2.2}\approx96.45\%.
+\]
+比较：$\bar L_{\rm H}=\bar L_{\rm F}=2.2<\bar L_{\rm Sh}=2.8$，霍夫曼码和费诺码效率相同且高于香农码；香农码因码长向上取整，效率较低。
+
+（4）游程变换：
+\[
+0001100011100=000|11|000|111|00
+\]
+游程长度序列：
+\[
+3,2,3,3,2.
+\]
+其中 0 游程长度 $3,3,2$，1 游程长度 $2,3$。对 $p_0=0.6,p_1=0.4$：
+\[
+P(L_0=l)=0.6^{l-1}\times0.4,\quad E[L_0]=\frac1{0.4}=2.5,
+\]
+\[
+H(L_0)=\frac{H_2(0.4)}{0.4}\approx\frac{0.97095}{0.4}\approx2.4274\ \text{bit/游程};
+\]
+\[
+P(L_1=l)=0.4^{l-1}\times0.6,\quad E[L_1]=\frac1{0.6}\approx1.6667,
+\]
+\[
+H(L_1)=\frac{H_2(0.6)}{0.6}\approx\frac{0.97095}{0.6}\approx1.6183\ \text{bit/游程}.
+\]
+游程变换可逆，熵率不变；且
+\[
+\frac{H(L_0)}{E[L_0]}=\frac{H(L_1)}{E[L_1]}=H_2(0.6)\approx0.97095<1\ \text{bit/symbol},
+\]
+故对游程长度再作变长编码可压缩。
+
+（5）算术编码：$F(0)=0,\ F(1)=0.6,\ p_0=0.6,\ p_1=0.4$。对消息 $010$：
+\[
+\begin{aligned}
+[0,1)&\xrightarrow{0}[0,0.6)\\
+&\xrightarrow{1}[0.36,0.6)\\
+&\xrightarrow{0}[0.36,0.504).
+\end{aligned}
+\]
+取区间内数 $0.4375=(0.0111)_2$，故码字为 $0111$。译码：$0.4375\in[0,0.6)\Rightarrow0$；再在 $[0,0.6)$ 中落在 $[0.36,0.6)\Rightarrow1$；再在 $[0.36,0.6)$ 中落在 $[0.36,0.504)\Rightarrow0$，译出 $010$。
+
+\par\noindent\hfill\hyperlink{q:33}{【返回】}\par
+
+\hypertarget{a:34}{}\textbf{34.} （1）信源熵
+\[
+H(X)=4\times\frac18\log_2 8+\frac12\log_2 2=2\ \text{bit/symbol}.
+\]
+码元宽度 $0.5\,\mu\mathrm{s}$，符号速率
+\[
+R_B=\frac1{0.5\times10^{-6}}=2\times10^6\ \text{符号/s},
+\]
+故
+\[
+R_t=R_B H(X)=4\times10^6\ \text{bit/s}.
+\]
+（2）令信道容量等于 $R_t$：
+\[
+B\log_2\left(1+\frac{P_0}{n_0B}\right)=R_t.
+\]
+代入 $B=2\times10^6$ Hz、$n_0=10^{-9}$ W/Hz：
+\[
+\log_2\left(1+\frac{P_0}{2\times10^{-3}}\right)=2
+\Longrightarrow P_0=3n_0B=6\times10^{-3}\ \text{W}=6\ \text{mW}.
+\]
+
+\par\noindent\hfill\hyperlink{q:34}{【返回】}\par
+
+\hypertarget{a:35}{}\textbf{35.} 码字 $0,10,01,1111$ 互不相同，所以：
+（1）不是奇异码；
+（2）是非奇异码；
+（3）不是唯一可译码，因为
+\[
+0\,|\,10=010=01\,|\,0.
+\]
+同一码串有两种拆法，故不是唯一可译码（也不是即时码）。
+
+\par\noindent\hfill\hyperlink{q:35}{【返回】}\par
+
+\hypertarget{a:36}{}\textbf{36.} 单符号信源熵
+\[
+H(S)=H_2(0.1)\approx0.4690\ \text{bit/symbol}.
+\]
+（1）由无记忆扩展性：
+\[
+H(S^3)=3H(S)\approx1.4070\ \text{bit/扩展符号},
+\]
+\[
+H(S^5)=5H(S)\approx2.3450\ \text{bit/扩展符号}.
+\]
+（2）对扩展信源作二元霍夫曼编码：
+\[
+N=3:\quad \bar L_3\approx1.598\ \text{bit/扩展符号},
+\]
+平均每个原符号
+\[
+\frac{\bar L_3}{3}\approx0.5327\ \text{bit/原符号},
+\qquad
+\eta_3=\frac{H(S^3)}{\bar L_3}\approx88.05\%.
+\]
+\[
+N=5:\quad \bar L_5\approx2.401\ \text{bit/扩展符号},
+\]
+平均每个原符号
+\[
+\frac{\bar L_5}{5}\approx0.4802\ \text{bit/原符号},
+\qquad
+\eta_5=\frac{H(S^5)}{\bar L_5}\approx97.67\%.
+\]
+（3）单符号直接编码时 $\bar L_1=1$ bit/符号，效率仅 $46.9\%$。扩展信源编码使平均每个原符号的码长从 $1$ 降到 $0.5327$、$0.4802$，效率从 $46.9\%$ 提高到 $88.05\%$、$97.67\%$，说明扩展编码能有效降低冗余、逼近信源熵。
+
+\par\noindent\hfill\hyperlink{q:36}{【返回】}\par
+
+\hypertarget{a:37}{}\textbf{37.} （1）提高信息传输的有效性（压缩冗余）；提高信息传输的可靠性（抗干扰、降低错误概率）。
+（2）$1$ bit/符号；等概分布；$0$。
+（3）连续相同符号组成的序列；游程长度（及游程符号）。
+（4）$\log_2(b-a)$；$\frac12\log_2(2\pi eP)$。
+（5）$1-H_2(p)$ bit/symbol。
+（6）$\eta=\dfrac{H(X)}{\bar L}$（二元码）。
+（7）$\dfrac{H(X)}{\log_2 r}\le\bar L<1+\dfrac{H(X)}{\log_2 r}$，二元时 $H(X)\le\bar L<1+H(X)$。
+（8）信道特性；信源特性和失真要求。
+（9）存在编码使错误概率任意小；不可能可靠传输。
+（10）$R=k/n$；越强（可纠 $t=\lfloor(d_{\min}-1)/2\rfloor$ 个错误）。
+
+\par\noindent\hfill\hyperlink{q:37}{【返回】}\par
+
+\hypertarget{a:38}{}\textbf{38.} 输入 $P(0)=0.6,P(1)=0.4$：
+\[
+H(X)=H_2(0.4)\approx0.9710\ \text{bit/symbol}.
+\]
+信道为 BSC，$p=0.1$：
+\[
+H(Y|X)=H_2(0.1)\approx0.4690\ \text{bit/symbol}.
+\]
+输出分布：
+\[
+P(Y=0)=0.6\times0.9+0.4\times0.1=0.58,
+\]
+\[
+P(Y=1)=0.42,
+\]
+\[
+H(Y)=H_2(0.42)\approx0.9815\ \text{bit/symbol}.
+\]
+\[
+I(X;Y)=H(Y)-H(Y|X)\approx0.5125\ \text{bit/symbol},
+\]
+\[
+H(X|Y)=H(X)-I(X;Y)\approx0.4585\ \text{bit/symbol}.
+\]
+信道容量：
+\[
+C=1-H_2(0.1)\approx0.5310\ \text{bit/symbol}.
+\]
+信道冗余度：
+\[
+C-I(X;Y)\approx0.0185\ \text{bit/symbol},
+\qquad
+\frac{C-I}{C}\approx3.49\%.
+\]
+
+\par\noindent\hfill\hyperlink{q:38}{【返回】}\par
+
+\hypertarget{a:39}{}\textbf{39.} 由熵的链式法则：
+\[
+H(X_1X_2\cdots X_n)
+=\sum_{i=1}^n H(X_i|X_1X_2\cdots X_{i-1}).
+\]
+条件熵不大于无条件熵：
+\[
+H(X_i|X_1X_2\cdots X_{i-1})\le H(X_i).
+\]
+因此
+\[
+H(X_1X_2\cdots X_n)
+\le\sum_{i=1}^n H(X_i).
+\]
+等号成立当且仅当
+\[
+H(X_i|X_1\cdots X_{i-1})=H(X_i),\quad i=1,\dots,n,
+\]
+即 $X_1,X_2,\dots,X_n$ 相互独立。
+
+\par\noindent\hfill\hyperlink{q:39}{【返回】}\par
+
+\hypertarget{a:40}{}\textbf{40.} 联合概率 $P(x,y)=P(x)P(y|x)$：
+\[
+\begin{array}{c|ccc}
+ &y_1&y_2&y_3\\\hline
+x_1&\frac18&\frac1{12}&\frac1{24}\\
+x_2&\frac1{24}&\frac18&\frac1{12}\\
+x_3&\frac16&\frac1{12}&\frac14
+\end{array}
+=
+\frac1{24}
+\begin{array}{c|ccc}
+ &y_1&y_2&y_3\\\hline
+x_1&3&2&1\\
+x_2&1&3&2\\
+x_3&4&2&6
+\end{array}.
+\]
+（1）最佳译码（最大后验）按每列最大联合概率：
+\[
+y_1\to x_3,\qquad y_2\to x_2,\qquad y_3\to x_3.
+\]
+正确概率为
+\[
+\frac{4+3+6}{24}=\frac{13}{24},
+\]
+平均差错率
+\[
+P_{e,\rm MAP}=1-\frac{13}{24}=\frac{11}{24}\approx0.4583.
+\]
+（2）极大似然译码按信道矩阵每列最大元素：
+\[
+y_1\to x_1,\qquad y_2\to x_2,\qquad y_3\to x_3.
+\]
+正确概率为
+\[
+\frac{3+3+6}{24}=\frac{12}{24}=\frac12,
+\]
+平均差错率
+\[
+P_{e,\rm ML}=1-\frac12=\frac12=0.5.
+\]
+
+\par\noindent\hfill\hyperlink{q:40}{【返回】}\par
+
+\hypertarget{a:41}{}\textbf{41.} 二元汉明失真矩阵：
+\[
+D=\begin{bmatrix}0&1\\1&0\end{bmatrix}.
+\]
+\[
+D_{\min}=0,
+\qquad
+R(D_{\min})=R(0)=H(X)=1\ \text{bit/symbol},
+\]
+\[
+D_{\max}=\frac12,
+\qquad
+R(D_{\max})=R(1/2)=0.
+\]
+（若为 $r$ 元等概信源，汉明失真下 $D_{\max}=1-\frac1r$，$R(D_{\min})=\log_2 r$，$R(D_{\max})=0$。）
+
+\par\noindent\hfill\hyperlink{q:41}{【返回】}\par
+
+\hypertarget{a:42}{}\textbf{42.} 二元等概信源、汉明失真时
+\[
+R(D)=1-H_2(D),\qquad 0\le D\le\frac12.
+\]
+当 $D=0.1$：
+\[
+R(0.1)=1-H_2(0.1)\approx1-0.4690=0.5310\ \text{bit/符号}.
+\]
+（2）$C=0.6>R(0.1)=0.5310$，由香农第三定理（联合信源信道编码定理），存在编码使平均失真不超过 $0.1$，可以可靠传输。
+
+（3）$C=0.5<R(0.1)=0.5310$，不满足 $C>R(D)$，不存在编码能在平均失真不超过 $0.1$ 的条件下可靠传输。
+
+\par\noindent\hfill\hyperlink{q:42}{【返回】}\par
+\end{document}

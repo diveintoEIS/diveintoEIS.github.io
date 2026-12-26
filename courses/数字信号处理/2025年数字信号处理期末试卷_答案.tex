@@ -1,0 +1,765 @@
+\documentclass[10pt,a4paper]{ctexart}
+\usepackage[margin=1.85cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black]{hyperref}
+
+\tikzset{
+  delay/.style={draw,minimum width=0.62cm,minimum height=0.38cm,inner sep=0pt,font=\scriptsize},
+  mult/.style={circle,draw,minimum size=0.56cm,inner sep=0pt,font=\scriptsize},
+  blk/.style={draw,minimum height=0.75cm,inner sep=3pt,font=\scriptsize,align=center}
+}
+\newcommand{\db}{\ensuremath{\mathrm{dB}}}
+\newcommand{\RI}{\uppercase\expandafter{\romannumeral1}}
+\newcommand{\RII}{\uppercase\expandafter{\romannumeral2}}
+\newcommand{\ans}[1]{\textbf{\color{red!70!black}#1}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 武汉大学 2024--2025 学年第二学期}\\[0.2em]
+{\Large\bfseries 《数字信号处理》试卷（A）参考答案}
+\end{center}
+
+\vspace{0.3em}
+\noindent\rule{\textwidth}{0.6pt}
+
+\section*{一、不定项选择题（每题 3 分，共 15 分）}
+
+\subsection*{1.\quad $H(z)=(1-z^{-1})(1+z^{-1})(1-0.8z^{-1})$}
+
+先展开：
+
+$$
+H(z)=\left(1-z^{-2}\right)\left(1-0.8z^{-1}\right)=1-0.8z^{-1}-z^{-2}+0.8z^{-3}
+$$
+
+$$
+h[n]=\left\{1,\ -0.8,\ -1,\ 0.8\right\}\quad(\text{FIR，长度 }4)
+$$
+
+零点：$z=1$、$z=-1$、$z=0.8$；极点：通分后 $H(z)=\dfrac{z^{3}-0.8z^{2}-z+0.8}{z^{3}}$，$z=0$ 为三阶极点。
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item (A) \textbf{正确}。$\sum|h[n]|=3.6<\infty$，绝对可和 $\Rightarrow$ BIBO 稳定；FIR 的 ROC 为 $|z|>0$，必含单位圆。
+  \item (B) \textbf{正确}。$H(1)=(1-1)(1+1)(1-0.8)=0$。
+  \item (C) \textbf{错误}。分母 $z^{3}$ 的常数项为 $0$，$z=0$ 是三阶极点（“FIR 无极点”只是省略 $z=0$ 的俗称）。
+  \item (D) \textbf{错误}。$\omega=0$ 与 $\omega=\pi$ 处均为零，峰值在 $\omega=\pi/2$ 附近（$|H|=2.56$），是\textbf{带通}。
+\end{itemize}
+
+\ans{答案：A、B}
+
+\subsection*{2.\quad 带通 200 Hz$\sim$2.4 kHz，$f_s=6$ kHz}
+
+$$
+\omega=\frac{2\pi f}{f_s}:\quad 200\ \text{Hz}\to\frac{2\pi\times200}{6000}=0.0667\pi;\qquad
+2400\ \text{Hz}\to\frac{2\pi\times2400}{6000}=0.8\pi
+$$
+
+$f_s/2=3$ kHz $>2.4$ kHz，不混叠。实信号频谱共轭对称，故在 $[-\pi,\pi]$ 内为两段：
+
+$$
+\left[0.0667\pi,\ 0.8\pi\right]\quad\text{与}\quad\left[-0.8\pi,\ -0.0667\pi\right]
+$$
+
+\ans{答案：A、D}
+
+\subsection*{3.\quad 基 2-FFT}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item (A) \textbf{正确}。要求 $N=2^{m}$（整数次幂，而非“2 的整数倍”）。
+  \item (B) \textbf{正确}。复乘 $\frac N2\log_2N$、复加 $N\log_2N$，量级 $O(N\log_2N)$。
+  \item (C) \textbf{错误}。“一定”不成立：FFT 需要码位倒置、旋转因子表等额外寻址与存储开销，$N$ 较小时优势不明显；
+        运算次数少不等于总开销一定低。
+  \item (D) \textbf{错误}。A、B 已成立。
+\end{itemize}
+
+\ans{答案：A、B}
+
+\subsection*{4.\quad 实序列的 DTFT}
+
+实序列满足 $X(e^{-j\omega})=X^{*}(e^{j\omega})$，由此得：实部偶、虚部奇、幅度偶、相位奇。
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item (A) \textbf{正确}。$X(e^{j(\omega+2\pi)})=X(e^{j\omega})$，周期 $2\pi$。
+  \item (B) \textbf{错误}。虚部是奇函数。反例：$x=\delta[n]-\delta[n-1]$，$X=1-\cos\omega+j\sin\omega$，虚部 $\sin\omega$ 为奇。
+  \item (C) \textbf{正确}。$X=|X|e^{j\varphi}$ 代入共轭对称即得 $|X|$ 偶、$\varphi$ 奇。
+  \item (D) \textbf{正确}。关于原点对称的矩形窗是实偶序列，其 DTFT
+        $W=\dfrac{\sin[\omega(2M+1)/2]}{\sin(\omega/2)}$ 为实（可正可负）。
+\end{itemize}
+
+\ans{答案：A、C、D}
+
+\subsection*{5.\quad 线性相位系统（选错误的）}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item (A) \textbf{错误}。$h=\{1,2,-1\}$，偶对称要求 $h[0]=h[2]$（$1\ne-1$），
+        反对称要求 $h[1]=-h[1]$（$2\ne-2$），两者皆不成立，故\textbf{非线性相位}。
+        直接验证：$H(e^{j\omega})=e^{-j\omega}\left(2+2j\sin\omega\right)$，
+        $\varphi=-\omega+\arctan(\sin\omega)$，群延迟 $\tau_g=1-\dfrac{\cos\omega}{1+\sin^{2}\omega}$ 随 $\omega$ 变。
+  \item (B) \textbf{正确}。广义线性相位 $\varphi=\beta-\alpha\omega$，$\tau_g=\alpha$ 为常数。
+  \item (C) \textbf{正确}。由 $H(z)=\pm z^{-(N-1)}H(1/z)$ 得零点成组
+        $\left\{z_0,\ z_0^{*},\ 1/z_0,\ 1/z_0^{*}\right\}$，即关于单位圆镜像且共轭。
+  \item (D) \textbf{正确（限 FIR 实系数）}。零点关于 $z\mapsto1/z^{*}$ 封闭，则系数回文，即线性相位；
+        若允许极点不在原点的 IIR，则此说法不成立。
+\end{itemize}
+
+\ans{答案：A（唯一错误的叙述）}
+
+\section*{二、计算题（共 22 分）}
+
+\subsection*{6.\quad $x[n]=\{1,2,3,4,4,3,2,1\}$ 的 $X[0]$、$X[4]$（4 分）}
+
+用两条基本关系：
+
+$$
+X[0]=\sum_{n=0}^{N-1}x[n],\qquad
+X\!\left[\frac N2\right]=\sum_{n=0}^{N-1}(-1)^{n}x[n]\quad(N=8)
+$$
+
+$$
+X[0]=1+2+3+4+4+3+2+1=\ans{20}
+$$
+
+$$
+X[4]=1-2+3-4+4-3+2-1=\ans{0}
+$$
+
+\noindent
+说明：$X[0]$ 是序列的代数和（直流分量），$X[N/2]$ 是“奇偶交替加权和”；
+本题序列前后对称，正负相消得 $0$，说明它在 $\omega=\pi$ 处无分量。
+
+\subsection*{7.\quad $h[n]=\delta[n]+0.2(0.8)^{n-1}u[n-1]$（9 分）}
+
+\textbf{(a) 传输函数}
+
+$$
+H(z)=1+0.2\,z^{-1}\sum_{n=0}^{\infty}(0.8z^{-1})^{n}
+=1+\frac{0.2z^{-1}}{1-0.8z^{-1}}
+=\frac{1-0.8z^{-1}+0.2z^{-1}}{1-0.8z^{-1}}
+$$
+
+$$
+\boxed{H(z)=\frac{1-0.6z^{-1}}{1-0.8z^{-1}}},\qquad \text{ROC}:\ |z|>0.8
+$$
+
+极点 $z=0.8$（在单位圆内），零点 $z=0.6$；因果 + 极点在内 $\Rightarrow$ 稳定。
+
+\textbf{(b) 频率响应}
+
+$$
+H(e^{j\omega})=\frac{1-0.6e^{-j\omega}}{1-0.8e^{-j\omega}}
+$$
+
+$$
+\left|H(e^{j\omega})\right|=\sqrt{\frac{1.36-1.2\cos\omega}{1.64-1.6\cos\omega}},
+\qquad
+\varphi(\omega)=-\arctan\frac{0.6\sin\omega}{1-0.6\cos\omega}
++\arctan\frac{0.8\sin\omega}{1-0.8\cos\omega}
+$$
+
+关键点：$\omega=0$ 时 $|H|=\sqrt{0.16/0.04}=2$；$\omega=\pi$ 时 $|H|=1.6/1.8=0.889$。
+低通特性（低频增益 $2$，高频衰减）。
+
+\textbf{(c) 差分方程}
+
+由 $Y(z)\left(1-0.8z^{-1}\right)=X(z)\left(1-0.6z^{-1}\right)$：
+
+$$
+\boxed{y[n]=0.8\,y[n-1]+x[n]-0.6\,x[n-1]}
+$$
+
+\subsection*{8.\quad $x=\{1,2,1\}$，$h=\{1,1,1,1\}$（9 分）}
+
+\textbf{(a) 线性卷积（列表法）}
+
+\noindent
+\begin{tabular}{@{}c|cccccc@{}}
+\toprule
+$n$ & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+$x[0]h[n]$ & 1 & 1 & 1 & 1 & 0 & 0\\
+$x[1]h[n-1]$ & 0 & 2 & 2 & 2 & 2 & 0\\
+$x[2]h[n-2]$ & 0 & 0 & 1 & 1 & 1 & 1\\
+\midrule
+$y[n]$ & 1 & 3 & 4 & 4 & 3 & 1\\
+\bottomrule
+\end{tabular}
+
+$$
+\boxed{y[n]=\{1,\ 3,\ 4,\ 4,\ 3,\ 1\}},\qquad \text{长度 }3+4-1=6
+$$
+
+\textbf{(b) 4 点圆周卷积}
+
+$$
+y_c[n]=\sum_{r}y[n+4r]:\quad
+\{y[0]+y[4],\ y[1]+y[5],\ y[2],\ y[3]\}=\{1+3,\ 3+1,\ 4,\ 4\}
+$$
+
+$$
+\boxed{y_c[n]=\{4,\ 4,\ 4,\ 4\}}
+$$
+
+\noindent
+$N=4<L+M-1=6$，线性卷积第 5、6 个值被卷回叠加，产生时域混叠。
+
+\textbf{(c) 基 2-FFT 最少点数}
+
+$$
+N\ge L+M-1=6\ \Rightarrow\ N=8=2^{3}
+$$
+
+\noindent
+理由：只有圆周卷积长度不小于线性卷积长度时，二者才相等；而基 2-FFT 要求 $N$ 为 $2$ 的整数次幂，
+$6$ 向上取最近的 $2^{m}$ 即 $8$。用 $4$ 点会得到 (b) 中那种混叠结果，用 $8$ 点补零后
+$X[k]H[k]$ 的 IFFT 才是正确的线性卷积。
+
+\section*{三、作图题（共 26 分）}
+
+\subsection*{9.\quad $h[n]=\delta[n]+\delta[n-3]$（15 分）}
+
+\textbf{(a) 零极点图}
+
+$$
+H(z)=1+z^{-3}=\frac{z^{3}+1}{z^{3}}=\frac{(z+1)\left(z-e^{j\pi/3}\right)\left(z-e^{-j\pi/3}\right)}{z^{3}}
+$$
+
+零点：$z=-1,\ e^{\pm j\pi/3}$（三个都在单位圆上）；极点：$z=0$ 三阶。
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\scriptsize,scale=1.0]
+\draw[->] (-1.9,0) -- (1.9,0) node[right] {实部};
+\draw[->] (0,-1.6) -- (0,1.6) node[above] {虚部};
+\draw[gray] (0,0) circle (1.25);
+\foreach \a in {60,180,300}{
+  \draw[thick] (\a:1.25) circle (0.07);
+}
+\draw[thick] (-0.11,-0.11) -- (0.11,0.11);
+\draw[thick] (-0.11,0.11) -- (0.11,-0.11);
+\node[below left] at (0,0) {};
+\node[anchor=north west] at (0.10,-0.28) {$z=0$（三阶极点）};
+\node[above right] at (60:1.25) {$e^{j\pi/3}$};
+\node[below right] at (-60:1.25) {$e^{-j\pi/3}$};
+\node[left] at (-1.35,0) {$-1$};
+\draw (-1.05,-0.06) -- (-1.05,0.06);
+\draw (1.05,-0.06) -- (1.05,0.06);
+\node[below] at (1.05,-0.06) {$1$};
+\end{tikzpicture}
+\end{center}
+
+\noindent
+（$\circ$ 为零点，$\times$ 为极点；三阶极点重合在原点。）
+
+\textbf{(b) 幅度—频率响应}
+
+$$
+\left|H(e^{j\omega})\right|=\left|1+e^{-j3\omega}\right|=2\left|\cos\frac{3\omega}{2}\right|
+$$
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\scriptsize,scale=1.0]
+\draw[->] (0,0) -- (7.2,0) node[right] {$\omega$};
+\draw[->] (0,0) -- (0,2.6) node[above] {$|H|$};
+\draw[domain=0:180,samples=400,thick,blue!60!black]
+  plot ({0.039*\x},{2*abs(cos(1.5*\x))});
+\foreach \x/\l in {0/0, 2.34/{\pi/3}, 4.68/{2\pi/3}, 7.02/{\pi}}{
+  \draw (\x,0.06) -- (\x,-0.06) node[below] {$\l$};
+}
+\draw[dashed,gray] (4.68,0) -- (4.68,2);
+\node[above] at (0,2) {$2$};
+\draw (0.06,2) -- (-0.06,2);
+\end{tikzpicture}
+\end{center}
+
+\noindent
+$[0,\pi]$ 内：$\omega=0$ 处 $|H|=2$，$\omega=\pi/3$ 处为零，$\omega=2\pi/3$ 处回到 $2$，$\omega=\pi$ 处为零。
+周期为 $2\pi/3$，呈\textbf{梳状}（comb）特性。
+
+\textbf{(c) 相位—频率响应}
+
+$$
+H(e^{j\omega})=2\cos\frac{3\omega}{2}\cdot e^{-j3\omega/2}
+=\left|H\right|e^{j\left(-3\omega/2+\beta\right)},\qquad
+\beta=\begin{cases}0,&\cos\frac{3\omega}{2}>0\\[2pt]\pi,&\cos\frac{3\omega}{2}<0\end{cases}
+$$
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\scriptsize,scale=1.0]
+\draw[->] (0,0) -- (7.2,0) node[right] {$\omega$};
+\draw[->] (0,-2.0) -- (0,2.0) node[above] {$\varphi$};
+\draw[domain=0:59.9,samples=60,thick,blue!60!black] plot ({0.039*\x},{-0.02618*\x});
+\draw[domain=60.1:180,samples=120,thick,blue!60!black] plot ({0.039*\x},{-0.02618*\x+3.1416});
+\draw[dashed,gray] (2.34,-1.9) -- (2.34,1.7);
+\foreach \x/\l in {2.34/{\pi/3}, 7.02/{\pi}}{
+  \draw (\x,0.06) -- (\x,-0.06) node[below] {$\l$};
+}
+\draw (0.06,1.5708) -- (-0.06,1.5708) node[left] {$\pi/2$};
+\draw (0.06,-1.5708) -- (-0.06,-1.5708) node[left] {$-\pi/2$};
+\draw (2.34,-1.5708) circle (0.05);
+\draw (2.34,1.5708) circle (0.05);
+\end{tikzpicture}
+\end{center}
+
+\noindent
+相位是 $\omega$ 的线性函数（$\tau_g=1.5$ 个采样），在零点处（$\omega=\pi/3,\pi$）跳变 $\pi$，
+属\textbf{广义线性相位}。
+
+\textbf{(d) $x_1[n]=2\delta[n]+2\delta[n-2]+4\delta[n-3]$ 的输出}
+
+$$
+y_1[n]=2h[n]+2h[n-2]+4h[n-3]
+$$
+
+$$
+=2\delta[n]+2\delta[n-2]+(2+4)\delta[n-3]+2\delta[n-5]+4\delta[n-6]
+$$
+
+$$
+\boxed{y_1[n]=2\delta[n]+2\delta[n-2]+6\delta[n-3]+2\delta[n-5]+4\delta[n-6]}
+$$
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\scriptsize,scale=1.0]
+\draw[->] (0,0) -- (7,0) node[right] {$n$};
+\draw[->] (0,0) -- (0,2.4) node[above] {$y_1[n]$};
+\foreach \n in {0,1,2,3,4,5,6}{
+  \draw (\n+0.6,0.04) -- (\n+0.6,-0.04) node[below] {\n};
+}
+\draw[very thick,blue!60!black] (0.6,0) -- (0.6,1.0);
+\node[above] at (0.6,1.0) {$2$};
+\draw[very thick,blue!60!black] (2.6,0) -- (2.6,1.0);
+\node[above] at (2.6,1.0) {$2$};
+\draw[very thick,blue!60!black] (3.6,0) -- (3.6,2.0);
+\node[above] at (3.6,2.0) {$6$};
+\draw[very thick,blue!60!black] (5.6,0) -- (5.6,1.0);
+\node[above] at (5.6,1.0) {$2$};
+\draw[very thick,blue!60!black] (6.6,0) -- (6.6,1.4);
+\node[above] at (6.6,1.4) {$4$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{(e) $x_2[n]=\sin\left(\frac{\pi}{3}n\right)$ 的稳态响应}
+
+$$
+H(e^{j\pi/3})=1+e^{-j\pi}=1-1=0
+$$
+
+\noindent
+输入频率 $\omega_0=\pi/3$ 恰好是该系统的一个\textbf{零点}（$\omega=\pi/3$ 处 $|H|=0$），
+
+$$
+\boxed{y_2[n]=0\quad(\text{输入被完全抑制})}
+$$
+
+\noindent
+一般结论：稳态响应 $y_{ss}=|H(e^{j\omega_0})|\sin\left(\omega_0n+\varphi(\omega_0)\right)$，
+当 $|H|=0$ 时幅值为零，只剩暂态衰减掉。
+
+\subsection*{10.\quad $H(z)=\dfrac{1+2z^{-1}+z^{-2}}{1-1.2z^{-1}+0.35z^{-2}}$（11 分）}
+
+系数：$b_0=1,\ b_1=2,\ b_2=1$；$a_1=-1.2,\ a_2=0.35$（图上反馈写 $-a_1=+1.2$、$-a_2=-0.35$）。
+
+\textbf{(a) 直接 \RII\ 型结构}
+
+$$
+w[n]=x[n]+1.2w[n-1]-0.35w[n-2],\qquad y[n]=w[n]+2w[n-1]+w[n-2]
+$$
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\scriptsize,scale=1.25,transform shape,
+  mb/.style={circle,draw,minimum size=0.74cm,inner sep=0pt,font=\scriptsize}]
+\node[draw,circle,inner sep=1pt] (SX) at (1.00,2.60) {$+$};
+\node[left] at (-0.05,2.60) {$x[n]$};
+\draw[->] (0.0,2.60) -- (0.80,2.60);
+\draw[->] (SX) -- (1.80,2.60);
+\node[circle,fill,inner sep=1.1pt] (W0) at (2.00,2.60) {};
+\node[anchor=south east,font=\scriptsize] at (1.92,2.70) {$w[n]$};
+\node[delay] (D1) at (2.90,2.60) {$z^{-1}$};
+\draw[->] (3.21,2.60) -- (3.80,2.60);
+\node[circle,fill,inner sep=1.1pt] (W1) at (4.00,2.60) {};
+\node[anchor=south east,font=\scriptsize] at (3.92,2.70) {$w[n-1]$};
+\node[delay] (D2) at (4.90,2.60) {$z^{-1}$};
+\draw[->] (5.21,2.60) -- (5.80,2.60);
+\node[circle,fill,inner sep=1.1pt] (W2) at (6.00,2.60) {};
+\node[anchor=south east,font=\scriptsize] at (5.92,2.70) {$w[n-2]$};
+% 反馈
+\draw (4.00,2.82) -- (4.00,3.85) -- (1.00,3.85);
+\node[mb] at (4.00,3.25) {$1.2$};
+\draw (6.00,2.82) -- (6.00,4.55) -- (1.00,4.55) -- (1.00,3.87);
+\node[mb] at (6.00,3.45) {$-0.35$};
+\draw[->] (1.00,3.83) -- (1.00,2.82);
+\node[circle,fill,inner sep=1.1pt] at (1.00,3.85) {};
+% 前馈
+\draw[->] (2.00,2.38) -- (2.00,1.28);
+\node[mb] at (2.00,1.85) {$1$};
+\draw[->] (4.00,2.38) -- (4.00,1.28);
+\node[mb] at (4.00,1.85) {$2$};
+\draw[->] (6.00,2.38) -- (6.00,1.28);
+\node[mb] at (6.00,1.85) {$1$};
+% 输出母线
+\draw[thick] (1.65,1.15) -- (6.35,1.15);
+\node[left,font=\scriptsize] at (1.65,1.15) {$\Sigma$};
+\draw[->] (6.35,1.15) -- (7.35,1.15) node[right] {$y[n]$};
+\end{tikzpicture}
+\end{center}
+
+\noindent
+延时器 $2$ 个、乘法器 $5$ 个、加法器 $4$ 个（输入侧三输入、输出侧三输入）。
+
+\textbf{(b) 级联型结构}
+
+分母求根：$z^{2}-1.2z+0.35=0\Rightarrow z=\dfrac{1.2\pm\sqrt{1.44-1.40}}{2}=\dfrac{1.2\pm0.2}{2}=0.7,\ 0.5$。
+
+分子是完全平方：$1+2z^{-1}+z^{-2}=\left(1+z^{-1}\right)^{2}$。故
+
+$$
+\boxed{H(z)=\frac{1+z^{-1}}{1-0.7z^{-1}}\cdot\frac{1+z^{-1}}{1-0.5z^{-1}}}
+$$
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\tiny,scale=1.45,transform shape]
+% ============ 第 1 节 ============
+\node[left,font=\scriptsize] at (-0.80,2.40) {$x[n]$};
+\draw[->] (-0.75,2.40) -- (-0.17,2.40);
+\draw (0,2.40) circle (0.16); \node at (0,2.40) {$+$};
+\draw (0.16,2.40) -- (0.96,2.40);
+\fill (1.02,2.40) circle (0.045);
+\draw (1.02,2.40) -- (1.66,2.40);
+\draw (1.66,2.18) rectangle (2.30,2.62);
+\node[font=\tiny] at (1.98,2.40) {$z^{-1}$};
+\draw[->] (2.30,2.40) -- (2.96,2.40);
+\fill (3.02,2.40) circle (0.045);
+% 反馈
+\draw (3.02,2.44) -- (3.02,3.30) -- (0,3.30) -- (0,2.62);
+\draw[->] (0,2.80) -- (0,2.58);
+\node[fill=white,draw,circle,minimum size=0.50cm,inner sep=0pt] at (1.55,3.30) {$0.7$};
+% 前馈
+\draw[->] (1.02,2.36) -- (1.02,1.08);
+\node[fill=white,draw,circle,minimum size=0.50cm,inner sep=0pt] at (1.02,1.72) {$1$};
+\draw[->] (3.02,2.36) -- (3.02,1.08);
+\node[fill=white,draw,circle,minimum size=0.50cm,inner sep=0pt] at (3.02,1.72) {$1$};
+% 输出母线
+\draw[thick] (0.55,1.00) -- (3.50,1.00);
+\node[left,font=\tiny] at (0.55,1.00) {$\Sigma$};
+\node[font=\tiny,anchor=south] at (1.02,2.50) {$w_1[n]$};
+\node[fill=white,inner sep=1pt,font=\tiny,anchor=south] at (3.02,2.50) {$w_1[n{-}1]$};
+\node[font=\tiny] at (1.55,0.55) {第 1 节\quad $p=0.7$};
+% 级间连线
+\draw[->] (3.50,1.00) -- (4.28,1.00) -- (4.28,2.40) -- (4.60,2.40);
+% ============ 第 2 节 ============
+\begin{scope}[xshift=4.80cm]
+\draw (0,2.40) circle (0.16); \node at (0,2.40) {$+$};
+\draw (0.16,2.40) -- (0.96,2.40);
+\fill (1.02,2.40) circle (0.045);
+\draw (1.02,2.40) -- (1.66,2.40);
+\draw (1.66,2.18) rectangle (2.30,2.62);
+\node[font=\tiny] at (1.98,2.40) {$z^{-1}$};
+\draw[->] (2.30,2.40) -- (2.96,2.40);
+\fill (3.02,2.40) circle (0.045);
+\draw (3.02,2.44) -- (3.02,3.30) -- (0,3.30) -- (0,2.62);
+\draw[->] (0,2.80) -- (0,2.58);
+\node[fill=white,draw,circle,minimum size=0.50cm,inner sep=0pt] at (1.55,3.30) {$0.5$};
+\draw[->] (1.02,2.36) -- (1.02,1.08);
+\node[fill=white,draw,circle,minimum size=0.50cm,inner sep=0pt] at (1.02,1.72) {$1$};
+\draw[->] (3.02,2.36) -- (3.02,1.08);
+\node[fill=white,draw,circle,minimum size=0.50cm,inner sep=0pt] at (3.02,1.72) {$1$};
+\draw[thick] (0.55,1.00) -- (3.50,1.00);
+\node[left,font=\tiny] at (0.55,1.00) {$\Sigma$};
+\draw[->] (3.50,1.00) -- (4.30,1.00) node[right,font=\scriptsize] {$y[n]$};
+\node[font=\tiny,anchor=south] at (1.02,2.50) {$w_2[n]$};
+\node[fill=white,inner sep=1pt,font=\tiny,anchor=south] at (3.02,2.50) {$w_2[n{-}1]$};
+\node[font=\tiny] at (1.55,0.55) {第 2 节\quad $p=0.5$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\noindent
+每节内部都是“一阶全零点 + 一阶全极点”，可各自用直接 \RII\ 型实现（各 $1$ 个延时器、$3$ 个乘法器）。
+级联型共 $2$ 个延时器、$6$ 个乘法器，参数量化灵敏度低于直接型。
+
+\section*{四、分析题（共 22 分）}
+
+\subsection*{11.\quad 由零极点分布判定系统（16 分）}
+
+判定依据（因果系统）：
+
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item \textbf{稳定}：全部极点在单位圆内；
+  \item \textbf{最小相位}：因果稳定且\textbf{全部零点也在单位圆内}；
+  \item \textbf{全通}：零点与极点关于单位圆镜像，即 $z_k=1/p_k^{*}$；
+  \item \textbf{线性相位}：极点全在原点（或仅 $z=0$），且零点按
+        $\left\{z_0,z_0^{*},1/z_0,1/z_0^{*}\right\}$ 成组。
+\end{itemize}
+
+\noindent
+各图读数与判定（坐标为从扫描图读出的近似值）：
+
+\noindent
+\begin{tabular}{@{}p{1.1cm}p{4.6cm}p{6.0cm}p{3.0cm}@{}}
+\toprule
+图 & 极点 & 零点 & 结论\\
+\midrule
+A & 仅 $z=0$（三阶） & $0.5$ 与 $2$、$0.5\pm j0.5$ 与 $1\mp j$、$\pm1$、$\pm j$ 等，成镜像组 &
+  （1）\textbf{线性相位}（兼稳定）\\
+B & $0.3\pm j0.7$、$-0.6$（全在圆内） & $-0.35\pm j0.72$、$0.8$（全在圆内） &
+  （2）\textbf{稳定}、（3）\textbf{最小相位}\\
+C & $-0.75$、$-0.95\pm j0.95$（两个在圆外） & $\pm j$、$1$（在单位圆上） &
+  不稳定，其他性质均不成立\\
+D & $-0.55\pm j0.5$、$0.8$（全在圆内） & $-1\pm j0.9$、$1.25$（即 $1/p_k^{*}$） &
+  （4）\textbf{全通}（兼稳定）\\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+\noindent
+\textbf{补充论证}：
+
+\textbf{A}：极点只在原点，故 $|z|=1$ 上无极点；零点集合对 $z\mapsto1/z^{*}$ 封闭
+（例如 $\left|0.5\right|=0.5$ 与 $2$ 互为倒数，$0.5+j0.5$ 的倒数为 $1-j$ 且与之共轭成组），
+满足线性相位零点的必要条件，故为线性相位系统（第 3 类或第 4 类）。
+
+\textbf{B}：$|0.3\pm j0.7|=\sqrt{0.09+0.49}=0.762<1$，$|-0.6|<1$，极点全在圆内 $\Rightarrow$ 稳定；
+$|-0.35\pm j0.72|=\sqrt{0.1225+0.5184}=0.801<1$，$|0.8|<1$，零点也全在圆内 $\Rightarrow$ 最小相位。
+（全通要求零点在圆外，故 B 不是全通；零点不成镜像组，故 B 也非线性相位。）
+
+\textbf{C}：$|-0.95\pm j0.95|=\sqrt{0.9025+0.9025}=1.344>1$，有两个极点在单位圆外。
+因果系统的 ROC 为最外极点圆外（$|z|>1.344$），不含单位圆 $\Rightarrow$ \textbf{不稳定}，
+因此也不可能是最小相位系统（最小相位要求先稳定）。
+
+\textbf{D}：验证全通关系
+$$
+p_1=-0.55+j0.5\ \Rightarrow\ \frac{1}{p_1^{*}}
+=\frac{1}{-0.55-j0.5}
+=\frac{-0.55+j0.5}{0.5525}=-0.995+j0.905\approx -1+j0.9\ \checkmark
+$$
+$$
+p_3=0.8\ \Rightarrow\ \frac{1}{p_3^{*}}=\frac{1}{0.8}=1.25\ \checkmark
+$$
+零点恰为极点关于单位圆的镜像，且 $|H(e^{j\omega})|$ 恒定，故为\textbf{全通系统}；
+极点全在圆内，同时\textbf{稳定}。
+
+\ans{答案：（1）A；（2）B、D（A 也稳定）；（3）B；（4）D}
+
+\subsection*{12.\quad Chirp 信号（6 分）}
+
+\textbf{(a) 瞬时频率}
+
+$$
+x[n]=\sin\left(\omega_0n+\frac12\lambda n^2\right)
+$$
+
+相位 $\theta(n)=\omega_0n+\frac12\lambda n^2$，瞬时（数字）角频率
+
+$$
+\boxed{\omega(n)=\frac{d\theta}{dn}=\omega_0+\lambda n}
+$$
+
+对应的归一化频率（周期/样本）为 $f(n)=\dfrac{\omega(n)}{2\pi}=\dfrac{\omega_0}{2\pi}+\dfrac{\lambda}{2\pi}n$。
+
+由时频分布图（图 2）上标注的两个点
+
+$$
+(200,\ 0.05),\qquad (700,\ 0.125)
+$$
+
+得斜率与截距：
+
+$$
+\frac{\lambda}{2\pi}=\frac{0.125-0.05}{700-200}=\frac{0.075}{500}=1.5\times10^{-4}
+$$
+
+$$
+\frac{\omega_0}{2\pi}=0.05-200\times1.5\times10^{-4}=0.05-0.03=0.02
+$$
+
+$$
+\boxed{\omega_0=2\pi\times0.02=0.04\pi\approx0.1257\ \text{rad/样本}},\qquad
+\boxed{\lambda=2\pi\times1.5\times10^{-4}=3\pi\times10^{-4}\approx9.42\times10^{-4}\ \text{rad/样本}^2}
+$$
+
+\noindent
+校核：$n=0$ 时 $f=0.02$；$n=1000$ 时 $f=0.02+0.15=0.17$，与图中直线从近 $0.02$ 升到近 $0.17$ 一致。
+
+\textbf{(b) 1000 点 FFT 的幅度谱}
+
+$$
+\Delta f=\frac1N=\frac1{1000}\ \text{周期/样本},\qquad
+k\ \leftrightarrow\ f=\frac{k}{1000}\ \leftrightarrow\ \omega=\frac{2\pi k}{1000}
+$$
+
+主要频率分量的范围：$f$ 从 $0.02$ 到 $0.17$，对应
+
+$$
+\boxed{k=20\ \sim\ 170},\qquad
+\boxed{\omega=0.04\pi\ \sim\ 0.34\pi}
+$$
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\scriptsize,scale=1.0]
+\draw[->] (0,0) -- (7.6,0) node[right] {$k$};
+\draw[->] (0,0) -- (0,2.4) node[above] {$|X[k]|$};
+\draw[thick,blue!60!black] (0.55,0) -- (0.55,0.05) -- (1.35,1.05) -- (1.45,1.15)
+  -- (4.75,1.15) -- (4.85,1.05) -- (5.6,0.05) -- (5.6,0);
+\draw[dashed,gray] (1.35,0) -- (1.35,1.05);
+\draw[dashed,gray] (4.75,0) -- (4.75,1.05);
+\draw (1.35,0.05) -- (1.35,-0.05) node[below] {$20$};
+\draw (4.75,0.05) -- (4.75,-0.05) node[below] {$170$};
+\draw (0.55,0.05) -- (0.55,-0.05) node[below] {$0$};
+\node[below] at (1.35,-0.50) {$\omega=0.04\pi$};
+\node[below] at (4.75,-0.50) {$\omega=0.34\pi$};
+\node[above] at (3.0,1.15) {近似平顶（各频率驻留时间相等）};
+\end{tikzpicture}
+\end{center}
+
+\noindent
+说明：Chirp 是扫频信号，每个频率驻留时间几乎相同，故幅度谱呈\textbf{宽平顶}，
+而不是单根谱线；FFT 只能给出“整个观测窗口内的平均谱”，这也正是题目所说的局限性。
+两端各有一小段斜坡，是因为起始/结束瞬间能量分配不完整。
+
+\section*{五、综合应用题（共 15 分）}
+
+\subsection*{13.\quad 数字“调音师”}
+
+\textbf{(a) 完整信号处理系统框图}
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\scriptsize,scale=0.95,transform shape]
+\node[blk,minimum width=1.3cm] (in) at (0,0) {模拟\\输入};
+\node[blk,minimum width=1.6cm] (aa) at (2.3,0) {抗混叠\\低通};
+\node[blk,minimum width=1.1cm] (ad) at (4.45,0) {A/D\\44.1 kHz};
+\node[blk,minimum width=2.3cm] (dsp) at (7.0,0) {DSP 处理\\（频谱分析\\背景音乐消除）};
+\node[blk,minimum width=1.1cm] (da) at (9.55,0) {D/A};
+\node[blk,minimum width=1.6cm] (rr) at (11.85,0) {重建\\低通};
+\node[blk,minimum width=1.3cm] (out) at (14.15,0) {模拟\\输出};
+\draw[->] (in) -- (aa);
+\draw[->] (aa) -- (ad);
+\draw[->] (ad) -- (dsp);
+\draw[->] (dsp) -- (da);
+\draw[->] (da) -- (rr);
+\draw[->] (rr) -- (out);
+\node[font=\tiny] at (2.3,-0.75) {$f_c\le f_s/2=22.05$ kHz};
+\node[font=\tiny] at (11.85,-0.75) {$f_c=f_s/2$};
+\end{tikzpicture}
+\end{center}
+
+\noindent
+要点：抗混叠低通必须在 A/D \textbf{之前}（模拟域），重建低通在 D/A 之后；
+DSP 内部同时完成 FFT 频谱分析与低通滤波（人声增强）。
+
+\textbf{(b) DFT 最小长度}
+
+$$
+\Delta f=\frac{f_s}{N}\le10\ \text{Hz}
+\ \Rightarrow\ N\ge\frac{44100}{10}=4410
+$$
+
+$$
+\boxed{N_{\min}=4410}
+$$
+
+\noindent
+若要求用基 2-FFT 实现，则取 $N=2^{13}=8192$，此时 $\Delta f=44100/8192=5.38$ Hz，更细但仍满足要求。
+注意：补零只能加密频率采样点（插值），真正决定分辨率的仍是数据时长 $T_0=1/\Delta f$。
+
+\textbf{(c) 巴特沃斯低通设计}
+
+指标：$f_p=3.4$ kHz，$\alpha_p=3$ \db；$f_{st}=10$ kHz，$\alpha_s=20$ \db；$f_s=44.1$ kHz。
+
+\emph{第一步：预畸变}（按题给 $\Omega=\tan(\omega/2)$）
+
+$$
+\omega_p=\frac{2\pi\times3400}{44100}=0.4845\ \text{rad},\qquad
+\omega_s=\frac{2\pi\times10000}{44100}=1.4247\ \text{rad}
+$$
+
+$$
+\Omega_p=\tan\frac{\omega_p}{2}=\tan0.2423=0.2470,\qquad
+\Omega_s=\tan\frac{\omega_s}{2}=\tan0.7124=0.8637
+$$
+
+\emph{第二步：阶数}
+
+$$
+N\ge\frac{\lg\left(\sqrt{10^{0.1\alpha_s}-1}\middle/\sqrt{10^{0.1\alpha_p}-1}\right)}{\lg\left(\Omega_s/\Omega_p\right)}
+=\frac{\lg\left(9.9499/0.9976\right)}{\lg\left(0.8637/0.2470\right)}
+=\frac{0.9989}{0.5437}=1.84
+$$
+
+$$
+\boxed{N=2}
+$$
+
+\emph{第三步：$\Omega_c$ 允许区间}
+
+$$
+\frac{\Omega_p}{\left(10^{0.1\alpha_p}-1\right)^{1/4}}\le\Omega_c\le
+\frac{\Omega_s}{\left(10^{0.1\alpha_s}-1\right)^{1/4}}
+\ \Longrightarrow\
+\frac{0.2470}{0.99526^{1/4}}\le\Omega_c\le\frac{0.8637}{99^{1/4}}
+$$
+
+$$
+0.2473\le\Omega_c\le0.2738
+$$
+
+取 $\Omega_c=0.26$。
+
+\emph{第四步：模拟原型}
+
+$$
+\boxed{H_a(s)=\frac{\Omega_c^{2}}{s^{2}+\sqrt2\,\Omega_cs+\Omega_c^{2}}
+=\frac{0.0676}{s^{2}+0.3677s+0.0676}}
+$$
+
+\emph{第五步：双线性变换到数字域}
+
+$$
+s=\frac{1-z^{-1}}{1+z^{-1}}\quad(\text{题给 } \Omega=\tan(\omega/2)\ \text{对应 } 2/T=1)
+$$
+
+分子分母同乘 $(1+z^{-1})^{2}$：
+
+$$
+H(z)=\frac{0.0676\left(1+z^{-1}\right)^{2}}
+{\left(1-z^{-1}\right)^{2}+0.3677\left(1-z^{-2}\right)+0.0676\left(1+z^{-1}\right)^{2}}
+$$
+
+分母展开：常数项 $1+0.3677+0.0676=1.4353$；$z^{-1}$ 项 $-2+0.1352=-1.8648$；
+$z^{-2}$ 项 $1-0.3677+0.0676=0.6999$。归一化后：
+
+$$
+\boxed{H(z)=\frac{0.0471\left(1+2z^{-1}+z^{-2}\right)}
+{1-1.2992z^{-1}+0.4876z^{-2}}}
+$$
+
+\emph{验算}
+
+$$
+\alpha(3.4\,\text{k})=10\lg\left[1+\left(\frac{0.2470}{0.26}\right)^{4}\right]=2.59\ \text{\db}\le3\ \text{\db}\ \checkmark
+$$
+
+$$
+\alpha(10\,\text{k})=10\lg\left[1+\left(\frac{0.8637}{0.26}\right)^{4}\right]=20.9\ \text{\db}\ge20\ \text{\db}\ \checkmark
+$$
+
+\noindent
+极点：$z^{2}-1.2992z+0.4876=0\Rightarrow z=0.6496\pm j0.2562$，$|z|=0.6985<1$，系统稳定；
+零点 $z=-1$（二重），故 $\omega=\pi$ 处增益为零。
+
+\vspace{0.5em}
+\noindent\rule{\textwidth}{0.4pt}
+
+\noindent\small
+\textbf{阅卷提示（易错点）}：
+(1) 第 1 题 (C) 的“没有极点”忽略了 $z=0$ 的重极点；
+(2) 第 2 题只写正频段会漏掉 A；
+(3) 第 5 题 $1+2z^{-1}-z^{-2}$ 末项符号是陷阱，$+$ 号才是线性相位；
+(4) 第 9(e) 题 $\pi/3$ 恰好是零点，答案为零而非某个正弦；
+(5) 第 13(c) 题预畸变必须在模拟域做，且 $N$ 要向上取整。
+
+\end{document}

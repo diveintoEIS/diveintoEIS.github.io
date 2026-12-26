@@ -1,0 +1,2569 @@
+\documentclass[10pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usetikzlibrary{arrows.meta}
+\setlist{nosep,leftmargin=1.6em}
+
+\newcommand{\db}{\ensuremath{\mathrm{dB}}}
+\newcommand{\RI}{\uppercase\expandafter{\romannumeral1}}
+\newcommand{\RII}{\uppercase\expandafter{\romannumeral2}}
+
+\title{\textbf{DSP 强化习题集（往年真题精练）}\\[3pt]
+\large 题干全部取自 2020---2025 往年卷，逐题标注出处，仅对小问做扩充}
+\author{}
+\date{}
+\setlength{\parskip}{2pt}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\section*{使用说明}
+
+本册共 21 题，\textbf{每一题的题干都来自往年卷原题}（2020、2023、2024、2025 期末、2025 期中、未标注年份期中），
+标题右侧标注了出处，题内小问凡是原卷没有、由本册补充的，均用 \textbf{[扩充]} 标出。
+扩充只做两件事：把原题里含糊的“给指标”补成具体数值，或把原题的一个考点延伸成可算的小问，不另立新考点。
+
+题 1—12 覆盖抽样、$z$ 变换、零极点、窗函数、结构等主干；题 13—21 是补齐考点清单缺口的补充题
+（卷积列表法、系统四特性、FFT 流图、求 $X(z)$、双线性设计、巴特沃斯、对称结构、DCT、综合链路）。
+其中题 20（DCT）真题中未直接出现，属教材内容，已在该题标题注明。
+
+每道题后附【答案】链接，答案末有【题目】链接可跳回。
+
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+题号 & 考点 & 出处 & 扩充内容\\
+\midrule
+1 & 抽样、混叠、抗混叠滤波 & 2025 期中 10 & 降采样率的后果\\
+2 & 低通/带通抽样条件、反推 $f_s$ & 2020-3、2024-2 & 四个选项逐一排除\\
+3 & 用 DFT 算 IDFT 与实现框图 & 2020-13 & 给数值算 $x[n]$\\
+4 & ROC、因果、稳定（含非因果稳定） & 2024-7、2023-11 & 三种 ROC 的 $h[n]$\\
+5 & 零极点、幅频类型、稳态响应 & 2020-14 & 增益归一化\\
+6 & 稳态响应与终值定理 & 2025 期中 12 & 终值定理失效判定\\
+7 & 同幅度系统、最小相位、全通分解 & 2023-10、2025-11 & $H=G\,A\,H_{min}$ 分解\\
+8 & 线性相位 FIR 的零点补全 & 2024-9 & 第三/四类判别\\
+9 & 窗函数法设计低通 & 2020-15 & 补具体指标与验算\\
+10 & 频率取样法 & 2024-6 & 周期化与因果化\\
+11 & FIR 陷波原型与级联 & 期中（未标年）11 & 加极点锐化（IIR）\\
+12 & 同一系统五种框图 & 2025-10 & 五种结构与运算量对比\\
+\midrule
+13 & 线性卷积、圆周卷积、列表法 & 2025-8、2023-4 & FFT 点数与 DFT 验证\\
+14 & 线性/时不变/因果/稳定四判据 & 2024-1、2025 期中 6 & 三种判据分工\\
+15 & FFT 蝶形流图与运算量 & 2020-12、2025-3 & 复乘/复加统计\\
+16 & 求 $z$ 变换、写 ROC、部分分式 & 2024-5、2025 期中 2/3 & 三种 ROC 对应 $x[n]$\\
+17 & 双线性变换设计 IIR & 2023-12 & 频率压缩与稳定性\\
+18 & 巴特沃斯数字低通（阶数/$\Omega_c$） & 2024-8 & 边界衰减验算\\
+19 & 线性相位对称结构、有限字长 & 2024-9 延伸 & 乘法器减半\\
+20 & 谱变换（DCT） & 教材内容 & 与 DFT 的关系\\
+21 & 综合：完整数字链路 & 2025-13 & 窗法对照\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5em}
+\noindent\textbf{建议}：先独立做 40 分钟（题 4、5、6、7、8、10 为核心，必做），再看第二部分详解。
+答案里凡是能交叉验证的地方都给了验算路径，做完请自己复核一遍。
+
+\newpage
+%==================================================================
+\section*{第一部分\quad 试题}
+
+\subsection*{\hypertarget{p1}{}题 1\quad 抽样、混叠与抗混叠滤波\hfill\small 出处：2025 期中 10\quad\hyperlink{a1}{【答案】}}
+
+录音设备的采样率 $f_s=16$ kHz，有用语音频带 $300\ \text{Hz}\sim3.4$ kHz，混入 $15$ kHz 与 $40$ kHz 两个单频干扰。
+\begin{enumerate}[label=(\arabic*)]
+  \item 求 $15$ kHz、$40$ kHz 干扰采样后的折叠频率 $f_{alias}$ 与数字角频率 $\omega$（取 $[0,\pi]$）；
+  \item 解释为什么 $15$ kHz 表现为“低频啸叫”、$40$ kHz 表现为“高频失真”；
+  \item 说明 ADC 前抗混叠滤波器的作用，并给出截止频率上限；
+  \item \textbf{[扩充]} 若把采样率直接降到 $f_s=8$ kHz，$3.4$ kHz 的语音还能否无混叠？$40$ kHz 干扰此时落到哪里？
+\end{enumerate}
+
+\subsection*{\hypertarget{p2}{}题 2\quad 抽样条件与反推采样率\hfill\small 出处：2020-3、2024-2\quad\hyperlink{a2}{【答案】}}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 写出低通抽样与带通抽样的条件；\hfill（2020-3）
+  \item 判断：仅根据“信号带宽”给出的采样率，是否必然满足无混叠条件？举例说明；\hfill（2020-3）
+  \item 已知 $x_a(t)=2\cos(400\pi t)-5\sin(900\pi t)$ 以 $f_s$ 采样后，经截止 $500$ Hz 的理想低通重构，
+        输出中同时含 $200$ Hz、$400$ Hz、$450$ Hz 三个分量。从 $700$、$850$、$900$、$1050$ Hz 中确定 $f_s$，
+        并逐一排除其余三个选项。\hfill（2024-2）
+\end{enumerate}
+
+\subsection*{\hypertarget{p3}{}题 3\quad 用 DFT 模块实现 IDFT\hfill\small 出处：2020-13\quad\hyperlink{a3}{【答案】}}
+
+已知
+\[
+\mathrm{IDFT}\{X[k]\}=\frac1N\left[\mathrm{DFT}\{X^*[k]\}\right]^*
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item 证明该式；\hfill\textbf{[扩充]}
+  \item 只用 DFT 模块、共轭运算与比例乘法器，画出由 $X[k]$ 求 $x[n]$ 的实现框图；\hfill（原题）
+  \item \textbf{[扩充]} 取 $N=4$、$X[k]=\{1,\ 2j,\ 3,\ -2j\}$，用该式求 $x[n]$，并用 $X[0]$、$X[2]$ 检验。
+\end{enumerate}
+
+\subsection*{\hypertarget{p4}{}题 4\quad 收敛域、因果与稳定\hfill\small 出处：2024-7、2023-11\quad\hyperlink{a4}{【答案】}}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 已知 $H(z)=\dfrac{1+z^{-1}}{1-\frac{10}{3}z^{-1}+z^{-2}}$，求零极点、写出三种可能的 ROC；\hfill（2024-7）
+  \item 若已知系统稳定，确定 ROC 与 $h[n]$，并判断因果性；\hfill\textbf{[扩充]}
+  \item 求 $\omega=0,\ \pi/2,\ \pi$ 处的幅度，画幅频响应草图并判断滤波器类型；\hfill（2024-7）
+  \item 画出该 $H(z)$ 的直接 \RII 型结构；\hfill（2024-7）
+  \item \textbf{[扩充]} 另给稳定系统 $H_2(z)=\dfrac{4-2z^{-1}}{\left(z+\frac13\right)\left(z-\frac23\right)}$，
+        求其 $h[n]$，并说明它的 ROC 为什么只有一种选择。
+\end{enumerate}
+
+\subsection*{\hypertarget{p5}{}题 5\quad 零极点、幅频类型与稳态响应\hfill\small 出处：2020-14\quad\hyperlink{a5}{【答案】}}
+
+某离散系统的零点为 $z=\pm\dfrac{\sqrt2}{2}$，极点为 $z=\pm j\dfrac{\sqrt3}{3}$。
+\begin{enumerate}[label=(\arabic*)]
+  \item 写出含增益系数 $K$ 的系统函数 $H(z)$ 的实系数有理式；\hfill（原题）
+  \item 给出因果 ROC，判断稳定性；\hfill（原题）
+  \item 求 $\omega=0,\ \pi/2,\ \pi$ 处的幅度，画幅频响应草图，判断滤波器类型；\hfill（原题）
+  \item 写出输入 $x[n]=\sin(\omega_0n)$ 时的稳态响应通式；\hfill（原题）
+  \item \textbf{[扩充]} 求使幅频峰值归一化为 $1$ 的 $K$，并给出 $\omega_0=\pi/2$ 与 $\omega_0=0$ 时的具体输出。
+\end{enumerate}
+
+\subsection*{\hypertarget{p6}{}题 6\quad 稳态响应与终值定理\hfill\small 出处：2025 期中 12\quad\hyperlink{a6}{【答案】}}
+
+压力信号 $x[n]=100+1.5\cos\!\left(\dfrac{\pi n}{2}\right)$ 送入平滑系统 $y[n]=0.9y[n-1]+0.1x[n]$，忽略启动暂态。
+\begin{enumerate}[label=(\arabic*)]
+  \item 求 $H(z)$、$h[n]$，判断因果稳定性；\hfill（原题）
+  \item 求 $\omega=0$ 与 $\omega=\pi/2$ 处的幅度和相位（给数值）；\hfill（原题）
+  \item 求输出的平均压力与波动幅度，说明平滑作用；\hfill（原题）
+  \item \textbf{[扩充]} 有人想用终值定理直接求 $\lim\limits_{n\to\infty}y[n]$，判断是否可行并说明原因；
+        若输入改为 $x[n]=100\,u[n]$，终值定理是否可用？求出极限并与 (3) 对照。
+\end{enumerate}
+
+\subsection*{\hypertarget{p7}{}题 7\quad 同幅度系统、最小相位与全通分解\hfill\small 出处：2023-10、2025-11\quad\hyperlink{a7}{【答案】}}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 已知 $h_2[n]=\delta[n]+2\delta[n-1]+3\delta[n-2]+2\delta[n-3]+\delta[n-4]$，
+        求其零点，并说明零点在单位圆上这一事实对“最小相位”判定的影响；\hfill\textbf{[扩充]}
+  \item 求一个与 $h_2$ 具有相同幅度响应但冲激响应不同的 $H_3(z)$，并画出 $h_2$ 的直接型结构；\hfill（2023-10）
+  \item 已知 $H(z)=\dfrac{\left(1-2z^{-1}\right)\left(1-0.5z^{-1}\right)}
+        {\left(1-0.25z^{-1}\right)\left(1+0.5z^{-1}\right)}$，判断因果稳定与最小相位，
+        并分解为 $H(z)=G\cdot A(z)\cdot H_{min}(z)$（$G$ 实常数、$A$ 全通、$H_{min}$ 最小相位）；\hfill\textbf{[扩充]}
+  \item 写出与 $H$ 幅度响应完全相同的最小相位系统；\hfill\textbf{[扩充]}
+  \item 给出稳定、最小相位、全通三类系统的零极点判据（对应 2025-11 的 A---D 四系统判定题）。\hfill（2025-11）
+\end{enumerate}
+
+\subsection*{\hypertarget{p8}{}题 8\quad 线性相位 FIR 的零点补全\hfill\small 出处：2024-9\quad\hyperlink{a8}{【答案】}}
+
+实系数因果线性相位 FIR 满足
+\[
+H(z)=\left(1-4z^{-1}+8z^{-2}\right)G(z),\qquad h[n]=-h[N-n].
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item 求 $1-4z^{-1}+8z^{-2}$ 的零点，并补全线性相位所要求的全部必然零点；\hfill（原题）
+  \item 在阶数尽量低的条件下求 $G(z)$ 与 $H(z)$；\hfill（原题）
+  \item 标出反对称性所要求的单位圆零点；\hfill（原题）
+  \item \textbf{[扩充]} 判断它属于四类线性相位 FIR 中的哪一类、最少几个系数，并求群延迟；
+  \item \textbf{[扩充]} 判断稳定性，说明零点在单位圆外是否影响该结论。
+\end{enumerate}
+
+\subsection*{\hypertarget{p9}{}题 9\quad 窗函数法设计低通\hfill\small 出处：2020-15\quad\hyperlink{a9}{【答案】}}
+
+要求设计线性相位低通 FIR：$f_s=1000$ Hz，通带边 $f_p=100$ Hz，阻带边 $f_{st}=250$ Hz，
+阻带衰减不小于 $50$ \db（原卷只给“给定通、阻带边界和衰减指标”，数值为本册补全）。
+\begin{enumerate}[label=(\arabic*)]
+  \item 求过渡带 $\Delta\omega$，选窗型并说明理由；\hfill（原题步骤）
+  \item 求最小 $N$，实际取多少（留余量）；\hfill（原题步骤）
+  \item 求 $\omega_c$、$\alpha$，写出 $h[n]$ 并给出 $h[\alpha]$；\hfill（原题步骤）
+  \item 求群延迟（采样点与 ms），并核对通带、阻带指标是否真的达到；\hfill\textbf{[扩充]}
+  \item \textbf{[扩充]} 若改用矩形窗或 Blackman 窗，各需要多长？为什么最终选 Hamming。
+\end{enumerate}
+
+\subsection*{\hypertarget{p10}{}题 10\quad 频率取样法\hfill\small 出处：2024-6\quad\hyperlink{a10}{【答案】}}
+
+已知 $h[n]=\dfrac{\sin(0.65\pi n)}{\pi n}$，对 $H(e^{j\omega})$ 均匀取 $8$ 个频率样值得 $G[k]$。
+\begin{enumerate}[label=(\arabic*)]
+  \item 求 $H(e^{j\omega})$；\hfill（原题）
+  \item 求取样点 $\omega_k$ 与 $G[k]$；\hfill（原题）
+  \item 求 $g[n]$，给出前 $4$ 个数值；\hfill（原题）
+  \item 画出用 IDFT 恢复 $g[n]$ 的流程，给出 $g[n]$ 与 $h[n]$ 的关系；\hfill（原题）
+  \item \textbf{[扩充]} $g[n]$ 是否因果、是否线性相位？要变成因果线性相位 FIR 应如何修改？
+\end{enumerate}
+
+\subsection*{\hypertarget{p11}{}题 11\quad FIR 陷波原型与级联\hfill\small 出处：期中（未标年）11\quad\hyperlink{a11}{【答案】}}
+
+采样率 $8000$ Hz，需抑制 $1000$ Hz 与 $2000$ Hz 两个单频干扰。二阶陷波原型为
+\[
+h_0[n]=\delta[n]-2\cos\omega_0\,\delta[n-1]+\delta[n-2].
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item 说明该原型的零点位置与“完全抑制”的关系；\hfill\textbf{[扩充]}
+  \item 由原型设计能同时抑制两个频率的陷波系统，写出 $H(z)$、差分方程与 $h[n]$；\hfill（原题）
+  \item 判断是否线性相位；若群延迟要求小于 $0.3$ ms，核对是否满足；\hfill（原题）
+  \item 与长度 $10$ 的移动平均器比较抑制能力；\hfill（原题）
+  \item \textbf{[扩充]} 为锐化陷波，把原型改为 $H(z)=K\dfrac{1-2\cos\omega_0z^{-1}+z^{-2}}
+         {1-2r\cos\omega_0z^{-1}+r^2z^{-2}}$，取 $r=0.95$、$f_0=1000$ Hz，求 $K$、$-3$ \db 带宽，
+        并说明 $r$ 的作用。
+\end{enumerate}
+
+\subsection*{\hypertarget{p12}{}题 12\quad 同一系统的五种框图\hfill\small 出处：2025-10\quad\hyperlink{a12}{【答案】}}
+
+已知
+\[
+H(z)=\frac{1+2z^{-1}+z^{-2}}{1-1.2z^{-1}+0.35z^{-2}}
+=\frac{\left(1+z^{-1}\right)^2}{\left(1-0.5z^{-1}\right)\left(1-0.7z^{-1}\right)}
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item 写出差分方程，指出零极点并判断稳定性；\hfill\textbf{[扩充]}
+  \item 画\textbf{直接 \RI 型}框图；\hfill\textbf{[扩充]}
+  \item 画\textbf{直接 \RII 型}（典范型）框图；\hfill（原题）
+  \item 画\textbf{转置直接 \RII 型}框图；\hfill\textbf{[扩充]}
+  \item 转为\textbf{级联型}并画实现框图；\hfill（原题）
+  \item 转为\textbf{并联型}并画实现框图；\hfill\textbf{[扩充]}
+  \item 列表比较五种结构的延时器、乘法器、加法器数目，指出哪种延时最少。
+\end{enumerate}
+
+\subsection*{\hypertarget{p13}{}题 13\quad 卷积与圆周卷积（列表法）\hfill\small 出处：2025-8、2023-4\quad\hyperlink{a13}{【答案】}}
+
+已知 $x[n]=\{1,2,1\}$、$h[n]=\{1,1,1,1\}$，首项都对应 $n=0$。
+\begin{enumerate}[label=(\arabic*)]
+  \item 用\textbf{列表法}求线性卷积 $y[n]=x[n]*h[n]$；\hfill（2025-8）
+  \item 求 $4$ 点圆周卷积 $y_c[n]$，并用“时域混叠”公式解释；\hfill（2025-8）
+  \item 若用基 2 FFT 实现该线性卷积，最少需要几点？说明理由；\hfill\textbf{[扩充]}
+  \item 验证 $4$ 点圆周卷积等于两序列 $4$ 点 DFT 之积的 IDFT。\hfill\textbf{[扩充]}
+\end{enumerate}
+
+\subsection*{\hypertarget{p14}{}题 14\quad 系统的四大特性\hfill\small 出处：2024-1、2025 期中 6\quad\hyperlink{a14}{【答案】}}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item $y[n]=\sum\limits_{m=n_0}^{n}x[m]$，判定线性、时不变、因果、稳定，
+        并讨论 $n_0$ 为固定有限值与 $n_0=-\infty$ 的区别；\hfill（2024-1）
+  \item 判定下列系统：$y[n]=x^{2}[n]$、$y[n]=x[n]\sin\!\left(\frac{2\pi n}{9}+\frac{\pi}{7}\right)$、
+        $y[n]=x[-n]$、$y[n]=x[n^{2}]$；\hfill（2025 期中 6）
+  \item 归纳“定义法 / 冲激响应法 / 系统函数与零极点法”三种判据各自能判什么、不能判什么。\hfill\textbf{[扩充]}
+\end{enumerate}
+
+\subsection*{\hypertarget{p15}{}题 15\quad FFT 与蝶形流图\hfill\small 出处：2020-12、2025-3\quad\hyperlink{a15}{【答案】}}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 判断：基 2 FFT 要求长度为 $2$ 的整数次幂；FFT 与直接 DFT 的\textbf{数值结果}相同；
+        FFT 是 DTFT 的快速算法；FFT 利用了旋转因子的周期性与对称性；\hfill（2025-3、2023-6）
+  \item 画出 $4$ 点按时间抽取（DIT）FFT 的蝶形运算流图；\hfill（2020-12）
+  \item 统计 $N=2^{m}$ 时 FFT 的复乘、复加次数，并与直接 DFT 的 $N^{2}$ 对比。\hfill\textbf{[扩充]}
+\end{enumerate}
+
+\subsection*{\hypertarget{p16}{}题 16\quad 求 $z$ 变换并写收敛域\hfill\small 出处：2024-5、2025 期中 2、3\quad\hyperlink{a16}{【答案】}}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item $x[n]=r^{n}e^{-j\omega_0n}u[n]$，求 $X(z)$ 与 ROC；\hfill（2025 期中 2）
+  \item $X(z)=\dfrac{7+3.6z^{-1}}{1+0.9z^{-1}+0.18z^{-2}}$ 且 $x[n]$ 为因果序列，求 $x[n]$ 与 ROC；\hfill（2024-5）
+  \item $X(z)=\dfrac{1-0.3z^{-1}}{1-4.5z^{-1}+2z^{-2}}$，写出全部三种可能的 ROC 及对应的 $x[n]$。\hfill（2025 期中 3）
+\end{enumerate}
+
+\subsection*{\hypertarget{p17}{}题 17\quad 双线性变换设计 IIR\hfill\small 出处：2023-12\quad\hyperlink{a17}{【答案】}}
+
+模拟滤波器零点 $s=\pm j$、极点 $s=-\dfrac12,-\dfrac13$，零频处增益为 $1$。
+用双线性变换 $s=\dfrac{2}{T}\dfrac{1-z^{-1}}{1+z^{-1}}$、$T=2$ 设计数字滤波器。
+\begin{enumerate}[label=(\arabic*)]
+  \item 写出含增益的 $H_a(s)$，并由零频增益定出常数；\hfill（原题）
+  \item 求 $H(z)$ 及其零极点；\hfill（原题）
+  \item 判断滤波器类型，给出 $\omega=0,\ \pi/2,\ \pi$ 的幅度并画幅频草图；\hfill（原题）
+  \item 说明双线性变换的频率压缩关系与“稳定性一定保持”的原因。\hfill\textbf{[扩充]}
+\end{enumerate}
+
+\subsection*{\hypertarget{p18}{}题 18\quad 巴特沃斯数字低通\hfill\small 出处：2024-8\quad\hyperlink{a18}{【答案】}}
+
+表面肌电信号有效频带 $0\sim500$ Hz，$f_s=1500$ Hz，通带最大衰减 $1$ \db，
+$700$ Hz 以上最小衰减 $30$ \db，用双线性变换设计。
+\begin{enumerate}[label=(\arabic*)]
+  \item 预畸变求 $\Omega_p$、$\Omega_s$；\hfill（原题）
+  \item 求最小阶数 $n$ 与 $\Omega_c$ 的允许区间；\hfill（原题）
+  \item 写出 $H_a(s)$，取 $\Omega_c=4.5$ 求 $H(z)$；\hfill（原题）
+  \item 验算 $500$ Hz 与 $700$ Hz 处的实际衰减；\hfill\textbf{[扩充]}
+  \item 说明本题为什么不能用脉冲响应不变法。\hfill\textbf{[扩充]}
+\end{enumerate}
+
+\subsection*{\hypertarget{p19}{}题 19\quad 线性相位 FIR 的对称结构与有限字长\hfill\small 出处：2024-9 延伸\quad\hyperlink{a19}{【答案】}}
+
+取题 8 的结果 $h[n]=\left\{1,\ -5.5,\ 14.625,\ -14.625,\ 5.5,\ -1\right\}$。
+\begin{enumerate}[label=(\arabic*)]
+  \item 利用 $h[n]=-h[N-n]$ 写出\textbf{乘法器减半}的实现式，并画结构框图；\hfill\textbf{[扩充]}
+  \item 数出乘法器数目，与原直接型对比；\hfill\textbf{[扩充]}
+  \item 说明有限字长效应的四个来源（输入量化、系数量化、运算舍入、溢出）及抑制手段；\hfill\textbf{[扩充]}
+  \item 解释为什么转置型、级联型、并联型对系数量化不敏感，直接型最敏感。\hfill\textbf{[扩充]}
+\end{enumerate}
+
+\subsection*{\hypertarget{p20}{}题 20\quad 谱变换（DCT）\hfill\small 出处：教材内容（真题未直接出现）\quad\hyperlink{a20}{【答案】}}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 写出 $N=4$ 的正交 DCT-II 定义式；
+  \item 求 $x[n]=\{1,2,3,4\}$ 的 $4$ 点 DCT，并说明能量集中现象；
+  \item 说明 DCT 与 DFT 的关系（$2N$ 点偶延拓）；
+  \item 解释音频、图像压缩为什么用 DCT 而不用 DFT。
+\end{enumerate}
+
+\subsection*{\hypertarget{p21}{}题 21\quad 综合题：调音台的完整数字链路\hfill\small 出处：2025-13\quad\hyperlink{a21}{【答案】}}
+
+数字调音台以 $f_s=44.1$ kHz 采样。
+\begin{enumerate}[label=(\arabic*)]
+  \item 画出输入、输出均为模拟信号的完整数字处理系统框图；\hfill（原题）
+  \item 相邻音高间隔 $10$ Hz 时，求所需 DFT 点数与最小基 2 FFT 点数；\hfill（原题）
+  \item 设计巴特沃斯低通：通带 $0\sim3.4$ kHz、最大衰减 $3$ \db，$10$ kHz 以上最小衰减 $20$ \db，
+        求最小阶数、模拟原型与双线性数字变换式；\hfill（原题）
+  \item 若改用窗函数法实现同一指标，指出应查哪两个参数、过渡带如何取。\hfill\textbf{[扩充]}
+\end{enumerate}
+
+\newpage
+%==================================================================
+\section*{第二部分\quad 参考答案与详解}
+
+\subsection*{\hypertarget{a1}{}解 1\hfill\small\hyperlink{p1}{【题目】}}
+
+折叠频率 $f_s/2=8$ kHz。判据
+\[
+f_{alias}=f-kf_s,\quad k=\mathrm{round}\!\left(\frac{f}{f_s}\right),\qquad
+\omega=\frac{2\pi f_{alias}}{f_s}\in[0,\pi].
+\]
+
+\textbf{(1)} 逐分量计算：
+
+$15$ kHz：
+\[
+k=\mathrm{round}(15/16)=1,\quad f_{alias}=15-16=-1\ \text{kHz}\Rightarrow 1\ \text{kHz},
+\]
+\[
+\omega=\frac{2\pi\times15}{16}=\frac{15\pi}{8}=1.875\pi\equiv1.875\pi-2\pi
+=-0.125\pi\ \xrightarrow{\ \text{取}\ [0,\pi]\ }0.125\pi .
+\]
+
+$40$ kHz：
+\[
+k=\mathrm{round}(40/16)=2\ (\text{或取}\ 3),\quad
+f_{alias}=\left|40-2\times16\right|=8\ \text{kHz},
+\]
+\[
+\omega=\frac{2\pi\times40}{16}=5\pi\equiv\pi .
+\]
+注意 $40=2.5f_s$，正好落在两个整数倍之间，取 $k=2$ 或 $k=3$ 结果相同（$|40-32|=|40-48|=8$），
+这一点在 $f$ 恰为半整数倍时必然出现，报答案时取 $\omega=\pi$ 即可。
+
+\textbf{(2)} 关键在于折叠后落在哪里：
+
+$15$ kHz $\to1$ kHz，落在 $300\ \text{Hz}\sim3.4$ kHz 的语音频带\textbf{内部}，
+听感上就是一条纯净的 $1$ kHz 单音，即“低频啸叫”（相对于 $15$ kHz 本身它很低）。
+
+$40$ kHz $\to8$ kHz $=f_s/2$，正好落在 Nyquist 边界。数字序列在 $\omega=\pi$ 处，
+$\cos(\pi n)=(-1)^n$ 是“每点翻转”的最快振荡；重建成模拟信号后成为 $8$ kHz 的高频，
+它与真实 $8$ kHz 分量在采样后完全不可区分（$\omega=\pi$ 与 $-\pi$ 是同一点），
+所以表现为刺耳的高频“沙沙”声，即“高频失真”。
+
+\textbf{(3)} 抗混叠低通必须放在 \textbf{A/D 之前}（模拟域），作用是把 $f_s/2$ 以上的分量在采样前衰减掉，
+使进入采样器的最低频分量满足 $|f|<f_s/2$。截止频率上限为
+\[
+f_c\le\frac{f_s}{2}=8\ \text{kHz}.
+\]
+工程上不能取到 $8$ kHz（那等于没有过渡带），应从 $3.4$ kHz 之后开始过渡，
+在 $8$ kHz 处至少衰减到 ADC 的本底噪声以下，典型做法是 $f_p=3.4$ kHz、$f_{st}=7\sim8$ kHz 的低通。
+
+\textbf{(4) [扩充]} 改为 $f_s=8$ kHz 时 $f_s/2=4$ kHz：
+
+语音 $3.4$ kHz $<4$ kHz，仍在 $[-f_s/2,f_s/2]$ 内，\textbf{可以不混叠}通过——
+但这要求抗混叠滤波器的过渡带只有 $3.4\to4$ kHz 共 $0.6$ kHz，阶数会高得离谱，
+所以工程上不会这样做。
+
+干扰 $40$ kHz：$k=\mathrm{round}(40/8)=5$，$f_{alias}=|40-40|=0$，
+即 $40$ kHz 被折叠到 \textbf{0 Hz（直流）}，$\omega=0$。
+这是最恶劣的一种：直流无法用高通或隔直以外的任何手段与信号本身的直流偏置区分，
+一旦混进来就变成固定的电平偏移。可见降低采样率对“高频干扰”是灾难性的。
+
+\subsection*{\hypertarget{a2}{}解 2\hfill\small\hyperlink{p2}{【题目】}}
+
+\textbf{(1)} 低通抽样：设 $x_a(t)$ 最高频率 $f_{max}$，则
+\[
+f_s\ge2f_{max}\quad(\text{Nyquist 率}),
+\]
+采样前需抗混叠低通把 $f>f_s/2$ 的分量滤除，重建时需理想低通 $f_c=f_s/2$。
+
+带通抽样：设信号只占 $f_L\sim f_H$，带宽 $B=f_H-f_L$，令
+\[
+n=\left\lfloor\frac{f_L}{B}\right\rfloor,\qquad
+f_s=\frac{2(f_L+f_H)}{2n+1}\ \ (\text{且须}\ f_s\ge2B).
+\]
+等价的区间写法：存在整数 $n\in\left[0,\left\lfloor f_L/B\right\rfloor\right]$ 使
+\[
+\frac{2f_H}{n+1}\le f_s\le\frac{2f_L}{n}.
+\]
+含义是：把 $[f_L,f_H]$ 搬移 $k$ 次后，各段镜像互不重叠。
+
+\textbf{(2)} \textbf{不一定}。反例：信号占 $21\sim23$ kHz，带宽 $B=2$ kHz。
+若只看“带宽”取 $f_s=2B=4$ kHz：
+\[
+21\ \text{kHz}\to|21-20|=1\ \text{kHz},\qquad
+23\ \text{kHz}\to|23-20|=3\ \text{kHz}\xrightarrow{\text{折叠}}4-3=1\ \text{kHz},
+\]
+两端点\textbf{都落到 $1$ kHz}，带内完全混叠。
+
+按带通公式，$n=\lfloor21/2\rfloor=10$，
+\[
+f_s=\frac{2(21+23)}{2\times10+1}=\frac{88}{21}=4.19\ \text{kHz}
+\]
+是一个可行值。注意满足带通抽样条件的 $f_s$ \textbf{不唯一}（凡使各段镜像互不重叠的都行，
+例如用 $\lfloor f_H/B\rfloor$ 形式还能给出 $4.6\sim4.67$ kHz 这一段），
+但 $f_s=2B=4$ kHz 一定\textbf{不在}可行集合里。
+所以“$f_s=2B$”只是必要条件，能否用还取决于 $f_L$ 与 $B$ 的整除关系。
+
+\textbf{(3)} 先把原信号的两个频率定出来：
+\[
+2\cos(400\pi t)\Rightarrow f_1=200\ \text{Hz},\qquad
+-5\sin(900\pi t)\Rightarrow f_2=450\ \text{Hz}.
+\]
+重构后出现 $200$、$400$、$450$ Hz。
+
+$200$ Hz 与 $450$ Hz 都可能是“原分量原样保留”，$400$ Hz 只能是\textbf{新产生的混叠分量}。
+$450$ Hz 要变成 $400$ Hz，唯一的途径是关于 $f_s/2$ 折叠：
+\[
+f_s-f_2=400\ \Rightarrow\ f_s=850\ \text{Hz}.
+\]
+
+逐个排除选项：
+
+\noindent
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$f_s$/Hz & $450$ Hz 折叠到 & $200$ Hz 折叠到 & 是否出现 $400$ Hz\\
+\midrule
+$700$ & $|450-700|=250$ & $200$ & 否\\
+$\mathbf{850}$ & $\mathbf{850-450=400}$ & $\mathbf{200}$ & \textbf{是}\\
+$900$ & $|450-900|=450$ & $200$ & 否（无 $400$）\\
+$1050$ & $|450-1050|=600\to1050-600=450$ & $200$ & 否\\
+\bottomrule
+\end{tabular}
+
+\noindent
+故 $f_s=850$ Hz。此时重建低通截止 $500$ Hz 恰好保留 $0\sim500$ Hz 内的 $200$、$400$、$450$ Hz 三条谱线。
+注意 $f_s=850<2\times450=900$，属于\textbf{欠采样}，$450$ Hz 本来就不该被完整保留，
+是“折叠成 $400$ Hz”才被误认为存在——这正是题目想考的“用重构结果反推采样率”。
+
+\subsection*{\hypertarget{a3}{}解 3\hfill\small\hyperlink{p3}{【题目】}}
+
+\textbf{(1) [扩充] 证明。} DFT 定义
+\[
+Y[n]=\mathrm{DFT}\{X^*[k]\}[n]=\sum_{k=0}^{N-1}X^*[k]W_N^{kn},\qquad W_N=e^{-j2\pi/N}.
+\]
+两边取共轭：
+\[
+Y^*[n]=\sum_{k=0}^{N-1}X[k]\left(W_N^{kn}\right)^*=\sum_{k=0}^{N-1}X[k]e^{+j2\pi kn/N}.
+\]
+而 IDFT 定义为
+\[
+x[n]=\frac1N\sum_{k=0}^{N-1}X[k]e^{+j2\pi kn/N},
+\]
+比较即得
+\[
+x[n]=\frac1N Y^*[n]=\frac1N\left[\mathrm{DFT}\left\{X^*[k]\right\}\right]^*.
+\]
+要点：DFT 与 IDFT 的差别只有两处——指数符号与前面的 $1/N$；取两次共轭就把指数符号翻转过来。
+
+\textbf{(2) 框图。} 顺序是“共轭 $\to$ DFT $\to$ 共轭 $\to$ 乘 $1/N$”：
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\small]
+\node[left] (in) at (-0.6,0) {$X[k]$};
+\node[draw,minimum width=1.5cm,minimum height=0.7cm] (c1) at (1.2,0) {共轭 $(\cdot)^*$};
+\node[draw,minimum width=2.1cm,minimum height=0.9cm] (dft) at (4.3,0) {DFT\ \(N\) 点};
+\node[draw,minimum width=1.5cm,minimum height=0.7cm] (c2) at (7.4,0) {共轭 $(\cdot)^*$};
+\node[draw,minimum width=1.3cm,minimum height=0.7cm] (sc) at (9.9,0) {$\times\dfrac1N$};
+\draw[->] (in) -- (c1);
+\draw[->] (c1) -- (dft);
+\draw[->] (dft) -- (c2);
+\draw[->] (c2) -- (sc);
+\draw[->] (sc) -- (11.3,0) node[right]{$x[n]$};
+\end{tikzpicture}
+\end{center}
+
+若 $x[n]$ 为实序列，最后可再加一个“取实部”，用来消除有限字长残留的虚部误差。
+两个共轭器也可以用“首点保留、其余点下标反转 $X[(-k)_N]$”实现（实序列的共轭对称性）。
+
+\textbf{(3) [扩充] 数值。}
+
+第 1 步，共轭：$X^*[k]=\{1,\ -2j,\ 3,\ 2j\}$。
+
+第 2 步，做 $4$ 点 DFT，$W_4=e^{-j\pi/2}=-j$：
+\begin{align*}
+Y[0]&=1-2j+3+2j=4,\\
+Y[1]&=1+(-2j)(-j)+3(-j)^2+2j(-j)^3\\
+    &=1+(-2j)(-j)+3(-1)+2j(j)=1-2-3-2=-6,\\
+Y[2]&=1+(-2j)(-1)+3(1)+2j(-1)=1+2j+3-2j=4,\\
+Y[3]&=1+(-2j)(j)+3(-1)+2j(-j)\\
+    &=1+2-3+2=2.
+\end{align*}
+（用到 $(-j)^2=-1$、$(-j)^3=j$、$(-2j)(-j)=2j^2=-2$、$2j(j)=-2$。）
+
+第 3 步，取共轭并乘 $1/4$：
+\[
+x[n]=\frac14\left\{4,\ -6,\ 4,\ 2\right\}=\boxed{\left\{1,\ -1.5,\ 1,\ 0.5\right\}}.
+\]
+
+\textbf{检验}：由 DFT 的定义性质
+\[
+X[0]=\sum_{n=0}^{3}x[n]=1-1.5+1+0.5=1\ \checkmark,
+\]
+\[
+X[2]=\sum_{n=0}^{3}(-1)^nx[n]=1+1.5+1-0.5=3\ \checkmark .
+\]
+再核另外两点：$X[1]=\sum x[n]e^{-j\pi n/2}=1-1.5(-j)+1(-1)+0.5(j)=1.5j+0.5j=2j$ \checkmark，
+$X[3]=X^*[1]=-2j$ \checkmark（实序列共轭对称）。
+
+\subsection*{\hypertarget{a4}{}解 4\hfill\small\hyperlink{p4}{【题目】}}
+
+\textbf{(1)} 分母 $z^2-\dfrac{10}{3}z+1=0$：
+\[
+z=\frac{10/3\pm\sqrt{100/9-4}}{2}=\frac{10/3\pm8/3}{2}
+\ \Rightarrow\ z_1=3,\quad z_2=\frac13 .
+\]
+零点：$1+z^{-1}=0\Rightarrow z=-1$。
+
+三种 ROC（都是圆环、边界落在极点的模上）：
+\[
+\text{(i)}\ |z|>3\ (\text{因果}),\qquad
+\text{(ii)}\ \frac13<|z|<3\ (\text{双边}),\qquad
+\text{(iii)}\ |z|<\frac13\ (\text{反因果}).
+\]
+
+\textbf{(2)} 稳定 $\iff$ ROC 含单位圆 $|z|=1$。只有 (ii) 满足（$1/3<1<3$），所以
+\[
+\boxed{\frac13<|z|<3}
+\]
+它是双边 ROC，\textbf{包含 $z=0$ 也包含 $z=\infty$ 之外的两侧}，因此系统\textbf{稳定但非因果}
+（因果要求 ROC 是某个圆的外部并含 $\infty$；“含 $\infty$”与“含 $z=0$”不可能同时成立，
+所以“稳定 + 双边”必然非因果）。
+
+求 $h[n]$：记 $u=z^{-1}$，部分分式
+\[
+H(z)=\frac{1+u}{\left(1-\frac{u}{3}\right)(1-3u)}=\frac{A}{1-\frac{u}{3}}+\frac{B}{1-3u}.
+\]
+\[
+A=\frac{1+u}{1-3u}\Big|_{u=3}=\frac{4}{1-9}=-\frac12,\qquad
+B=\frac{1+u}{1-u/3}\Big|_{u=1/3}=\frac{4/3}{8/9}=\frac32,
+\]
+且 $A+B=1=H(\infty)$ \checkmark。
+
+按 ROC 分配：
+\begin{itemize}
+  \item 极点 $1/3$：取 $|z|>1/3$（向外的因果支），$-\dfrac{1/2}{1-\frac13z^{-1}}\Rightarrow-\dfrac12\left(\dfrac13\right)^nu[n]$；
+  \item 极点 $3$：取 $|z|<3$（向内的反因果支），$\dfrac{3/2}{1-3z^{-1}}\Rightarrow-\dfrac32\,3^nu[-n-1]$。
+\end{itemize}
+\[
+\boxed{h[n]=-\frac12\left(\frac13\right)^nu[n]-\frac32\,3^nu[-n-1]}
+\]
+
+\textbf{验算}：$n=0$ 时 $h[0]=-1/2$；$n=-1$ 时 $h[-1]=-\frac32\cdot\frac13=-\frac12$；
+$n=-2$ 时 $-\frac32\cdot\frac19=-\frac16$，逐项衰减，反因果支天然可和。
+
+绝对可和性：
+\[
+\sum_{n\ge0}\frac12\left(\frac13\right)^n=\frac34,\qquad
+\sum_{n\le-1}\frac32\,3^n=\frac32\cdot\frac{1/3}{1-1/3}=\frac34,
+\]
+$\sum|h|=\dfrac32<\infty$，再次确认稳定 \checkmark。
+
+\textbf{(3)} 幅频逐点代 $z=e^{j\omega}$（注意分子是一次式 $1+z^{-1}$，不能当成 $z^{-2}$ 的函数）：
+
+$\omega=0$：$z=1$，$H=\dfrac{2}{1-\frac{10}{3}+1}=\dfrac{2}{-4/3}=-1.5$，$\left|H\right|=1.5$。
+
+$\omega=\pi/2$：$z=j$，$z^{-1}=-j$，
+\[
+H=\frac{1-j}{1-\frac{10}{3}(-j)+(-1)}=\frac{1-j}{-j\frac{10}{3}},
+\qquad
+\left|H\right|=\frac{\sqrt2}{10/3}=0.4243 .
+\]
+
+$\omega=\pi$：$z=-1$，$z^{-1}=-1$，分子 $1-1=0$，故 $\left|H\right|=0$（零点在 $z=-1$）。
+
+$\omega=\pi/4$：$\left|H\right|=0.9628$（数值）。
+
+所以幅频从 $\omega=0$ 的 $1.5$ 单调降到 $\omega=\pi$ 的 $0$，
+\textbf{低频通、高频阻} $\Rightarrow$ \textbf{低通滤波器}，零点 $z=-1$（即 $\omega=\pi$）提供高频零点。
+
+\textbf{(4)} 差分方程（分母 $a_1=-\frac{10}{3}$、$a_2=1$，故反馈系数为 $-a_1=\frac{10}{3}$、$-a_2=-1$）：
+\[
+y[n]=\frac{10}{3}y[n-1]-y[n-2]+x[n]+x[n-1].
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\small,scale=0.92,transform shape]
+\node[circle,draw,inner sep=1.3pt] (sum) at (0,0) {$+$};
+\node[circle,fill,inner sep=1.3pt] (w0) at (1.2,0) {};
+\node[draw,minimum width=9mm,minimum height=6mm] (z1) at (2.7,0) {$z^{-1}$};
+\node[circle,fill,inner sep=1.3pt] (w1) at (4.1,0) {};
+\node[draw,minimum width=9mm,minimum height=6mm] (z2) at (5.6,0) {$z^{-1}$};
+\node[circle,fill,inner sep=1.3pt] (w2) at (7.0,0) {};
+\draw[->] (-1.7,0) node[left]{$x[n]$} -- (sum);
+\draw (sum) -- (w0);
+\draw[->] (w0) -- (z1);
+\draw[->] (z1) -- (w1);
+\draw[->] (w1) -- (z2);
+\draw[->] (z2) -- (w2);
+\node[above left=1pt,font=\scriptsize] at (w0) {$w[n]$};
+\node[above left=1pt,font=\scriptsize] at (w1) {$w[n-1]$};
+\node[above left=1pt,font=\scriptsize] at (w2) {$w[n-2]$};
+\node[draw,minimum width=12mm,minimum height=5mm,font=\scriptsize] (fa1) at (4.1,1.5) {$10/3$};
+\node[draw,minimum width=12mm,minimum height=5mm,font=\scriptsize] (fa2) at (7.0,2.8) {$-1$};
+\draw[->] (w1) -- (fa1.south);
+\draw[->] (w2) -- (fa2.south);
+\draw[->] (fa1.north) -- (4.1,2.1) -- (0,2.1) -- (sum.north);
+\draw (fa2.north) -- (7.0,3.4) -- (1.0,3.4) -- (1.0,2.1);
+\node[circle,fill,inner sep=1pt] at (1.0,2.1) {};
+\node[draw,minimum width=11mm,minimum height=5mm,font=\scriptsize] (fb0) at (1.2,-1.6) {$1$};
+\node[draw,minimum width=11mm,minimum height=5mm,font=\scriptsize] (fb1) at (4.1,-1.6) {$1$};
+\node[circle,draw,inner sep=1.3pt] (out) at (4.1,-2.9) {$+$};
+\draw[->] (w0) -- (fb0.north);
+\draw[->] (w1) -- (fb1.north);
+\draw[->] (fb0.south) -- (1.2,-2.9) -- (out.west);
+\draw[->] (fb1.south) -- (out.north);
+\draw[->] (out.south) -- (4.1,-3.6) node[right]{$y[n]$};
+\end{tikzpicture}
+\end{center}
+
+结构上只有 $2$ 个延时、$4$ 个乘法器、$3$ 个加法器（含两个二输入加法器）。
+注意：结构只体现差分方程，\textbf{不体现 ROC}；同一个框图在三种 ROC 下都成立，这是常考陷阱。
+
+\textbf{(5) [扩充]} 2023-11 的系统
+\[
+H_2(z)=\frac{4-2z^{-1}}{\left(z+\frac13\right)\left(z-\frac23\right)}
+=\frac{4z^{-2}-2z^{-3}}{1-\frac13z^{-1}-\frac29z^{-2}} .
+\]
+极点在 $z=-\frac13$、$z=\frac23$，模分别为 $\frac13$、$\frac23$。
+
+三种 ROC 中只有 $|z|>\frac23$ 含单位圆（$1>\frac23$），而 $\frac13<|z|<\frac23$ 与 $|z|<\frac13$ 都不含 $1$。
+因此“已知稳定”直接\textbf{唯一锁定} ROC 为 $|z|>\frac23$，从而必然是\textbf{因果稳定}系统。
+
+部分分式（$u=z^{-1}$）：
+\[
+\frac{4-2u}{\left(1+\frac{u}{3}\right)\left(1-\frac{2u}{3}\right)}=\frac{10/3}{1+\frac{u}{3}}+\frac{2/3}{1-\frac{2u}{3}},
+\]
+$u=0$ 处两边均为 $4$ \checkmark。再乘上分子里被提出的 $u^2$：
+\[
+H_2(z)=u^2\left[\frac{10/3}{1+\frac13z^{-1}}+\frac{2/3}{1-\frac23z^{-1}}\right],
+\]
+\[
+\boxed{h[n]=\frac{10}{3}\left(-\frac13\right)^{n-2}u[n-2]+\frac23\left(\frac23\right)^{n-2}u[n-2]}
+\]
+即 $h[0]=h[1]=0$，$h[2]=\frac{10}{3}+\frac23=4$，$h[3]=\frac13h[2]-2=-\frac23$（与递推一致）。
+所以\textbf{分子里的 $z^{-2}$ 只是把整个序列右移两位}，不改变极点与稳定性，这一点在第 11 题也会再出现。
+
+\subsection*{\hypertarget{a5}{}解 5\hfill\small\hyperlink{p5}{【题目】}}
+
+\textbf{(1)} 把零极点配成共轭对写实系数有理式：
+\[
+H(z)=K\frac{\left(1-\frac{\sqrt2}{2}z^{-1}\right)\left(1+\frac{\sqrt2}{2}z^{-1}\right)}
+{\left(1-j\frac{\sqrt3}{3}z^{-1}\right)\left(1+j\frac{\sqrt3}{3}z^{-1}\right)}
+=K\frac{1-\frac12z^{-2}}{1+\frac13z^{-2}} .
+\]
+零点 $z=\pm\frac{\sqrt2}{2}$（模 $0.7071$）；极点 $z=\pm j\frac{\sqrt3}{3}$（模 $0.5774$）。
+
+\textbf{(2)} 因果 ROC 为最外极点之外：
+\[
+|z|>\frac{1}{\sqrt3}\approx0.5774,
+\]
+含单位圆 $\Rightarrow$ \textbf{因果稳定}。
+
+\textbf{(3)} 因为 $H$ 只含 $z^{-2}$，其幅频只依赖 $2\omega$，逐点代入最稳：
+
+$\omega=0$：$z=1$，$H=K\dfrac{1-\frac12}{1+\frac13}=\dfrac{3}{8}K$，$\left|H\right|=0.375\left|K\right|$。
+
+$\omega=\pi/2$：$z=j$，$z^{-2}=-1$，
+\[
+H=K\frac{1+\frac12}{1-\frac13}=\frac{3/2}{2/3}K=\frac94K,\qquad
+\left|H\right|=2.25\left|K\right| .
+\]
+
+$\omega=\pi$：$z=-1$，$z^{-2}=1$，与 $\omega=0$ 相同，$\left|H\right|=0.375\left|K\right|$。
+
+数值表（已验算）：
+
+\noindent
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\omega$ & $0$ & $\pi/4$ & $\pi/2$ & $3\pi/4$ & $\pi$\\
+\midrule
+$\left|H\right|/K$ & $0.375$ & $1.0607$ & $2.25$ & $1.0607$ & $0.375$\\
+\bottomrule
+\end{tabular}
+
+\noindent
+幅频在 $\omega=\pi/2$ 处出现峰值，两端对称衰减，$\Rightarrow$ \textbf{带通滤波器}，
+中心频率 $\omega_0=\pi/2$（即 $f_s/4$），峰值与直流之比 $2.25/0.375=6$，约 $15.6$ \db。
+机制：极点 $z=\pm j/\sqrt3$ 靠近单位圆上的 $\pm j$ 处 $\Rightarrow$ $\omega=\pm\pi/2$ 谐振；
+零点 $z=\pm0.7071$ 靠近 $\omega=0,\pi$ $\Rightarrow$ 把直流与高频压下去。
+
+\textbf{(4)} 稳态响应通式（实系数、因果稳定）：
+\[
+y_{ss}[n]=\left|H\!\left(e^{j\omega_0}\right)\right|\sin\!\left(\omega_0n+\varphi(\omega_0)\right),
+\qquad \varphi(\omega_0)=\arg H\!\left(e^{j\omega_0}\right).
+\]
+（若输入是 $\cos$，则把 $\sin$ 换成 $\cos$，相位同样相加。）
+
+\textbf{(5) [扩充]} 令峰值归一：
+\[
+2.25\left|K\right|=1\ \Rightarrow\ K=\frac49 .
+\]
+此时
+\[
+\left|H(e^{j\pi/2})\right|=1,\quad \varphi(\pi/2)=0
+\ \Rightarrow\
+y_{ss}[n]=\sin\!\left(\frac{\pi}{2}n\right).
+\]
+直流输入 $x[n]=1$（即 $\omega_0=0$ 的余弦）：
+\[
+\left|H(1)\right|=\frac49\cdot\frac38=\frac16,\quad\varphi(0)=0
+\ \Rightarrow\
+y_{ss}[n]=\frac16 ,
+\]
+即直流被衰减到原来的 $\frac16$（$-15.6$ \db），与带通特性一致。
+
+\subsection*{\hypertarget{a6}{}解 6\hfill\small\hyperlink{p6}{【题目】}}
+
+\textbf{(1)} 移项 $y[n]-0.9y[n-1]=0.1x[n]$：
+\[
+H(z)=\frac{0.1}{1-0.9z^{-1}},\qquad h[n]=0.1(0.9)^nu[n].
+\]
+极点 $z=0.9$ 在单位圆内且 ROC 取 $|z|>0.9$（因果）$\Rightarrow$ \textbf{因果稳定}。
+这是典型的一阶低通（指数加权平滑器），时间常数约 $\frac{1}{1-0.9}=10$ 个采样。
+
+\textbf{(2)} $\omega=0$：$z=1$，
+\[
+H(1)=\frac{0.1}{1-0.9}=1,\qquad \left|H(1)\right|=1,\quad\varphi(0)=0 .
+\]
+$\omega=\pi/2$：$z=j$，$z^{-1}=-j$，
+\[
+H(e^{j\pi/2})=\frac{0.1}{1+0.9j}
+=\frac{0.1(1-0.9j)}{1+0.81},
+\]
+\[
+\left|H\right|=\frac{0.1}{\sqrt{1.81}}=0.07433,\qquad
+\varphi=-\arctan(0.9)=-41.99^\circ .
+\]
+
+\textbf{(3)} 输入是“直流 + 单频”的叠加，系统线性，可分别通过再相加：
+\[
+y_{ss}[n]=100\times1+1.5\times0.07433\cos\!\left(\frac{\pi n}{2}-41.99^\circ\right)
+\]
+\[
+\boxed{y_{ss}[n]\approx100+0.1115\cos\!\left(\frac{\pi n}{2}-41.99^\circ\right)}
+\]
+即平均压力仍为 $100$（直流增益恰为 $1$，无稳态误差），压力波动从 $1.5$ 降到 $0.1115$，
+衰减到 $\frac{1}{13.45}$（约 $-22.6$ \db），这就是“平滑”的定量含义：
+高频波动被压低，直流（真实压力）原样保留。
+
+\textbf{(4) [扩充] 终值定理不可用。} 输入 $x[n]=100+1.5\cos(\pi n/2)$ 的 $z$ 变换为
+\[
+X(z)=\frac{100}{1-z^{-1}}+\frac{1.5\left(1-z^{-1}\cos\frac{\pi}{2}\right)}
+{1-2z^{-1}\cos\frac{\pi}{2}+z^{-2}}
+=\frac{100}{1-z^{-1}}+\frac{1.5}{1+z^{-2}} .
+\]
+$1+z^{-2}=0\Rightarrow z=\pm j$，两个极点在\textbf{单位圆上}，所以 $Y(z)=H(z)X(z)$ 也含 $z=\pm j$。
+
+终值定理的适用条件是：$(1-z^{-1})Y(z)$ 的极点\textbf{全部}在单位圆内。
+本题 $z=\pm j$ 不会被 $(1-z^{-1})$ 约掉，仍留在单位圆上，所以
+\begin{itemize}
+  \item 终值定理\textbf{不能}用；
+  \item 而且 $\lim\limits_{n\to\infty}y[n]$ 本身\textbf{不存在}——输出是持续振荡的稳态，不会收敛到常数。
+\end{itemize}
+从物理上看：只要求“平均压力”，直接用 $\omega=0$ 的增益算即可（第 (3) 问就是这样做的），
+不要绕道终值定理。
+
+\textbf{对照：}若输入改为 $x[n]=100u[n]$，则
+\[
+Y(z)=\frac{0.1}{1-0.9z^{-1}}\cdot\frac{100}{1-z^{-1}},\qquad
+(1-z^{-1})Y(z)=\frac{10}{1-0.9z^{-1}},
+\]
+极点只剩 $0.9$，满足条件，于是
+\[
+\lim_{n\to\infty}y[n]=\lim_{z\to1}\frac{10}{1-0.9z^{-1}}=100 ,
+\]
+与直流增益法（$100\times H(1)=100$）完全一致 \checkmark。
+结论：\textbf{终值定理不是万能的，先看极点是否全在单位圆内}；含 $\cos/\sin$ 激励时一律失效。
+
+\subsection*{\hypertarget{a7}{}解 7\hfill\small\hyperlink{p7}{【题目】}}
+
+\textbf{(1) [扩充]} 先因式分解。$H_2(z)=1+2z^{-1}+3z^{-2}+2z^{-3}+z^{-4}$ 是\textbf{回文}（系数对称），
+令 $w=z+z^{-1}$，把 $z^{-2}$ 提出：
+\[
+H_2(z)=z^{-2}\left[\left(z^2+z^{-2}\right)+2\left(z+z^{-1}\right)+3\right]
+=z^{-2}\left[(w^2-2)+2w+3\right]=z^{-2}(w+1)^2 .
+\]
+代回 $w=z+z^{-1}=\dfrac{z^2+z+1}{z}$：
+\[
+H_2(z)=z^{-2}\cdot\frac{(z^2+z+1)^2}{z^2}=\frac{(z^2+z+1)^2}{z^4}
+=\boxed{\left(1+z^{-1}+z^{-2}\right)^2}.
+\]
+零点由 $z^2+z+1=0$ 给出：
+\[
+z=e^{\pm j2\pi/3},\qquad \left|z\right|=1,
+\]
+每个零点\textbf{二重}，且\textbf{全在单位圆上}。
+
+对最小相位判定的影响：最小相位要求“因果稳定且零点\textbf{全部严格在单位圆内}”。
+零点落在单位圆上时，$H_2$ 满足因果稳定，但零点不在圆内，所以
+\begin{itemize}
+  \item $H_2$ \textbf{不是}最小相位（也不属于最大相位，属“临界”情形）；
+  \item 其逆系统 $1/H_2$ 的极点在单位圆上，\textbf{不稳定}，无法做稳定的逆滤波；
+  \item 又因为 $\left|z_k\right|=1$ 时镜像 $1/z_k^*=z_k$，\textbf{零点镜像不产生新零点}，
+        所以“靠零点镜像造同幅度系统”这条路在这里走不通——这正是第 (2) 问要用全通的理由。
+\end{itemize}
+
+\textbf{(2)} 用全通级联：任取一阶实全通
+\[
+A(z)=\frac{z^{-1}-0.5}{1-0.5z^{-1}},\qquad
+\left|A(e^{j\omega})\right|=1\ \ (\forall\omega),
+\]
+令
+\[
+\boxed{H_3(z)=H_2(z)\cdot\frac{z^{-1}-0.5}{1-0.5z^{-1}}}
+\]
+则 $\left|H_3(e^{j\omega})\right|=\left|H_2(e^{j\omega})\right|$，但 $H_3$ 是 IIR，冲激响应完全不同：
+
+把 $A(z)$ 长除：
+\[
+A(z)=-0.5+\frac{0.75z^{-1}}{1-0.5z^{-1}}
+\ \Rightarrow\
+a[n]=-0.5\delta[n]+0.75(0.5)^{n-1}u[n-1],
+\]
+即 $a[0]=-0.5$、$a[1]=0.75$、$a[2]=0.375,\dots$ 于是
+\[
+h_3[0]=h_2[0]a[0]=-0.5,\qquad
+h_3[1]=h_2[0]a[1]+h_2[1]a[0]=0.75-1=-0.25,
+\]
+与 $h_2[0]=1,\ h_2[1]=2$ 显然不同 \checkmark。
+验证全通模恒为 $1$：$\left|A\right|^2=\dfrac{\left|e^{-j\omega}-0.5\right|^2}{\left|1-0.5e^{-j\omega}\right|^2}
+=\dfrac{1.25-\cos\omega}{1.25-\cos\omega}=1$ \checkmark。
+
+$h_2$ 的直接型（横向 FIR）结构：
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\small,scale=0.9,transform shape]
+\node[left] (xin) at (-1.0,0) {$x[n]$};
+\node[circle,fill,inner sep=1.3pt] (t0) at (0.3,0) {};
+\node[draw,minimum width=8.5mm,minimum height=5.5mm] (d1) at (1.7,0) {$z^{-1}$};
+\node[circle,fill,inner sep=1.3pt] (t1) at (3.1,0) {};
+\node[draw,minimum width=8.5mm,minimum height=5.5mm] (d2) at (4.5,0) {$z^{-1}$};
+\node[circle,fill,inner sep=1.3pt] (t2) at (5.9,0) {};
+\node[draw,minimum width=8.5mm,minimum height=5.5mm] (d3) at (7.3,0) {$z^{-1}$};
+\node[circle,fill,inner sep=1.3pt] (t3) at (8.7,0) {};
+\node[draw,minimum width=8.5mm,minimum height=5.5mm] (d4) at (10.1,0) {$z^{-1}$};
+\node[circle,fill,inner sep=1.3pt] (t4) at (11.5,0) {};
+\draw[->] (xin) -- (t0);
+\draw[->] (t0) -- (d1);
+\draw[->] (d1) -- (t1);
+\draw[->] (t1) -- (d2);
+\draw[->] (d2) -- (t2);
+\draw[->] (t2) -- (d3);
+\draw[->] (d3) -- (t3);
+\draw[->] (t3) -- (d4);
+\draw[->] (d4) -- (t4);
+\node[draw,minimum width=7mm,minimum height=4.5mm,font=\scriptsize] (m0) at (0.3,-1.2) {$1$};
+\node[draw,minimum width=7mm,minimum height=4.5mm,font=\scriptsize] (m1) at (3.1,-1.2) {$2$};
+\node[draw,minimum width=7mm,minimum height=4.5mm,font=\scriptsize] (m2) at (5.9,-1.2) {$3$};
+\node[draw,minimum width=7mm,minimum height=4.5mm,font=\scriptsize] (m3) at (8.7,-1.2) {$2$};
+\node[draw,minimum width=7mm,minimum height=4.5mm,font=\scriptsize] (m4) at (11.5,-1.2) {$1$};
+\foreach \X/\N in {0.3/0,3.1/1,5.9/2,8.7/3,11.5/4}{
+  \draw[->] (\X,0) -- (m\N.north);
+  \draw[->] (m\N.south) -- (\X,-2.0);
+}
+\draw[thick] (0.3,-2.0) -- (11.5,-2.0);
+\node[circle,draw,inner sep=1.3pt] (sum) at (12.4,-2.0) {$+$};
+\draw[->] (11.5,-2.0) -- (sum);
+\draw[->] (sum) -- (13.3,-2.0) node[right]{$y[n]$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{(3)} 求零极点：
+\[
+H(z)=\frac{\left(1-2z^{-1}\right)\left(1-0.5z^{-1}\right)}
+{\left(1-0.25z^{-1}\right)\left(1+0.5z^{-1}\right)},
+\]
+零点 $z=2$、$z=0.5$；极点 $z=0.25$、$z=-0.5$。
+
+因果稳定：极点模 $0.25$、$0.5$ 均小于 $1$，ROC $|z|>0.5$ 含单位圆 $\Rightarrow$ \textbf{因果稳定} \checkmark。
+
+最小相位：要求零点全在单位圆内，但 $z=2$ 在圆外 $\Rightarrow$ \textbf{不是最小相位}（混合相位）。
+
+\textbf{(4)} 把圆外零点 $z=2$ 反射到 $1/2^*=0.5$，同时用全通补回差异：
+\[
+H_{min}(z)=\frac{\left(1-0.5z^{-1}\right)^2}{\left(1-0.25z^{-1}\right)\left(1+0.5z^{-1}\right)},
+\qquad
+A(z)=\frac{1-2z^{-1}}{1-0.5z^{-1}},\quad \left|A\right|=2 .
+\]
+于是
+\[
+H(z)=\underbrace{1}_{G}\cdot\underbrace{\frac{1-2z^{-1}}{1-0.5z^{-1}}}_{A(z)}
+\cdot\underbrace{\frac{\left(1-0.5z^{-1}\right)^2}{\left(1-0.25z^{-1}\right)\left(1+0.5z^{-1}\right)}}_{H_{min}(z)}
+\]
+右边分子 $=(1-2z^{-1})(1-0.5z^{-1})$、分母不变，恰等于 $H$ \checkmark。
+若希望 $A$ 的模恰为 $1$，则取 $G=2$、$A(z)=\dfrac12\dfrac{1-2z^{-1}}{1-0.5z^{-1}}$。
+
+与 $H$ 幅度\textbf{完全相同}的最小相位系统（注意要带上 $|A|=2$ 这个常数增益）：
+\[
+\boxed{H_{mp}(z)=2H_{min}(z)=\frac{2\left(1-0.5z^{-1}\right)^2}
+{\left(1-0.25z^{-1}\right)\left(1+0.5z^{-1}\right)}}
+\]
+它的极点仍是 $0.25,-0.5$、零点为 $0.5$（二重）全在圆内，故最小相位；且 $\left|H_{mp}\right|=2\left|H_{min}\right|=\left|A\right|\left|H_{min}\right|=\left|H\right|$ \checkmark。
+
+\textbf{(5)} 三类判据（2025-11 的判定依据）：
+
+\noindent
+\begin{tabular}{@{}p{2.6cm}p{10.6cm}@{}}
+\toprule
+类型 & 零极点判据\\
+\midrule
+稳定 & 因果前提下：极点\textbf{全部} $\left|p_k\right|<1$；一般情形：ROC 含单位圆\\
+最小相位 & 因果 + 稳定 + 零点\textbf{全部} $\left|z_k\right|<1$（三类条件缺一不可）\\
+全通 & 每个零点与某个极点满足 $z_k=\dfrac{1}{p_k^*}$（关于单位圆镜像、且共轭配对），且 $\left|H\right|$ 为常数\\
+最大相位 & 因果 + 稳定 + 零点\textbf{全部} $\left|z_k\right|>1$\\
+\bottomrule
+\end{tabular}
+
+\subsection*{\hypertarget{a8}{}解 8\hfill\small\hyperlink{p8}{【题目】}}
+
+\textbf{(1)} 解 $z^2-4z+8=0$：
+\[
+z=\frac{4\pm\sqrt{16-32}}{2}=2\pm2j,\qquad
+\left|z\right|=2\sqrt2\approx2.828,\quad \angle z=\pm45^\circ .
+\]
+实系数 + 线性相位（$h[n]=\pm h[N-n]$）$\Rightarrow$ 零点必须按\textbf{四元组}成组出现：
+\[
+\left\{z_0,\ z_0^*,\ \frac{1}{z_0},\ \frac{1}{z_0^*}\right\}.
+\]
+已有 $2\pm2j$，还需补其倒数（也就是“关于单位圆镜像”）：
+\[
+\frac{1}{2+2j}=\frac{2-2j}{8}=0.25-0.25j,\qquad
+\frac{1}{2-2j}=0.25+0.25j .
+\]
+这两点模为 $\sqrt{0.125}=0.3536$，在单位圆内。
+
+\textbf{(2)} 反对称 $h[n]=-h[N-n]$ 还强制一个单位圆零点：把 $z=1$ 代入，
+$H(1)=-H(1)\Rightarrow H(1)=0$，故必有因子 $(1-z^{-1})$。所以最低阶
+\[
+G(z)=\left(1-z^{-1}\right)\left(1-0.5z^{-1}+0.125z^{-2}\right),
+\]
+其中二次因子由 $0.25\pm0.25j$ 这一对共轭零点给出：
+\[
+\left(1-(0.25+0.25j)z^{-1}\right)\left(1-(0.25-0.25j)z^{-1}\right)
+=1-0.5z^{-1}+0.125z^{-2}.
+\]
+展开 $H$：
+\[
+H(z)=\left(1-4z^{-1}+8z^{-2}\right)\left(1-z^{-1}\right)\left(1-0.5z^{-1}+0.125z^{-2}\right).
+\]
+先算前两个：
+\[
+\left(1-4z^{-1}+8z^{-2}\right)\left(1-z^{-1}\right)=1-5z^{-1}+12z^{-2}-8z^{-3},
+\]
+再乘第三个：
+\begin{align*}
+H(z)=\ &1\\
+&-5.5z^{-1}\\
+&+14.625z^{-2}\\
+&-14.625z^{-3}\\
+&+5.5z^{-4}\\
+&-z^{-5},
+\end{align*}
+即
+\[
+\boxed{h[n]=\left\{1,\ -\frac{11}{2},\ \frac{117}{8},\ -\frac{117}{8},\ \frac{11}{2},\ -1\right\},\quad n=0,\dots,5.}
+\]
+
+\textbf{验算}：$h[0]=1=-h[5]$ \checkmark，$h[1]=-5.5=-h[4]$ \checkmark，
+$h[2]=14.625=-h[3]$ \checkmark，反对称成立；且
+\[
+H(1)=1-5.5+14.625-14.625+5.5-1=0\ \checkmark
+\]
+与“反对称必有 $z=1$ 零点”一致。
+
+\textbf{(3)} 单位圆零点：$z=1$（由反对称强制）。检查 $z=-1$：
+\[
+H(-1)=1+5.5+14.625+14.625+5.5+1=41.25\ne0 ,
+\]
+所以\textbf{没有} $z=-1$ 零点（$z=-1$ 零点只在对称且长度为奇数时才被强制）。
+
+\textbf{(4) [扩充]} 序列长度为 $6$（$n=0\sim5$），阶数 $N=5$ 为\textbf{奇数}，
+且满足 $h[n]=-h[N-n]$ $\Rightarrow$ \textbf{第四类}线性相位 FIR。
+第四类的特征：$H(e^{j0})=0$（必有 $z=1$ 零点）、$H(e^{j\pi})\ne0$（无 $z=-1$ 零点）、
+相位为 $\frac{\pi}{2}-\frac{N\omega}{2}$ 型、只能实现微分器/希尔伯特变换器一类。
+群延迟
+\[
+\tau_g=\frac{N-1}{2}=2\ \text{个采样}.
+\]
+
+\textbf{(5) [扩充]} \textbf{稳定}。因果 FIR 的 $h[n]$ 只有 $6$ 个非零值，
+\[
+\sum_{n}\left|h[n]\right|=1+5.5+14.625+14.625+5.5+1=41.25<\infty,
+\]
+绝对可和 $\Rightarrow$ 必稳定。
+
+\textbf{零点在圆外与稳定无关}：稳定性只由极点决定，而 FIR 的全部极点都在 $z=0$（原点），
+零点无论落在圆内、圆上还是圆外，都不影响 $\sum\left|h\right|<\infty$。
+本题零点 $2\pm2j$ 在圆外，只说明它\textbf{不是最小相位}、其逆系统 $1/H$ 不稳定，
+与 $H$ 本身的稳定性是两回事（这正是题 7 第 (5) 问那张表的用途）。
+
+\subsection*{\hypertarget{a9}{}解 9\hfill\small\hyperlink{p9}{【题目】}}
+
+\textbf{(1)} 过渡带按数字角频率计：
+\[
+\Delta\omega=2\pi\frac{f_{st}-f_p}{f_s}=2\pi\frac{250-100}{1000}=0.3\pi .
+\]
+窗型选择看\textbf{阻带衰减}：要求 $50$ \db，矩形窗只有 $21$ \db、Hanning $44$ \db 都不够，
+Hamming 约 $53$ \db 刚够，Blackman $74$ \db 有余。选 \textbf{Hamming}：
+\[
+w[n]=0.54-0.46\cos\frac{2\pi n}{N-1},\qquad 0\le n\le N-1 .
+\]
+
+\textbf{(2)} Hamming 的过渡带宽度经验式 $\Delta\omega\approx\dfrac{6.6\pi}{N}$，故
+\[
+N\ge\frac{6.6\pi}{\Delta\omega}=\frac{6.6\pi}{0.3\pi}=22 .
+\]
+$N$ 必须是\textbf{奇数}（第一类线性相位要求 $h[n]=h[N-1-n]$ 且长度奇），本来取 $23$ 刚好过线，
+但实测 $N=23$ 时阻带仅 $-52$ \db，只余 $2$ \db 余量，太险。取
+\[
+\boxed{N=41,\qquad \alpha=\frac{N-1}{2}=20}
+\]
+（过渡带实测落在 $150\sim200$ Hz，比 $250$ Hz 的指标宽裕，见第 (4) 问的验算）。
+
+\textbf{(3)} 截止频率取通带边与阻带边的\textbf{中点}：
+\[
+\omega_c=2\pi\frac{(f_p+f_{st})/2}{f_s}=2\pi\frac{175}{1000}=0.35\pi .
+\]
+理想低通冲激响应（移位到 $\alpha$ 处才因果）：
+\[
+h_d[n]=\frac{\sin\left[\omega_c(n-\alpha)\right]}{\pi(n-\alpha)},
+\]
+加窗：
+\[
+\boxed{h[n]=\frac{\sin\left[0.35\pi(n-20)\right]}{\pi(n-20)}
+\left(0.54-0.46\cos\frac{2\pi n}{40}\right),\quad n=0,1,\dots,40.}
+\]
+中心抽头（$n=\alpha=20$，此时 $\frac{\sin0}{0}\to1$）：
+\[
+h[20]=\frac{\omega_c}{\pi}\times w[20]=0.35\times1=0.35 .
+\]
+若用 $h_d$ 的极限式，$\lim_{x\to0}\frac{\sin(\omega_cx)}{\pi x}=\frac{\omega_c}{\pi}$，这一步千万别丢。
+
+差分方程：
+\[
+y[n]=\sum_{k=0}^{40}h[k]\,x[n-k].
+\]
+
+\textbf{(4) [扩充]} 群延迟
+\[
+\tau_g=\alpha=20\ \text{个采样}=\frac{20}{1000}\ \text{s}=20\ \text{ms}.
+\]
+
+实测（数值计算，$\left|H\right|$ 以 $\left|H(0)\right|=1.0018$ 归一）：
+
+\noindent
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$f$/Hz & $0$ & $50$ & $100$ & $150$ & $200$ & $250$\\
+\midrule
+衰减/\db & $0$ & $-0.00$ & $-0.003$ & $-0.72$ & $-22.2$ & $-62.6$\\
+\bottomrule
+\end{tabular}
+
+\noindent
+通带 $100$ Hz 处 $-0.003$ \db（要求 $\le1$ \db \checkmark），
+阻带 $250$ Hz 处 $-62.6$ \db（要求 $\ge50$ \db \checkmark）。
+另外 $\sum_n h[n]=1.0018$，与理想低通直流增益 $1$ 基本一致（Hamming 窗引入 $+0.002$ 的小偏差）。
+
+\textbf{(5) [扩充]} 三种窗的代价对比：
+
+\noindent
+\begin{tabular}{@{}lccc@{}}
+\toprule
+窗型 & 阻带最小衰减/\db & 过渡带系数 & 满足 $\Delta\omega=0.3\pi$ 所需 $N$\\
+\midrule
+矩形 & $21$ & $1.8\pi/N$ & $6$（$\times$ 衰减不够）\\
+Hamming & $53$ & $6.6\pi/N$ & $22$（实取 $41$）\\
+Blackman & $74$ & $11\pi/N$ & $37$\\
+\bottomrule
+\end{tabular}
+
+\noindent
+矩形窗 $N$ 最小但阻带只有 $21$ \db，直接排除；Blackman 阻带余量大但需要 $37$ 阶，
+过渡带系数大意味着“同样的过渡带要付出更长阶数”；Hamming 在 $50$ \db 指标下是唯一“够用且最短”的选择，
+所以最终选 Hamming。
+
+\subsection*{\hypertarget{a10}{}解 10\hfill\small\hyperlink{p10}{【题目】}}
+
+\textbf{(1)} $h[n]=\dfrac{\sin(0.65\pi n)}{\pi n}$ 是理想低通（截止 $\omega_c=0.65\pi$）的冲激响应：
+\[
+H(e^{j\omega})=\sum_{n=-\infty}^{\infty}h[n]e^{-j\omega n}
+=\begin{cases}1, & \left|\omega\right|\le0.65\pi,\\[2pt]
+0, & 0.65\pi<\left|\omega\right|\le\pi,\end{cases}
+\quad\text{周期 }2\pi .
+\]
+$h[0]=\lim\limits_{x\to0}\dfrac{\sin(0.65\pi x)}{\pi x}=0.65$（不是 $1$！这是最容易写错的一点）。
+
+\textbf{(2)} $8$ 点均匀取样，取样间隔 $\Delta\omega=\dfrac{2\pi}{8}=\dfrac{\pi}{4}$：
+\[
+\omega_k=\frac{2\pi k}{8}=\frac{k\pi}{4},\qquad k=0,1,\dots,7 .
+\]
+逐个判断是否落在通带 $\left|\omega\right|\le0.65\pi$：
+
+\noindent
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+$k$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$\\
+\midrule
+$\omega_k$ & $0$ & $\pi/4$ & $\pi/2$ & $3\pi/4$ & $\pi$ & $5\pi/4$ & $3\pi/2$ & $7\pi/4$\\
+等效 $\omega_k\in[-\pi,\pi]$ & $0$ & $0.25\pi$ & $0.5\pi$ & $0.75\pi$ & $\pi$ & $-0.75\pi$ & $-0.5\pi$ & $-0.25\pi$\\
+$G[k]$ & $1$ & $1$ & $1$ & $0$ & $0$ & $0$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+
+\noindent
+$\Rightarrow\ G[k]=\left\{1,\ 1,\ 1,\ 0,\ 0,\ 0,\ 1,\ 1\right\}$。
+注意 $k=5,6,7$ 必须按\textbf{负频率}判断（$5\pi/4$ 等效 $-3\pi/4$），否则会全判成 $0$。
+
+\textbf{(3)} 因为 $G[k]$ 实且偶对称（$G[k]=G[8-k]$），$g[n]$ 为实序列。用 IDFT：
+\[
+g[n]=\frac18\sum_{k=0}^{7}G[k]e^{j2\pi kn/8}
+=\frac18\left[1+2\cos\frac{\pi n}{4}+2\cos\frac{\pi n}{2}\right].
+\]
+（$G[0]=1$ 单独成一项，$k=1,7$ 合成 $2\cos\frac{\pi n}{4}$，$k=2,6$ 合成 $2\cos\frac{\pi n}{2}$，$k=3,4,5$ 为 $0$。）
+
+逐个算：
+\begin{align*}
+g[0]&=\frac18\left[1+2+2\right]=\frac58=0.625,\\
+g[1]&=\frac18\left[1+2\cdot\frac{\sqrt2}{2}+0\right]=\frac{1+\sqrt2}{8}=0.30178,\\
+g[2]&=\frac18\left[1+0+2(-1)\right]=-\frac18=-0.125,\\
+g[3]&=\frac18\left[1-\sqrt2+0\right]=\frac{1-\sqrt2}{8}=-0.05178,\\
+g[4]&=\frac18\left[1-2+2\right]=\frac18=0.125,
+\end{align*}
+由对称性 $g[5]=g[3]$、$g[6]=g[2]$、$g[7]=g[1]$。即
+\[
+\boxed{g[n]=\left\{0.625,\ 0.3018,\ -0.125,\ -0.0518,\ 0.125,\ -0.0518,\ -0.125,\ 0.3018\right\}}
+\]
+
+\textbf{(4)} 流程：$H(e^{j\omega})\to$ 每 $\pi/4$ 取一点得 $G[k]\to$ IDFT($8$) $\to g[n]$。
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\small]
+\node[left] (in) at (-0.6,0) {$H(e^{j\omega})$};
+\node[draw,minimum width=2.0cm,minimum height=0.8cm] (s) at (2.0,0) {$\omega_k=\frac{2\pi k}{8}$ 取样};
+\node[draw,minimum width=1.9cm,minimum height=0.8cm] (i) at (5.1,0) {IDFT\ \(8\) 点};
+\draw[->] (in) -- (s);
+\draw[->] (s) -- node[above,font=\scriptsize]{$G[k]$} (i);
+\draw[->] (i) -- (7.2,0) node[right]{$g[n]$};
+\node[font=\scriptsize,below=3pt] at (2.0,-0.7) {$k=0,\dots,7$};
+\end{tikzpicture}
+\end{center}
+
+$g[n]$ 与 $h[n]$ 的关系是\textbf{时域周期化}（频域取样 $\Leftrightarrow$ 时域周期重复）：
+\[
+g[n]=\sum_{r=-\infty}^{\infty}h[n+8r]=h[n]+h[n\pm8]+h[n\pm16]+\cdots
+\]
+\textbf{验算} $n=0$：$h[0]=0.65$，而
+\[
+h[\pm8]=\frac{\sin(5.2\pi)}{\pm8\pi}=\frac{\sin(1.2\pi)}{\pm8\pi}=-0.02339\ (\text{两侧共}-0.04678),
+\]
+\[
+h[\pm16]=\frac{\sin(10.4\pi)}{\pm16\pi}=+0.01892\ (\text{共}+0.03784),
+\]
+累加 $0.65-0.0468+0.0378-\cdots=0.625$ \checkmark 与 $g[0]$ 一致
+（这是一个交替级数，收敛到 $0.625$，不是 $0.65$）。
+这就是频域取样必然带来的\textbf{时域混叠误差}：$g[n]\ne h[n]$。
+
+\textbf{(5) [扩充]} $g[n]$ 的支撑是 $n=0,\dots,7$，但它是\textbf{周期}为 $8$ 的序列，
+且 $g[4],g[5],g[6],g[7]$ 对应“负时间”部分（$g[-4]\sim g[-1]$），所以按 FIR 的观点它\textbf{不是因果的}。
+
+\noindent\textbf{是否线性相位}：$g[n]$ 是实偶序列（$g[n]=g[-n]$，循环意义），
+DFT $G[k]$ 为\textbf{实数}，即零相位 $\Rightarrow$ 是线性相位（群延迟为 $0$ 的特殊情形）。
+
+\noindent\textbf{改成因果线性相位 FIR}，两种做法：
+
+\emph{方案 A（推荐，长度取奇）}：改用 $N=9$ 点取样，$\omega_k=\frac{2\pi k}{9}$，
+$\left|\omega_k\right|\le0.65\pi\Rightarrow k\le2.925$，故
+\[
+G_9[k]=\left\{1,1,1,0,0,0,0,1,1\right\},
+\]
+IDFT 得 $g_9[n]$（周期 $9$、偶对称），再\textbf{循环右移 $4$ 位}得
+\[
+h_c[n]=g_9\left[(n-4)_9\right],
+\]
+长度 $9$、关于 $n=4$ 对称 $\Rightarrow$ 第一类线性相位，群延迟 $4$ 个采样。
+
+\emph{方案 B（保持 $8$ 点）}：$8$ 点只能做到 $\tau=(N-1)/2=3.5$ 的半采样延迟，
+在频域乘 $e^{-j2\pi k\cdot3.5/8}$，即令
+\[
+G_c[k]=G[k]\,e^{-j7\pi k/8},
+\]
+IDFT 后得到实序列（因 $G$ 偶对称，$G_c$ 满足共轭对称），且为\textbf{第二类}线性相位
+（$h[n]=h[7-n]$、$H(\pi)=0$，正好与 $G[4]=0$ 一致）。
+实际工程中更常用方案 A，因为整数群延迟便于对齐。
+
+\subsection*{\hypertarget{a11}{}解 11\hfill\small\hyperlink{p11}{【题目】}}
+
+\textbf{(1) [扩充]} 原型
+\[
+H_0(z)=1-2\cos\omega_0\,z^{-1}+z^{-2},\qquad
+z^2-2\cos\omega_0\,z+1=0\ \Rightarrow\ z=e^{\pm j\omega_0}.
+\]
+零点恰在\textbf{单位圆上}的 $e^{\pm j\omega_0}$，即 $z=e^{j\omega_0}$ 时 $H_0=0$，
+所以对频率 $\omega_0$ 的输入\textbf{完全抑制}（幅度为零，不是“衰减很多”）。
+这是 FIR 陷波器的构造原理：把一对零点精确放在单位圆的干扰频率处；
+代价是零点在圆上，陷波很窄但对频率偏差极敏感，且没有可调的“陷波宽度”。
+
+代入两个干扰频率：
+\[
+1000\ \text{Hz}:\ \omega_1=2\pi\frac{1000}{8000}=\frac{\pi}{4},\qquad
+2000\ \text{Hz}:\ \omega_2=2\pi\frac{2000}{8000}=\frac{\pi}{2}.
+\]
+
+\textbf{(2)} 一个二阶原型只能陷一个频率，同时抑制两个频率需\textbf{级联}两个原型：
+\[
+H_1(z)=1-2\cos\frac{\pi}{4}z^{-1}+z^{-2}=1-\sqrt2\,z^{-1}+z^{-2},
+\]
+\[
+H_2(z)=1-2\cos\frac{\pi}{2}z^{-1}+z^{-2}=1+0\cdot z^{-1}+z^{-2}=1+z^{-2},
+\]
+\[
+\boxed{H(z)=H_1(z)H_2(z)=1-\sqrt2z^{-1}+2z^{-2}-\sqrt2z^{-3}+z^{-4}}
+\]
+（卷积：$(1,-\sqrt2,1)*(1,0,1)=(1,-\sqrt2,1+1,-\sqrt2,1)$。）
+
+差分方程：
+\[
+\boxed{y[n]=x[n]-\sqrt2\,x[n-1]+2x[n-2]-\sqrt2\,x[n-3]+x[n-4]}
+\]
+冲激响应：
+\[
+h[n]=\delta[n]-\sqrt2\,\delta[n-1]+2\delta[n-2]-\sqrt2\,\delta[n-3]+\delta[n-4].
+\]
+
+\textbf{验证两个零点}：
+$z=e^{j\pi/4}$ 时 $H_1=0$；$z=e^{j\pi/2}=j$ 时 $H_2=1+j^{-2}=1-1=0$ \checkmark。
+两个频率上总传递函数为零 $\Rightarrow$ 完全抑制。
+
+\textbf{(3)} 系数\textbf{偶对称}（$1,-\sqrt2,2,-\sqrt2,1$）$\Rightarrow$ \textbf{线性相位}，第一类（长度 $5$ 奇、$h[n]=h[4-n]$）。
+
+群延迟：
+\[
+\tau_g=\frac{N-1}{2}=\frac{4}{2}=2\ \text{个采样}=\frac{2}{8000}\ \text{s}=0.25\ \text{ms}.
+\]
+要求 $<0.3$ ms，$0.25<0.3$ \checkmark \textbf{满足}。
+
+若只用单个二阶原型（只陷一个频率），$\tau_g=1$ 个采样 $=0.125$ ms，更小，但只能抑制一个频率。
+所以级联是“多陷一个频率”与“群延迟翻倍”之间的折中。
+
+\textbf{(4)} 长度 $10$ 的移动平均器：
+\[
+h_{MA}[n]=\frac{1}{10}\sum_{k=0}^{9}\delta[n-k],\qquad
+H_{MA}(z)=\frac{1}{10}\cdot\frac{1-z^{-10}}{1-z^{-1}},
+\]
+零点在 $1-z^{-10}=0$ 且 $z\ne1$ 处：
+\[
+z=e^{j2\pi k/10},\quad k=1,2,\dots,9
+\ \Rightarrow\ \omega=36^\circ,72^\circ,108^\circ,\dots,324^\circ .
+\]
+$1000$ Hz 对应 $\omega=45^\circ$，$2000$ Hz 对应 $90^\circ$，\textbf{都不在零点表里}，所以不能完全抑制。
+实测：
+\[
+\left|H_{MA}(e^{j\pi/4})\right|=0.1848\ (-14.67\ \text{\db}),\qquad
+\left|H_{MA}(e^{j\pi/2})\right|=0.1414\ (-16.99\ \text{\db}).
+\]
+对比本题级联 FIR 陷波器：在两个干扰频率处是 \textbf{$-\infty$ \db（精确为零）}。
+所以“移动平均能压一些，但压不干净；要精确陷波必须把零点放到指定频率上”。
+
+\textbf{(5) [扩充] IIR 锐化。} 把原型的零点保留、加一对极点把零点“拉近”单位圆：
+\[
+H(z)=K\frac{1-2\cos\omega_0z^{-1}+z^{-2}}{1-2r\cos\omega_0z^{-1}+r^2z^{-2}},\qquad
+K=\frac{1-2r\cos\omega_0+r^2}{2-2\cos\omega_0}
+\]
+（$K$ 由 $H(e^{j0})=1$ 定出：$z=1$ 时分子 $2-2\cos\omega_0$、分母 $1-2r\cos\omega_0+r^2$）。
+
+取 $\omega_0=\pi/4$、$r=0.95$：
+\[
+2r\cos\omega_0=2(0.95)(0.707107)=1.343503,\qquad r^2=0.9025,
+\]
+\[
+K=\frac{1-1.343503+0.9025}{2-1.414214}=\frac{0.558997}{0.585786}=0.954268 .
+\]
+所以
+\[
+\boxed{H(z)=0.954268\,\frac{1-1.414214z^{-1}+z^{-2}}{1-1.343503z^{-1}+0.9025z^{-2}}}
+\]
+极点 $z=0.95e^{\pm j\pi/4}$（模 $0.95<1$，因果稳定）。
+
+数值特性（已验算）：
+\[
+\left|H(e^{j0})\right|=1,\qquad \left|H(e^{j\pi})\right|=1.0037\ (+0.03\ \text{\db}),\qquad
+\left|H(e^{j\pi/4})\right|=0 .
+\]
+$-3$ \db 带宽：$935.2\sim1064.8$ Hz，即 $B=129.7$ Hz。
+
+$r$ 的作用（同一 $f_0=1000$ Hz）：
+
+\noindent
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$r$ & $0.80$ & $0.90$ & $0.95$ & $0.98$ & $0.99$\\
+\midrule
+$K$ & $0.8683$ & $0.9171$ & $0.9543$ & $0.9807$ & $0.9902$\\
+$-3$ \db 带宽/Hz & $500.9$ & $260.2$ & $129.7$ & $51.4$ & $25.6$\\
+\bottomrule
+\end{tabular}
+
+\noindent
+$r\to1$：极点贴近单位圆，陷波越窄、越“尖”，但对频率漂移越敏感、瞬态越长；
+$r$ 越小：陷波越宽、越平缓。
+$\omega_0$ 决定陷波\textbf{中心位置}，$r$ 决定陷波\textbf{宽度}——这是二阶陷波器唯一要记的两句话。
+
+\subsection*{\hypertarget{a12}{}解 12\hfill\small\hyperlink{p12}{【题目】}}
+
+\textbf{(1) [扩充] 公共准备。} 分母
+\[
+1-1.2z^{-1}+0.35z^{-2}=\left(1-0.5z^{-1}\right)\left(1-0.7z^{-1}\right),
+\]
+分子 $1+2z^{-1}+z^{-2}=(1+z^{-1})^2$。
+
+极点 $z=0.5$、$z=0.7$（均在单位圆内）$\Rightarrow$ \textbf{因果稳定}；
+零点 $z=-1$（二重）；$b_0=a_0=1$，$N=M=2$。
+
+差分方程（反馈系数取 $-a_k=+1.2$ 与 $-0.35$）：
+\[
+\boxed{y[n]=x[n]+2x[n-1]+x[n-2]+1.2\,y[n-1]-0.35\,y[n-2]}
+\]
+冲激响应（$h[n]=1.2h[n-1]-0.35h[n-2]+b_n$）：
+\[
+h[0]=1,\quad h[1]=1.2+2=3.2,\quad h[2]=1.2(3.2)-0.35+1=4.49 .
+\]
+这三个数后面用来逐结构验证等价性。
+
+\textbf{(2) [扩充] 直接 \RI 型。} 前馈链与反馈链各自独立，共 \textbf{4 个延时}：
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\small,scale=0.86,transform shape]
+\node[left] (xin) at (-1.0,2.0) {$x[n]$};
+\node[circle,fill,inner sep=1.3pt] (a0) at (0.6,2.0) {};
+\node[draw,minimum width=8mm,minimum height=5.5mm] (d1) at (1.9,2.0) {$z^{-1}$};
+\node[circle,fill,inner sep=1.3pt] (a1) at (3.2,2.0) {};
+\node[draw,minimum width=8mm,minimum height=5.5mm] (d2) at (4.5,2.0) {$z^{-1}$};
+\node[circle,fill,inner sep=1.3pt] (a2) at (5.8,2.0) {};
+\draw[->] (xin) -- (a0);
+\draw[->] (a0) -- (d1);
+\draw[->] (d1) -- (a1);
+\draw[->] (a1) -- (d2);
+\draw[->] (d2) -- (a2);
+\node[draw,minimum width=9mm,minimum height=4.5mm,font=\scriptsize] (m0) at (0.6,1.35) {$1$};
+\node[draw,minimum width=9mm,minimum height=4.5mm,font=\scriptsize] (m1) at (3.2,1.35) {$2$};
+\node[draw,minimum width=9mm,minimum height=4.5mm,font=\scriptsize] (m2) at (5.8,1.35) {$1$};
+\draw[->] (a0) -- (m0.north);
+\draw[->] (a1) -- (m1.north);
+\draw[->] (a2) -- (m2.north);
+\draw[thick] (0.6,0.7) -- (7.2,0.7);
+\draw[->] (m0.south) -- (0.6,0.7);
+\draw[->] (m1.south) -- (3.2,0.7);
+\draw[->] (m2.south) -- (5.8,0.7);
+\node[circle,draw,inner sep=1.3pt] (sum) at (7.2,0.7) {$+$};
+\draw[->] (sum) -- (8.1,0.7) node[right]{$y[n]$};
+\draw (8.1,0.7) -- (8.1,-1.5);
+\node[circle,fill,inner sep=1.3pt] (b0) at (6.9,-1.5) {};
+\node[draw,minimum width=8mm,minimum height=5.5mm] (d3) at (5.6,-1.5) {$z^{-1}$};
+\node[circle,fill,inner sep=1.3pt] (b1) at (4.3,-1.5) {};
+\node[draw,minimum width=8mm,minimum height=5.5mm] (d4) at (3.0,-1.5) {$z^{-1}$};
+\draw[->] (8.1,-1.5) -- (b0);
+\draw[->] (b0) -- (d3);
+\draw[->] (d3) -- (b1);
+\draw[->] (b1) -- (d4);
+\node[draw,minimum width=14mm,minimum height=4.5mm,font=\scriptsize] (n1) at (6.9,-0.45) {$1.2$};
+\node[draw,minimum width=14mm,minimum height=4.5mm,font=\scriptsize] (n2) at (4.3,-0.45) {$-0.35$};
+\draw[->] (b0) -- (n1.south);
+\draw[->] (b1) -- (n2.south);
+\draw[->] (n1.north) -- (6.9,0.7);
+\draw[->] (n2.north) -- (4.3,0.7);
+\foreach \p in {(3.2,0.7),(4.3,0.7),(5.8,0.7),(6.9,0.7)}{\node[circle,fill,inner sep=1pt] at \p {};}
+\node[font=\scriptsize,above] at (1.9,2.35) {前馈链};
+\node[font=\scriptsize,below] at (5.6,-1.85) {反馈链};
+\end{tikzpicture}
+\end{center}
+
+延时 $4$（前馈 $2$ + 反馈 $2$）、乘法器 $5$、二输入加法器 $4$。
+
+\textbf{(3) 直接 \RII 型（典范型）。} 两条链共用一组延时，\textbf{只需 2 个延时}：
+\[
+\begin{cases}
+w[n]=x[n]+1.2w[n-1]-0.35w[n-2]\\
+y[n]=w[n]+2w[n-1]+w[n-2]
+\end{cases}
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\small,scale=0.92,transform shape]
+\node[circle,draw,inner sep=1.3pt] (sum) at (0,0) {$+$};
+\node[circle,fill,inner sep=1.3pt] (w0) at (1.2,0) {};
+\node[draw,minimum width=9mm,minimum height=6mm] (z1) at (2.7,0) {$z^{-1}$};
+\node[circle,fill,inner sep=1.3pt] (w1) at (4.1,0) {};
+\node[draw,minimum width=9mm,minimum height=6mm] (z2) at (5.6,0) {$z^{-1}$};
+\node[circle,fill,inner sep=1.3pt] (w2) at (7.0,0) {};
+\draw[->] (-1.7,0) node[left]{$x[n]$} -- (sum);
+\draw (sum) -- (w0);
+\draw[->] (w0) -- (z1);
+\draw[->] (z1) -- (w1);
+\draw[->] (w1) -- (z2);
+\draw[->] (z2) -- (w2);
+\node[above left=1pt,font=\scriptsize] at (w0) {$w[n]$};
+\node[above left=1pt,font=\scriptsize] at (w1) {$w[n-1]$};
+\node[above left=1pt,font=\scriptsize] at (w2) {$w[n-2]$};
+\node[draw,minimum width=13mm,minimum height=5mm,font=\scriptsize] (a1) at (4.1,1.5) {$1.2$};
+\node[draw,minimum width=13mm,minimum height=5mm,font=\scriptsize] (a2) at (7.0,2.8) {$-0.35$};
+\draw[->] (w1) -- (a1.south);
+\draw[->] (w2) -- (a2.south);
+\draw[->] (a1.north) -- (4.1,2.1) -- (0,2.1) -- (sum.north);
+\draw (a2.north) -- (7.0,3.4) -- (1.0,3.4) -- (1.0,2.1);
+\node[circle,fill,inner sep=1pt] at (1.0,2.1) {};
+\node[draw,minimum width=11mm,minimum height=5mm,font=\scriptsize] (b0) at (1.2,-1.6) {$1$};
+\node[draw,minimum width=11mm,minimum height=5mm,font=\scriptsize] (b1) at (4.1,-1.6) {$2$};
+\node[draw,minimum width=11mm,minimum height=5mm,font=\scriptsize] (b2) at (7.0,-1.6) {$1$};
+\draw[->] (w0) -- (b0.north);
+\draw[->] (w1) -- (b1.north);
+\draw[->] (w2) -- (b2.north);
+\node[circle,draw,inner sep=1.3pt] (out) at (4.1,-2.9) {$+$};
+\draw[->] (b0.south) -- (1.2,-2.9) -- (out.west);
+\draw[->] (b1.south) -- (out.north);
+\draw[->] (b2.south) -- (7.0,-2.9) -- (out.east);
+\draw[->] (out.south) -- (4.1,-3.6) node[right]{$y[n]$};
+\end{tikzpicture}
+\end{center}
+
+延时 $2$、乘法器 $5$、加法器 $4$。\textbf{延时最少，是典范型}。
+
+\textbf{(4) [扩充] 转置直接 \RII 型。} 把直接 \RII 型的全部箭头反向、加法器与分支点互换，得状态方程
+\[
+\begin{cases}
+y[n]=x[n]+d_1[n-1]\\
+d_1[n]=2x[n]+1.2y[n]+d_2[n-1]\\
+d_2[n]=x[n]-0.35y[n]
+\end{cases}
+\]
+（第三个方程的 $d_2$ 前馈系数是 $b_2=1$，反馈系数是 $-a_2=-0.35$。）
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\small,scale=0.86,transform shape]
+\node[circle,draw,inner sep=1.3pt] (A1) at (1.5,1.0) {$+$};
+\node[draw,minimum width=9mm,minimum height=6mm] (D1) at (3.0,1.0) {$z^{-1}$};
+\node[circle,draw,inner sep=1.3pt] (A2) at (4.5,1.0) {$+$};
+\node[draw,minimum width=9mm,minimum height=6mm] (D2) at (6.0,1.0) {$z^{-1}$};
+\node[circle,draw,inner sep=1.3pt] (A3) at (7.5,1.0) {$+$};
+\draw[->] (A2) -- (D1);
+\draw[->] (D1) -- (A1);
+\draw[->] (A3) -- (D2);
+\draw[->] (D2) -- (A2);
+\draw[->] (A1) -- (0.2,1.0) node[left]{$y[n]$};
+\node[circle,fill,inner sep=1pt] (yb) at (0.2,1.0) {};
+\draw (yb) -- (0.2,2.7) -- (7.5,2.7);
+\node[draw,minimum width=13mm,minimum height=4.5mm,font=\scriptsize] (f1) at (4.5,2.0) {$1.2$};
+\node[draw,minimum width=13mm,minimum height=4.5mm,font=\scriptsize] (f2) at (7.5,2.0) {$-0.35$};
+\draw[->] (4.5,2.7) -- (f1.north);
+\draw[->] (f1.south) -- (A2.north);
+\draw[->] (7.5,2.7) -- (f2.north);
+\draw[->] (f2.south) -- (A3.north);
+\draw[->] (-1.3,-1.1) node[left]{$x[n]$} -- (7.5,-1.1);
+\node[draw,minimum width=9mm,minimum height=4.5mm,font=\scriptsize] (g0) at (1.5,-0.3) {$1$};
+\node[draw,minimum width=9mm,minimum height=4.5mm,font=\scriptsize] (g1) at (4.5,-0.3) {$2$};
+\node[draw,minimum width=9mm,minimum height=4.5mm,font=\scriptsize] (g2) at (7.5,-0.3) {$1$};
+\draw[->] (1.5,-1.1) -- (g0.south);
+\draw[->] (g0.north) -- (A1.south);
+\draw[->] (4.5,-1.1) -- (g1.south);
+\draw[->] (g1.north) -- (A2.south);
+\draw[->] (7.5,-1.1) -- (g2.south);
+\draw[->] (g2.north) -- (A3.south);
+\foreach \p in {(1.5,-1.1),(4.5,-1.1),(7.5,-1.1),(4.5,2.7),(7.5,2.7)}{\node[circle,fill,inner sep=1pt] at \p {};}
+\end{tikzpicture}
+\end{center}
+
+延时 $2$、乘法器 $5$、加法器 $3$。
+
+\textbf{递推验证}（$x=\delta$、零状态）：
+\[
+n=0:\ y[0]=1,\quad d_2[0]=1-0.35(1)=0.65,\quad d_1[0]=2(1)+1.2(1)+0=3.2 ;
+\]
+\[
+n=1:\ y[1]=0+d_1[0]=3.2=h[1]\ \checkmark,\quad
+d_2[1]=-0.35(3.2)=-1.12,\quad d_1[1]=1.2(3.2)+0.65=4.49 ;
+\]
+\[
+n=2:\ y[2]=d_1[1]=4.49=h[2]\ \checkmark .
+\]
+所以转置结构与原系统传递函数完全相同，只是内部状态变量不同。
+
+\textbf{(5) 级联型。} 分子、分母各自成节：
+\[
+H(z)=\underbrace{\frac{1+z^{-1}}{1-0.5z^{-1}}}_{H_1(z)}
+\cdot\underbrace{\frac{1+z^{-1}}{1-0.7z^{-1}}}_{H_2(z)}
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\small,scale=0.92,transform shape]
+\draw[->] (-2.2,0) node[left]{$x[n]$} -- (-1.6,0);
+\node[draw,minimum width=3.0cm,minimum height=1.2cm] (h1) at (0.3,0) {$H_1(z)=\dfrac{1+z^{-1}}{1-0.5z^{-1}}$};
+\node[draw,minimum width=3.0cm,minimum height=1.2cm] (h2) at (5.2,0) {$H_2(z)=\dfrac{1+z^{-1}}{1-0.7z^{-1}}$};
+\draw[->] (-1.6,0) -- (h1.west);
+\draw[->] (h1.east) -- (h2.west);
+\draw[->] (h2.east) -- (7.4,0) node[right]{$y[n]$};
+\end{tikzpicture}
+\end{center}
+
+每节用直接 \RII 型实现需 $1$ 个延时，两节共 \textbf{2 个延时}、$6$ 个乘法器、$4$ 个加法器。
+级联型的好处：每对零极点\textbf{独立可调}（要改陷波深度只动一节），且便于分散动态范围。
+
+\textbf{(6) [扩充] 并联型。} 分子分母同阶，先做多项式除法：
+\[
+H(z)=1+\frac{3.2z^{-1}+0.65z^{-2}}{\left(1-0.5z^{-1}\right)\left(1-0.7z^{-1}\right)} .
+\]
+验算：$1\times\left(1-1.2z^{-1}+0.35z^{-2}\right)+\left(3.2z^{-1}+0.65z^{-2}\right)
+=1+2z^{-1}+z^{-2}$ \checkmark。
+
+再对余项部分分式（以 $z$ 为变量写更清楚）：
+\[
+\frac{3.2z+0.65}{(z-0.5)(z-0.7)}=\frac{\beta_1}{z-0.5}+\frac{\beta_2}{z-0.7},
+\]
+\[
+\beta_1=\frac{3.2(0.5)+0.65}{0.5-0.7}=\frac{2.25}{-0.2}=-11.25,\qquad
+\beta_2=\frac{3.2(0.7)+0.65}{0.7-0.5}=\frac{2.89}{0.2}=14.45 .
+\]
+因为 $\dfrac{\beta}{z-p}=\dfrac{\beta z^{-1}}{1-pz^{-1}}$，最终
+\[
+\boxed{H(z)=1-\frac{11.25z^{-1}}{1-0.5z^{-1}}+\frac{14.45z^{-1}}{1-0.7z^{-1}}}
+\]
+这里的 $z^{-1}$ 因子是“分子分母同阶”的必然产物，\textbf{不能}写成 $\dfrac{14.45}{1-0.7z^{-1}}$（那会多出一个直通项）。
+
+\textbf{校验}：
+\[
+z=1:\ 1-\frac{11.25}{0.5}+\frac{14.45}{0.3}=1-22.5+48.167=26.667
+=\frac{4}{1-1.2+0.35}=26.667\ \checkmark
+\]
+\[
+z\to\infty:\ 1+0+0=1=\frac{b_0}{a_0}\ \checkmark
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\small]
+\node[circle,fill,inner sep=1.3pt] (sp) at (0,0) {};
+\draw[->] (-1.6,0) node[left]{$x[n]$} -- (sp);
+\node[draw,minimum width=1.3cm,minimum height=0.7cm] (q0) at (2.7,1.6) {$1$};
+\node[draw,minimum width=3.0cm,minimum height=0.7cm] (q1) at (3.4,0) {$\dfrac{-11.25z^{-1}}{1-0.5z^{-1}}$};
+\node[draw,minimum width=3.0cm,minimum height=0.7cm] (q2) at (3.4,-1.6) {$\dfrac{14.45z^{-1}}{1-0.7z^{-1}}$};
+\draw[->] (sp) |- (q0.west);
+\draw[->] (sp) -- (q1.west);
+\draw[->] (sp) |- (q2.west);
+\node[circle,draw,inner sep=1.3pt] (s2) at (6.2,0) {$+$};
+\draw[->] (q0.east) -| (s2.north);
+\draw[->] (q1.east) -- (s2.west);
+\draw[->] (q2.east) -| (s2.south);
+\draw[->] (s2) -- (7.1,0) node[right]{$y[n]$};
+\end{tikzpicture}
+\end{center}
+
+并联型共 \textbf{2 个延时}、$4$ 个乘法器、$2$ 个加法器：极点分别落在各支路，便于单独控制，
+但零点不能单独调整。
+
+\textbf{(7) 五种结构对比。}
+
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+结构 & 延时 & 乘法器 & 加法器 & 特点\\
+\midrule
+直接 \RI 型 & $4$ & $5$ & $4$ & 结构直观，延时最多\\
+直接 \RII 型 & $\mathbf{2}$ & $5$ & $4$ & \textbf{延时最少}（典范型）\\
+转置直接 \RII 型 & $2$ & $5$ & $3$ & 同一函数，系数灵敏度低\\
+级联型 & $2$ & $6$ & $4$ & 零极点独立可调\\
+并联型 & $2$ & $4$ & $2$ & 极点独立，零点难控\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent（乘法器数目按“非 $1$ 的系数个数”计；直接型里 $b_0=b_2=1$ 的支路可省，
+但按教材习惯仍计入 $5$ 个位置。）
+
+\textbf{要点}：
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item 反馈系数是 $-a_k$：$a_1=-1.2$ 时图上写 $+1.2$；$a_2=0.35$ 时图上写 $-0.35$。
+        整体反号是这一题最常见的错误。
+  \item 直接 \RI 型 = 两条独立延时链（$N+M=4$）；直接 \RII 型 = 合成一条中间变量链（$\max(N,M)=2$）。
+  \item 并联型\textbf{必须先做多项式除法}，同阶时会出现常数直通项（本例 $1$），漏掉它 $b_0$ 就不对。
+  \item 结构只反映差分方程，\textbf{不反映 ROC}；同一框图可以对应稳定或不稳定系统，判稳定要另看极点。
+  \item 验证结构是否画对，最省事的办法是算前三个 $h[n]=\{1,\,3.2,\,4.49\}$ 对照。
+\end{enumerate}
+\subsection*{\hypertarget{a13}{}解 13\hfill\small\hyperlink{p13}{【题目】}}
+
+\textbf{(1) 列表法。} 把 $h$ 固定，让 $x$ 的每个抽头依次“错位一行”去乘整条 $h$：
+
+\noindent
+\begin{tabular}{@{}c|cccccc@{}}
+\toprule
+$n$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+$x[0]h[n]$ & $1$ & $1$ & $1$ & $1$ & $0$ & $0$\\
+$x[1]h[n-1]$ & $0$ & $2$ & $2$ & $2$ & $2$ & $0$\\
+$x[2]h[n-2]$ & $0$ & $0$ & $1$ & $1$ & $1$ & $1$\\
+\midrule
+$y[n]$ & $1$ & $3$ & $4$ & $4$ & $3$ & $1$\\
+\bottomrule
+\end{tabular}
+
+\noindent
+每一列上下相加即得 $y[n]$。长度校核：$L+M-1=3+4-1=6$ \checkmark
+\[
+\boxed{y[n]=\left\{1,\ 3,\ 4,\ 4,\ 3,\ 1\right\}}
+\]
+
+\textbf{(2) 4 点圆周卷积。} 圆周卷积等于线性卷积按周期 $4$“折叠相加”：
+\[
+y_c[n]=\sum_{r=-\infty}^{\infty}y[n+4r],\qquad n=0,1,2,3 .
+\]
+\begin{align*}
+y_c[0]&=y[0]+y[4]=1+3=4,\\
+y_c[1]&=y[1]+y[5]=3+1=4,\\
+y_c[2]&=y[2]=4,\\
+y_c[3]&=y[3]=4 .
+\end{align*}
+\[
+\boxed{y_c[n]=\left\{4,\ 4,\ 4,\ 4\right\}}
+\]
+物理意义：$x$ 只有 $3$ 点、$h$ 有 $4$ 点，线性卷积要 $6$ 点才装得下；强行用 $4$ 点，
+第 $5$、$6$ 个值（$n=4,5$）被“卷回”到 $n=0,1$，与原来的值叠加，所以出现时域混叠。
+只有 $N\ge L+M-1$ 时圆周卷积才等于线性卷积。
+
+\textbf{(3)} 基 2 FFT 做线性卷积，必须先补零到
+\[
+N\ge L+M-1=6\ \Rightarrow\ N=8\ (2^{3}),
+\]
+再用 $8$ 点 FFT 算 $X[k]H[k]$ 后 IFFT。若取 $N=4$，就是第 (2) 问那种混叠，结果错。
+
+\textbf{(4) 验证。} $4$ 点 DFT（$W_4=-j$）：
+\[
+X[k]=\left\{4,\ 1-2j-1=-2j,\ 1-2+1=0,\ 1+2j-1=2j\right\}
+\]
+\[
+H[k]=\left\{4,\ 1+(-j)+(-1)+j=0,\ 1-1+1-1=0,\ 0\right\}
+\]
+（$h=\{1,1,1,1\}$，除 $k=0$ 外全为零。）
+
+乘积 $X[k]H[k]=\{16,0,0,0\}$，IDFT：
+\[
+\frac14\left\{16,\ 16,\ 16,\ 16\right\}=\left\{4,4,4,4\right\}=y_c[n]\ \checkmark
+\]
+
+\subsection*{\hypertarget{a14}{}解 14\hfill\small\hyperlink{p14}{【题目】}}
+
+\textbf{(1) $y[n]=\sum\limits_{m=n_0}^{n}x[m]$（累加器）}
+
+\emph{线性}：设 $x=ax_1+bx_2$，则
+\[
+y[n]=a\sum_{m=n_0}^{n}x_1[m]+b\sum_{m=n_0}^{n}x_2[m]=ay_1[n]+by_2[n]\ \checkmark
+\]
+
+\emph{时不变}：先移位再系统
+\[
+T\{x[n-k]\}=\sum_{m=n_0}^{n}x[m-k]\overset{p=m-k}{=}\sum_{p=n_0-k}^{n-k}x[p],
+\]
+而先系统再移位
+\[
+y[n-k]=\sum_{m=n_0}^{n-k}x[m] .
+\]
+两者\textbf{求和下限不同}（$n_0-k$ 与 $n_0$），少加了 $x[n_0-k]\sim x[n_0-1]$ 这一段，
+所以 $n_0$ 有限时\textbf{时变}。
+
+但若 $n_0=-\infty$，上下限都是 $-\infty$，两者相等 $\Rightarrow$ \textbf{时不变}。
+所以累加器是否时不变，全看下限是否从 $-\infty$ 开始。
+
+\emph{因果}：$y[n]$ 只用到 $x[m]$，$m\le n$，$\Rightarrow$ \textbf{因果}（$n_0$ 取任何值，包括 $-\infty$）。
+
+\emph{稳定}：取 $x[n]=u[n]$（有界，幅度 $1$），则 $y[n]=n-n_0+1$，$n\to\infty$ 时无界，
+$\Rightarrow$ \textbf{不稳定}。$n_0=-\infty$ 时 $y[n]=\sum_{-\infty}^{n}u[m]$ 更是无穷大。
+
+\textbf{(2) 四个系统}
+
+\noindent
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+系统 & 线性 & 时不变 & 因果 & 稳定 & 关键依据\\
+\midrule
+$y=x^{2}[n]$ & 否 & 是 & 是 & 是 & $T\{ax\}=a^{2}x^{2}\ne a\,x^{2}$；$\lvert y\rvert\le M^{2}$\\
+$y=x[n]\sin\!\left(\frac{2\pi n}{9}+\frac{\pi}{7}\right)$ & 是 & 否 & 是 & 是 & 系数随 $n$ 变；$\lvert y\rvert\le\lvert x\rvert$\\
+$y=x[-n]$ & 是 & 否 & 否 & 是 & 时间反转，$n<0$ 时用到未来\\
+$y=x[n^{2}]$ & 是 & 否 & 否 & 是 & $n=2$ 时用 $x[4]$；$n^{2}>n$（$n\ge2$）\\
+\bottomrule
+\end{tabular}
+
+\noindent
+逐个说明要点：
+
+$x^{2}[n]$：非线性是“平方”；但只要输入有界、输出必有界，且不涉及未来，所以其余三条成立。
+
+乘 $\sin(\cdot)$：关于 $x$ 是线性的（系数只是 $n$ 的函数），但 $n$ 一变系数就变 $\Rightarrow$ 时变。
+这类“线性时变”系统在通信里很常见（调制）。
+
+$x[-n]$：若 $x[n]=u[n]$，则 $y[-1]=x[1]=1$，用到了 $n=1$ 的未来值 $\Rightarrow$ 非因果。
+
+$x[n^{2}]$：$n=2$ 时 $y[2]=x[4]$，明显用到未来；同时 $y[3]=x[9]$，抽头间隔非线性 $\Rightarrow$ 时变。
+
+\textbf{(3) 三种判据的分工}
+
+\noindent
+\begin{tabular}{@{}p{2.8cm}p{5.4cm}p{5.2cm}@{}}
+\toprule
+判据 & 能判 & 不能判 / 前提\\
+\midrule
+定义法 & 线性、时不变、因果、稳定（全部四条） & 计算量大，但唯一能判“线性/时不变”的方法\\
+冲激响应法 & 因果（$h[n]=0,\ n<0$）、稳定（$\sum\lvert h\rvert<\infty$） & \textbf{只对 LTI 有效}；时变系统的 $h$ 不能单独刻画系统\\
+$H(z)$/零极点法 & 因果（ROC 在最外极点外、含 $\infty$）、稳定（ROC 含单位圆）、最小相位、全通、线性相位 & 必须同时给定 ROC，否则同一 $H(z)$ 可对应因果/反因果/双边三种系统\\
+\bottomrule
+\end{tabular}
+
+\noindent
+三者关系：定义法最根本；$h[n]$ 是 LTI 的特化；$H(z)$ 是 $h[n]$ 的 $z$ 变换，
+所以后两者都以“已确认是 LTI”为前提。题目若先问“是否线性时不变”，必须先答定义法，
+不能直接写 $H(z)$。
+
+\subsection*{\hypertarget{a15}{}解 15\hfill\small\hyperlink{p15}{【题目】}}
+
+\textbf{(1) 判断}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item “基 2 FFT 要求长度为 $2$ 的整数次幂”——\textbf{正确}。
+        注意是“整数次幂”$N=2^{m}$，不是“$2$ 的整数倍”（$6$ 是 $2$ 的倍数但不能基 2 FFT）。
+  \item “FFT 与直接 DFT 的数值结果相同”——\textbf{正确}。FFT 只是 DFT 的快速算法，
+        理论上完全等价，浮点实现只有舍入误差差别。
+  \item “FFT 是 DTFT 的快速算法”——\textbf{错误}。FFT 算的是 \textbf{DFT}（离散频率、有限长）；
+        DTFT 是连续频率函数，无法用有限点算法“算完”，只能取样近似。
+  \item “利用了旋转因子 $W_N$ 的周期性与对称性”——\textbf{正确}。
+        $W_N^{k+N}=W_N^{k}$、$W_N^{k+N/2}=-W_N^{k}$，正是这两条把乘法量从 $N^{2}$ 降到 $\frac N2\log_2N$。
+\end{enumerate}
+
+\textbf{(2) 4 点 DIT 蝶形流图。} 输入按\textbf{码位倒置}排成 $x[0],x[2],x[1],x[3]$：
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\small,scale=1.1,transform shape]
+\node[left] at (-0.2,4.4) {$x[0]$};
+\node[left] at (-0.2,3.0) {$x[2]$};
+\node[left] at (-0.2,1.6) {$x[1]$};
+\node[left] at (-0.2,0.2) {$x[3]$};
+\node[font=\scriptsize] at (1.5,5.05) {第 1 级};
+\draw[->] (0,4.4) -- (3.0,3.2);
+\draw[->] (0,3.0) -- (3.0,4.2);
+\draw[->] (0,1.6) -- (3.0,0.4);
+\draw[->] (0,0.2) -- (3.0,1.4);
+\node[circle,fill,inner sep=1.1pt] at (3.0,4.2) {};
+\node[circle,fill,inner sep=1.1pt] at (3.0,3.2) {};
+\node[circle,fill,inner sep=1.1pt] at (3.0,1.4) {};
+\node[circle,fill,inner sep=1.1pt] at (3.0,0.4) {};
+\node[font=\scriptsize,fill=white,inner sep=1pt,anchor=south east] at (3.0,4.2) {$a_0$};
+\node[font=\scriptsize,fill=white,inner sep=1pt,anchor=north east] at (3.0,3.2) {$a_1$};
+\node[font=\scriptsize,fill=white,inner sep=1pt,anchor=south east] at (3.0,1.4) {$b_0$};
+\node[font=\scriptsize,fill=white,inner sep=1pt,anchor=north east] at (3.0,0.4) {$b_1$};
+\node[font=\scriptsize] at (4.9,5.05) {第 2 级};
+\draw[->] (3.4,4.2) -- (6.4,1.6);
+\draw[->] (3.4,1.4) -- (6.4,4.2);
+\draw[->] (3.4,3.2) -- (6.4,0.2);
+\draw[->] (3.4,0.4) -- (6.4,3.0);
+\node[font=\scriptsize,fill=white,inner sep=1pt] at (4.0,0.85) {$W_4^{1}=-j$};
+\node[right] at (6.4,4.2) {$X[0]$};
+\node[right] at (6.4,3.0) {$X[1]$};
+\node[right] at (6.4,1.6) {$X[2]$};
+\node[right] at (6.4,0.2) {$X[3]$};
+\end{tikzpicture}
+\end{center}
+
+\noindent 每一处交叉的两条线表示一个蝶形：上端输出为\textbf{和}、下端输出为\textbf{差}。
+对应运算：
+\[
+\begin{aligned}
+a_0&=x[0]+x[2], & a_1&=x[0]-x[2],\\
+b_0&=x[1]+x[3], & b_1&=x[1]-x[3],\\
+X[0]&=a_0+b_0, & X[2]&=a_0-b_0,\\
+X[1]&=a_1+W_4^{1}b_1=a_1-jb_1, & X[3]&=a_1+W_4^{3}b_1=a_1+jb_1 .
+\end{aligned}
+\]
+
+\textbf{(3) 运算量。} $N=2^{m}$ 时共 $m=\log_2N$ 级，每级 $\frac N2$ 个蝶形，每个蝶形 $1$ 次复乘、$2$ 次复加：
+\[
+\text{复乘}=\frac N2\log_2N,\qquad \text{复加}=N\log_2N .
+\]
+直接 DFT：$N^{2}$ 次复乘、$N(N-1)$ 次复加。
+
+\noindent
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$N$ & FFT 复乘 & 直接 DFT 复乘 & 加速比\\
+\midrule
+$4$ & $4$ & $16$ & $4$\\
+$8$ & $12$ & $64$ & $5.3$\\
+$1024$ & $5120$ & $1048576$ & $\approx205$\\
+\bottomrule
+\end{tabular}
+
+\subsection*{\hypertarget{a16}{}解 16\hfill\small\hyperlink{p16}{【题目】}}
+
+\textbf{(1)} 直接按定义：
+\[
+X(z)=\sum_{n=0}^{\infty}r^{n}e^{-j\omega_0n}z^{-n}
+=\sum_{n=0}^{\infty}\left(re^{-j\omega_0}z^{-1}\right)^{n}
+=\frac{1}{1-re^{-j\omega_0}z^{-1}},
+\]
+等比级数收敛要求 $\left|re^{-j\omega_0}z^{-1}\right|<1$，即
+\[
+\boxed{X(z)=\frac{1}{1-re^{-j\omega_0}z^{-1}},\qquad \text{ROC}:\ \lvert z\rvert>r }
+\]
+极点 $z=re^{-j\omega_0}$（模 $r$、辐角 $-\omega_0$），零点 $z=0$。
+$r=1$ 时 ROC 退化为 $\lvert z\rvert>1$，极点恰在单位圆上，对应等幅振荡。
+
+\textbf{(2)} 分母求根：
+\[
+z^{2}+0.9z+0.18=0\ \Rightarrow\ z=\frac{-0.9\pm\sqrt{0.81-0.72}}{2}=\frac{-0.9\pm0.3}{2}
+\ \Rightarrow\ z=-0.3,\ -0.6 .
+\]
+部分分式（记 $u=z^{-1}$）：
+\[
+X(z)=\frac{7+3.6u}{(1+0.3u)(1+0.6u)}=\frac{A}{1+0.3u}+\frac{B}{1+0.6u},
+\]
+\[
+A=\left.\frac{7+3.6u}{1+0.6u}\right|_{u=-1/0.3}=\frac{7-12}{1-2}=5,\qquad
+B=\left.\frac{7+3.6u}{1+0.3u}\right|_{u=-1/0.6}=\frac{7-6}{1-0.5}=2 .
+\]
+校核 $A+B=7$ \checkmark。因果序列取“极点在外的 ROC”：
+\[
+\boxed{x[n]=5(-0.3)^{n}u[n]+2(-0.6)^{n}u[n],\qquad \lvert z\rvert>0.6 }
+\]
+ROC 半径取\textbf{最外}极点 $0.6$，正好包含单位圆 $\Rightarrow$ 该因果系统稳定。
+
+\textbf{(3)} 分母求根：
+\[
+z^{2}-4.5z+2=0\ \Rightarrow\ z=\frac{4.5\pm\sqrt{20.25-8}}{2}=\frac{4.5\pm3.5}{2}
+\ \Rightarrow\ z=4,\ 0.5 .
+\]
+写成 $u=z^{-1}$ 的形式，先把分母按 $\lvert z\rvert$ 从大到小的极点因式分解：
+\[
+X(z)=\frac{1-0.3u}{4(1-0.25u)(1-2u)}
+=\frac{1}{4}\left[\frac{1/35}{1-0.25u}+\frac{34/35}{1-2u}\right]
+\]
+（系数求法同上：$u=4$ 处得 $1/35$，$u=0.5$ 处得 $34/35$。）
+
+三种 ROC：
+
+\noindent
+\begin{tabular}{@{}p{2.6cm}p{7.6cm}p{2.4cm}@{}}
+\toprule
+ROC & $x[n]$ & 性质\\
+\midrule
+$\lvert z\rvert>4$ & $\dfrac{1}{140}(0.25)^{n}u[n]+\dfrac{17}{70}2^{n}u[n]$ & 因果、不稳定\\
+$0.5<\lvert z\rvert<4$ & $\dfrac{1}{140}(0.25)^{n}u[n]-\dfrac{17}{70}2^{n}u[-n-1]$ & 双边、稳定\\
+$\lvert z\rvert<0.5$ & $-\dfrac{1}{140}(0.25)^{n}u[-n-1]-\dfrac{17}{70}2^{n}u[-n-1]$ & 反因果、不稳定\\
+\bottomrule
+\end{tabular}
+
+\noindent
+要点：同一 $X(z)$ 配三种 ROC 得到三个不同系统，所以\textbf{只给 $H(z)$ 不给 ROC 无法确定系统}。
+只有中间那条 ROC 含单位圆，对应稳定系统——这也是“先看单位圆落在哪个环带”的用法。
+
+\subsection*{\hypertarget{a17}{}解 17\hfill\small\hyperlink{p17}{【题目】}}
+
+\textbf{(1)} 两个零点 $\pm j$ 给分子 $s^{2}+1$，两个极点给分母，再配增益 $K$：
+\[
+H_a(s)=K\frac{s^{2}+1}{\left(s+\frac12\right)\left(s+\frac13\right)} .
+\]
+零频（$s=0$）：
+\[
+H_a(0)=K\frac{1}{\frac12\cdot\frac13}=6K=1\ \Rightarrow\ K=\frac16 .
+\]
+\[
+\boxed{H_a(s)=\frac{1}{6}\cdot\frac{s^{2}+1}{\left(s+\frac12\right)\left(s+\frac13\right)}}
+\]
+
+\textbf{(2)} $T=2$ 时双线性化为
+\[
+s=\frac{2}{T}\cdot\frac{1-z^{-1}}{1+z^{-1}}=\frac{1-u}{1+u},\qquad u=z^{-1}.
+\]
+逐块代入：
+\[
+s^{2}+1=\frac{(1-u)^{2}+(1+u)^{2}}{(1+u)^{2}}=\frac{2(1+u^{2})}{(1+u)^{2}},
+\]
+\[
+\left(s+\frac12\right)\left(s+\frac13\right)
+=\frac{\left(1.5-0.5u\right)\left(\frac43-\frac{2u}{3}\right)}{(1+u)^{2}}
+=\frac{2-\frac53u+\frac13u^{2}}{(1+u)^{2}} .
+\]
+于是
+\[
+H(z)=\frac16\cdot\frac{2(1+u^{2})}{2-\frac53u+\frac13u^{2}}
+=\frac{1+u^{2}}{6-5u+u^{2}},
+\]
+\[
+\boxed{H(z)=\frac{1+z^{-2}}{6-5z^{-1}+z^{-2}}}
+\]
+分母求根：$z^{2}-5z+6=0\Rightarrow z=2,3$，故\textbf{极点} $z=\dfrac12,\dfrac13$；
+分子 $1+z^{-2}=0\Rightarrow z^{2}=-1$，故\textbf{零点} $z=\pm j$。
+
+校核：$H(1)=\dfrac{2}{6-5+1}=1$ \checkmark（零频增益保持）。
+极点映射也可直接验：$z=\dfrac{2+Ts}{2-Ts}=\dfrac{1+s}{1-s}$，
+$s=-\frac12\to z=\frac13$，$s=-\frac13\to z=\frac12$ \checkmark。
+
+\textbf{(3)} 关键点：
+
+\noindent
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\omega$ & $z$ & $H$ & 幅度 \\
+\midrule
+$0$ & $1$ & $\dfrac{2}{2}=1$ & $0$ \db \\
+$\pi/2$ & $j$ & $\dfrac{1-1}{6-5j-1}=0$ & $-\infty$（陷波）\\
+$\pi$ & $-1$ & $\dfrac{2}{6+5+1}=\dfrac16$ & $-15.6$ \db\\
+\bottomrule
+\end{tabular}
+
+\noindent
+$\omega=\pi/2$ 处分子为零、输出全无，两侧迅速回升，$\omega=0$ 与 $\omega=\pi$ 分别回到 $1$ 与 $1/6$。
+所以这是\textbf{带阻（陷波）滤波器}，凹口落在 $\omega=\pi/2$（即 $f=f_s/4$）。
+
+判别要点：\textbf{零点在单位圆上}（$\lvert z\rvert=1$）必然在该频率处产生\textbf{精确的零增益}，
+这是陷波器与一般带阻的分界；零点不在圆上就只是“衰减较深”。
+
+\textbf{(4) 频率压缩与稳定性}
+
+把 $z=e^{j\omega}$ 代入 $s=\frac2T\frac{1-z^{-1}}{1+z^{-1}}$：
+\[
+s=j\frac{2}{T}\tan\frac{\omega}{2}\ \Longrightarrow\ \Omega=\frac{2}{T}\tan\frac{\omega}{2},
+\qquad \omega=2\arctan\frac{\Omega T}{2}.
+\]
+$\Omega$ 从 $0\to\infty$ 时 $\omega$ 只从 $0\to\pi$，整个右半 $s$ 平面被\textbf{压进} $0\sim\pi$，
+所以不存在混叠（这是双线性相对脉冲响应不变法的最大优点），代价是高频段被严重压缩（畸变），
+设计时必须先\textbf{预畸变}。
+
+稳定性：$z=\dfrac{2+Ts}{2-Ts}$，当 $\operatorname{Re}s<0$ 时
+\[
+\lvert z\rvert^{2}=\frac{(2+T\sigma)^{2}+(T\Omega)^{2}}{(2-T\sigma)^{2}+(T\Omega)^{2}}<1\ (\sigma<0),
+\]
+即\textbf{左半 $s$ 平面 $\to$ 单位圆内}。映射是一一对应的分式线性变换，所以原本稳定的
+模拟滤波器\textbf{一定}变成稳定数字滤波器，不会因变换而失稳。
+
+\subsection*{\hypertarget{a18}{}解 18\hfill\small\hyperlink{p18}{【题目】}}
+
+\textbf{(1) 预畸变。} 先换算数字角频率：
+\[
+\omega_p=\frac{2\pi\cdot500}{1500}=\frac{2\pi}{3},\qquad
+\omega_s=\frac{2\pi\cdot700}{1500}=2.932\ \text{rad}.
+\]
+取 $T=1$，$\Omega=\frac2T\tan\frac{\omega}{2}$：
+\[
+\Omega_p=2\tan\frac{\pi}{3}=2\times1.7321=3.4641,
+\]
+\[
+\Omega_s=2\tan(1.4661)=2\times9.5144=19.0288 .
+\]
+比值 $\dfrac{\Omega_s}{\Omega_p}=5.493$。
+
+\textbf{(2) 阶数与 $\Omega_c$ 区间}
+\[
+n\ge\frac{\lg\left[\dfrac{10^{\alpha_s/10}-1}{10^{\alpha_p/10}-1}\right]}{2\lg\left(\Omega_s/\Omega_p\right)}
+=\frac{\lg\left(\dfrac{999}{0.25893}\right)}{2\lg 5.493}
+=\frac{3.5864}{1.4797}=2.42\ \Rightarrow\ n=3 .
+\]
+（阶数必须\textbf{向上取整}，取 $n=2$ 时阻带达不到。）
+
+$\Omega_c$ 的允许区间由两个边界不等式反解：
+\[
+\frac{\Omega_p}{\left(10^{\alpha_p/10}-1\right)^{1/2n}}\le\Omega_c\le
+\frac{\Omega_s}{\left(10^{\alpha_s/10}-1\right)^{1/2n}},
+\]
+代入 $n=3$：
+\[
+\frac{3.4641}{0.25893^{1/6}}\le\Omega_c\le\frac{19.0288}{999^{1/6}}
+\ \Longrightarrow\ 4.337\le\Omega_c\le6.020 .
+\]
+
+\textbf{(3) 传递函数。} 三阶巴特沃斯（取 $\Omega_c=4.5$，落在区间内）：
+\[
+H_a(s)=\frac{\Omega_c^{3}}{(s+\Omega_c)\left(s^{2}+\Omega_cs+\Omega_c^{2}\right)}
+=\frac{91.125}{(s+4.5)\left(s^{2}+4.5s+20.25\right)} .
+\]
+极点：$s_1=-4.5$，$s_{2,3}=4.5e^{\pm j2\pi/3}=-2.25\pm j3.897$。
+
+双线性 $s=2\dfrac{1-z^{-1}}{1+z^{-1}}$，极点映射 $z_k=\dfrac{2+s_k}{2-s_k}$：
+\[
+s_1=-4.5\to z_1=-0.3846,\qquad
+s_{2,3}=-2.25\pm j3.897\to z_{2,3}=-0.4887\pm j0.4688\ (\lvert z\rvert=0.6775).
+\]
+零点：$s\to\infty$ 三重映射到 $z=-1$ 三重。由 $H(1)=1$ 定增益 $K$：
+\[
+K=\frac{\prod_{k}\lvert 1-z_k\rvert}{8}=\frac{1.3846\times2.4360}{8}=0.4216,
+\]
+\[
+\boxed{H(z)=\frac{0.4216\left(1+z^{-1}\right)^{3}}
+{\left(1+0.3846z^{-1}\right)\left(1+0.9774z^{-1}+0.4590z^{-2}\right)}}
+\]
+
+\textbf{(4) 验算}
+\[
+\alpha(500)=10\lg\left[1+\left(\frac{3.4641}{4.5}\right)^{6}\right]
+=10\lg(1+0.2076)=0.82\ \text{\db}\le1\ \text{\db}\ \checkmark
+\]
+\[
+\alpha(700)=10\lg\left[1+\left(\frac{19.0288}{4.5}\right)^{6}\right]
+=10\lg(1+5717)=37.6\ \text{\db}\ge30\ \text{\db}\ \checkmark
+\]
+两项都满足，说明 $n=3$、$\Omega_c=4.5$ 可行。$\Omega_c$ 取得越靠近下界，通带越临界、阻带余量越大；反之亦然。
+
+\textbf{(5) 为什么不用脉冲响应不变法。} 该方法按 $z=e^{sT}$ 映射，把 $s$ 平面宽度为
+$2\pi/T$ 的条带搬进单位圆，\textbf{每个条带都叠加一次}，导致频谱混叠。
+本题 $f_s$ 只有 $1500$ Hz、$700$ Hz 距 Nyquist 只有 $50$ Hz，模拟原型的拖尾会直接叠进基带，
+阻带衰减无法保证；而且它只对“带限且衰减足够快”的原型有效。
+双线性把整条虚轴压进 $[0,\pi]$，不存在混叠，代价是要预畸变，所以本题必须用双线性。
+
+\subsection*{\hypertarget{a19}{}解 19\hfill\small\hyperlink{p19}{【题目】}}
+
+\textbf{(1) 对称性检查。} $N=6$（长度），阶数 $5$，验 $h[n]=-h[5-n]$：
+\[
+h[0]=1=-h[5],\quad h[1]=-5.5=-h[4],\quad h[2]=14.625=-h[3]\ \checkmark
+\]
+属\textbf{第三类线性相位 FIR}（$h$ 反对称、长度偶、$z=\pm1$ 处零点）。
+
+\textbf{乘法器减半实现。} 把相隔 $5$ 的两个抽头先相减再乘：
+\[
+\boxed{
+y[n]=h_0\big(x[n]-x[n-5]\big)+h_1\big(x[n-1]-x[n-4]\big)+h_2\big(x[n-2]-x[n-3]\big)
+}
+\]
+\[
+=1\cdot\big(x[n]-x[n-5]\big)-5.5\big(x[n-1]-x[n-4]\big)+14.625\big(x[n-2]-x[n-3]\big)
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\scriptsize,scale=0.95,transform shape]
+% 通道 k=0
+\node[right] at (0.30,0.88) {$x[n]$};
+\node[right] at (0.30,0.32) {$x[n-5]$};
+\draw[->] (1.85,0.88) -- (2.15,0.72);
+\draw[->] (1.85,0.32) -- (2.15,0.48);
+\node[circle,draw,inner sep=1pt] (S0) at (2.45,0.60) {$-$};
+\draw[->] (S0) -- (3.45,0.60);
+\node[circle,draw,inner sep=1pt] (M0) at (3.85,0.60) {$h_0$};
+\draw[->] (M0) -- (5.30,0.60);
+% 通道 k=1
+\node[right] at (0.30,-0.82) {$x[n-1]$};
+\node[right] at (0.30,-1.38) {$x[n-4]$};
+\draw[->] (1.85,-0.82) -- (2.15,-0.98);
+\draw[->] (1.85,-1.38) -- (2.15,-1.22);
+\node[circle,draw,inner sep=1pt] (S1) at (2.45,-1.10) {$-$};
+\draw[->] (S1) -- (3.45,-1.10);
+\node[circle,draw,inner sep=1pt] (M1) at (3.85,-1.10) {$h_1$};
+\draw[->] (M1) -- (5.30,-1.10);
+% 通道 k=2
+\node[right] at (0.30,-2.42) {$x[n-2]$};
+\node[right] at (0.30,-2.98) {$x[n-3]$};
+\draw[->] (1.85,-2.42) -- (2.15,-2.58);
+\draw[->] (1.85,-2.98) -- (2.15,-2.82);
+\node[circle,draw,inner sep=1pt] (S2) at (2.45,-2.70) {$-$};
+\draw[->] (S2) -- (3.45,-2.70);
+\node[circle,draw,inner sep=1pt] (M2) at (3.85,-2.70) {$h_2$};
+\draw[->] (M2) -- (5.30,-2.70);
+% 求和
+\draw[->] (5.30,0.60) -- (5.55,-1.00);
+\draw[->] (5.30,-1.10) -- (5.55,-1.10);
+\draw[->] (5.30,-2.70) -- (5.55,-1.20);
+\node[circle,fill,inner sep=1.1pt] (SUM) at (5.62,-1.10) {};
+\draw[->] (SUM) -- (6.70,-1.10) node[right] {$y[n]$};
+\end{tikzpicture}
+\end{center}
+
+\noindent 每条“跨 $5$ 拍的对称抽头对”先做一次减法，再乘一次系数，
+这正是线性相位 FIR 省乘法器的原理。
+
+\textbf{(2) 资源对比}
+
+\noindent
+\begin{tabular}{@{}lccc@{}}
+\toprule
+结构 & 乘法器 & 加法器 & 延时器\\
+\midrule
+直接型（横截型） & $6$ & $5$ & $5$\\
+对称型（本图） & $\mathbf{3}$ & $3$（减法计加法） $+2$（求和） & $5$\\
+\bottomrule
+\end{tabular}
+
+\noindent 乘法器减半，延时器不变；加法器数量大致相当。这正是线性相位 FIR 在工程上被大量采用的原因。
+
+\textbf{(3) 有限字长效应的四个来源}
+
+\noindent
+\begin{tabular}{@{}p{3.2cm}p{6.0cm}p{5.2cm}@{}}
+\toprule
+来源 & 现象 & 抑制手段\\
+\midrule
+输入 $x[n]$ 量化（A/D） & 量化噪声等效为加性白噪声，抬高噪底 & 增大 A/D 位数、过采样\\
+系数量化 & 极点/零点位置偏移，阻带衰减下降，严重时失稳 & 增大字长、改用级联/并联低阶结构、极点离单位圆远一些\\
+运算舍入 & 每次乘法后截断累积误差，IIR 中形成\textbf{极限环}（零输入仍有小幅振荡） & 提高累加器字长、舍入代替截断、误差反馈\\
+溢出 & 加法中间结果超出动态范围，产生大幅翻转振荡 & 输入缩放（scaling）、饱和运算代替回绕\\
+\bottomrule
+\end{tabular}
+
+\textbf{(4) 为什么直接型最敏感}
+
+极点位置由分母多项式的\textbf{系数}唯一决定。$N$ 阶直接型把 $N$ 个极点“挤”在 $N+1$ 个系数的多项式里，
+当极点靠近单位圆（高 $Q$、窄带）时，根对系数的灵敏度
+\[
+\frac{\partial z_k}{\partial a_i}=\frac{z_k^{\,N-i}}{\prod_{m\ne k}\left(z_k-z_m\right)}
+\]
+的分母是“极点间距的连乘”，极点越密，分母越小，灵敏度越大。系数量化一个 LSB，极点可能移动很多，
+甚至被推出单位圆 $\Rightarrow$ 由稳定变不稳定。
+
+级联型、并联型把 $H(z)$ 分解成一阶、二阶子系统的乘积或和：
+每个极点只由 2—3 个系数决定，灵敏度被\textbf{局部化}，不会通过高阶多项式互相放大；
+转置型的乘法器输入端是状态变量，信号动态范围小、误差不会被反复放大，所以也比直接型稳健。
+
+\subsection*{\hypertarget{a20}{}解 20\hfill\small\hyperlink{p20}{【题目】}}
+
+\textbf{(1) 定义（$N=4$，正交 DCT-II）}
+\[
+X[k]=c_k\sum_{n=0}^{N-1}x[n]\cos\left[\frac{\pi(2n+1)k}{2N}\right],\qquad
+c_0=\sqrt{\frac1N},\quad c_k=\sqrt{\frac2N}\ (k=1,\dots,N-1).
+\]
+$N=4$ 时 $c_0=0.5$，$c_1=c_2=c_3=0.7071$。基函数是 $\cos\left[\frac{\pi(2n+1)k}{8}\right]$，
+上半周期、下半周期的“半格”起始，正好把 $4$ 点装进 $0\sim\pi$ 而不是绕一圈。
+
+\textbf{(2) 数值}
+
+\noindent
+\begin{tabular}{@{}c|cccc|c@{}}
+\toprule
+$k$ & $n=0$ & $n=1$ & $n=2$ & $n=3$ & $X[k]$\\
+\midrule
+$0$ & $1$ & $1$ & $1$ & $1$ & $0.5\times10=5$\\
+$1$ & $0.9239$ & $0.3827$ & $-0.3827$ & $-0.9239$ & $0.7071\times(-3.1543)=-2.230$\\
+$2$ & $0.7071$ & $-0.7071$ & $-0.7071$ & $0.7071$ & $0.7071\times0=0$\\
+$3$ & $0.3827$ & $-0.9239$ & $0.9239$ & $-0.3827$ & $0.7071\times(-0.2242)=-0.159$\\
+\bottomrule
+\end{tabular}
+
+\noindent 校核 Parseval（正交变换能量守恒）：
+\[
+\sum_k X^{2}[k]=25+4.973+0+0.0251=30=\sum_n x^{2}[n]=1+4+9+16\ \checkmark
+\]
+$k=0$ 一个系数就占了 $25/30=83\%$ 的能量，这就是\textbf{能量集中}。
+
+\textbf{(3) 与 DFT 的关系}
+
+先把 $x$ 做\textbf{偶对称延拓}成长度 $2N$ 的 $\tilde x[n]$：
+\[
+\tilde x[n]=x[n]\ (0\le n\le N-1),\qquad \tilde x[2N-1-n]=x[n]\ (0\le n\le N-1).
+\]
+对 $\tilde x$ 做 $2N$ 点 DFT，再取前 $N$ 项、乘相位因子并取实部：
+\[
+X_{\mathrm{DCT}}[k]=c_k\cdot\operatorname{Re}\left\{e^{-j\pi k/(2N)}\,\tilde X[k]\right\}.
+\]
+因为 $\tilde x$ 是实偶序列，其 DFT 本身也是实偶，所以 DCT 系数\textbf{全为实数}，且
+$2N$ 点 DFT 有一半是冗余的，$N$ 个 DCT 系数携带全部信息。
+
+\textbf{(4) 压缩为什么用 DCT}
+
+\noindent
+\begin{tabular}{@{}p{3.0cm}p{10.2cm}@{}}
+\toprule
+对比点 & 说明\\
+\midrule
+边界连续性 & DCT 做偶延拓，接缝处不跳变；DFT 隐式认为信号是\textbf{周期}的，首尾不等就产生跳变，谱泄漏严重\\
+能量集中 & 平滑信号的能量几乎全在低 $k$，高频系数接近零，量化丢弃后失真小\\
+系数实数 & 不需要存相位，编码简单\\
+\bottomrule
+\end{tabular}
+
+\noindent 一句话：DCT 是“去掉了边界跳变的 DFT”，所以 JPEG、MP3 都用它。
+
+\subsection*{\hypertarget{a21}{}解 21\hfill\small\hyperlink{p21}{【题目】}}
+
+\textbf{(1) 完整数字链路}
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\scriptsize,scale=0.86,transform shape,align=center]
+\node[draw,minimum width=1.55cm,minimum height=0.8cm] (in) at (0,0) {模拟\\输入};
+\node[draw,minimum width=1.75cm,minimum height=0.8cm] (aa) at (2.5,0) {抗混叠\\低通};
+\node[draw,minimum width=1.35cm,minimum height=0.8cm] (ad) at (4.85,0) {A/D};
+\node[draw,minimum width=1.85cm,minimum height=0.8cm] (dsp) at (7.25,0) {DSP\\(FFT/滤波)};
+\node[draw,minimum width=1.35cm,minimum height=0.8cm] (da) at (9.65,0) {D/A};
+\node[draw,minimum width=1.75cm,minimum height=0.8cm] (rr) at (12.05,0) {重建\\低通};
+\node[draw,minimum width=1.55cm,minimum height=0.8cm] (out) at (14.4,0) {模拟\\输出};
+\draw[->] (in) -- (aa);
+\draw[->] (aa) -- (ad);
+\draw[->] (ad) -- (dsp);
+\draw[->] (dsp) -- (da);
+\draw[->] (da) -- (rr);
+\draw[->] (rr) -- (out);
+\node[font=\tiny] at (2.5,-0.78) {$f_c\le f_s/2$};
+\node[font=\tiny] at (12.05,-0.78) {$f_c=f_s/2$};
+\end{tikzpicture}
+\end{center}
+
+\noindent 两个模拟低通缺一不可：前一个防混叠（不可逆），后一个抗镜像（可逆但会让高频“毛刺”变刺耳）。
+
+\textbf{(2) DFT 点数}
+\[
+\Delta f=\frac{f_s}{N}\ \Rightarrow\ N=\frac{f_s}{\Delta f}=\frac{44100}{10}=4410 .
+\]
+但 FFT 要求 $N=2^{m}$，向上取最近者：
+\[
+2^{12}=4096<4410<8192=2^{13}\ \Rightarrow\ \boxed{N=8192}
+\]
+此时实际分辨率 $\Delta f=\dfrac{44100}{8192}=5.38$ Hz，比要求的 $10$ Hz 更细，
+满足“能分开相差 $10$ Hz 的两个音”。
+
+补充：补零到 $8192$ 只是\textbf{加密频率采样点}（插值），并不提高真正的分辨能力；
+真正决定分辨率的是原始数据时长 $T_0$，$\Delta f_{\text{真实}}=1/T_0$。
+
+\textbf{(3) 巴特沃斯设计}
+
+\emph{预畸变}（取 $T=1$）：
+\[
+\omega_p=\frac{2\pi\cdot3400}{44100}=0.4845,\quad
+\omega_s=\frac{2\pi\cdot10000}{44100}=1.4248,
+\]
+\[
+\Omega_p=2\tan\frac{\omega_p}{2}=2\tan0.2423=0.4940,\qquad
+\Omega_s=2\tan\frac{\omega_s}{2}=2\tan0.7124=1.7290 .
+\]
+
+\emph{阶数}（$\alpha_p=3$ \db，$\alpha_s=20$ \db）：
+\[
+n\ge\frac{\lg\left[\dfrac{10^{2}-1}{10^{0.3}-1}\right]}{2\lg\left(\dfrac{1.7290}{0.4940}\right)}
+=\frac{\lg\left(\dfrac{99}{0.99526}\right)}{2\lg3.500}
+=\frac{1.9977}{1.0881}=1.84\ \Rightarrow\ n=2 .
+\]
+
+\emph{截止区间}：
+\[
+\frac{0.4940}{0.99526^{1/4}}\le\Omega_c\le\frac{1.7290}{99^{1/4}}
+\ \Longrightarrow\ 0.4946\le\Omega_c\le0.5481,
+\]
+取 $\Omega_c=0.52$。
+
+\emph{模拟原型与数字实现}：
+\[
+H_a(s)=\frac{\Omega_c^{2}}{s^{2}+\sqrt2\,\Omega_cs+\Omega_c^{2}}
+=\frac{0.2704}{s^{2}+0.7354s+0.2704},
+\]
+\[
+H(z)=H_a(s)\Big|_{s=\frac{2}{T}\frac{1-z^{-1}}{1+z^{-1}}}
+=\frac{0.2704\left(1+z^{-1}\right)^{2}}
+{\left(4+0.7354\cdot2+0.2704\right)+\left(2\cdot0.2704-8\right)z^{-1}+\left(4-1.4708+0.2704\right)z^{-2}},
+\]
+整理后为二阶（双二次）形式，极点由 $z_{1,2}=\dfrac{2+s_{1,2}}{2-s_{1,2}}$ 给出，
+$s_{1,2}=-0.3677\pm j0.3677$，映射后 $z\approx0.79\pm j0.20$（模 $0.816<1$，稳定）。
+
+\emph{验算}：
+\[
+\alpha(3400)=10\lg\left[1+\left(\frac{0.4940}{0.52}\right)^{4}\right]
+=10\lg(1+0.8143)=2.59\ \text{\db}\le3\ \text{\db}\ \checkmark
+\]
+\[
+\alpha(10000)=10\lg\left[1+\left(\frac{1.7290}{0.52}\right)^{4}\right]
+=10\lg(1+122.4)=20.9\ \text{\db}\ge20\ \text{\db}\ \checkmark
+\]
+
+\textbf{(4) 改用窗函数法}
+
+两个要查的参数：
+
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{阻带衰减} $\alpha_s=20$ \db $\Rightarrow$ 选窗型。矩形窗 $21$ \db 刚够（Hanning $44$ \db 余量更大但更费阶数）；
+  \item \textbf{过渡带宽度} 折成归一化角频率：
+  \[
+  \Delta\omega=\frac{2\pi\left(10000-3400\right)}{44100}=0.9402\ \text{rad}=0.2993\pi\ \text{rad}.
+  \]
+  矩形窗 $\Delta\omega=\dfrac{4\pi}{N}$，故
+  \[
+  N=\frac{4\pi}{0.9402}=13.4\ \Rightarrow\ N=15\ (\text{取奇数，第 \RI\ 类线性相位});
+  \]
+  若选 Hanning 窗（$\Delta\omega=\frac{8\pi}{N}$），则 $N=26.7\to27$。
+\end{enumerate}
+
+\noindent 截止频率取过渡带中点：
+\[
+f_c=\frac{3400+10000}{2}=6700\ \text{Hz},
+\]
+再按 $h[n]=2f_c/f_s\,\mathrm{sinc}\left(2f_c(n-\tau)/f_s\right)\cdot w[n]$、$\tau=(N-1)/2=7$ 计算即可。
+注意窗法给出的是\textbf{线性相位}（$\tau=7$ 拍恒定群延迟），这是它相对巴特沃斯的额外优点。
+
+\section*{附录\quad 公式速查表}
+
+\subsection*{A\quad 抽样与频率换算}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+项目 & 公式\\
+\midrule
+数字角频率 & $\omega=2\pi f/f_s$，反解 $f=\omega f_s/(2\pi)$\\
+折叠频率 & $f_s/2$（Nyquist）\\
+混叠频率 & $f_{alias}=\left|f-kf_s\right|$，$k=\mathrm{round}\left(f/f_s\right)$\\
+频率分辨率 & $\Delta f=f_s/N=1/(NT_s)$，$\Delta\omega=2\pi/N$\\
+补零 & 只加密谱线（$\Delta f$ 变小），\textbf{不提高}分辨率（分辨率由 $T_0=NT_s$ 定）\\
+带通采样 & $M=\left\lfloor f_H/B\right\rfloor$，需 $\dfrac{2f_H}{M}\le f_s\le\dfrac{2f_L}{M-1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{B\quad 常用 $z$ 变换对}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$x[n]$ & $X(z)$ & 收敛域\\
+\midrule
+$\delta[n]$ & $1$ & 全平面\\
+$u[n]$ & $\dfrac{1}{1-z^{-1}}$ & $|z|>1$\\
+$a^nu[n]$ & $\dfrac{1}{1-az^{-1}}$ & $|z|>|a|$\\
+$-a^nu[-n-1]$ & $\dfrac{1}{1-az^{-1}}$ & $|z|<|a|$\\
+$na^nu[n]$ & $\dfrac{az^{-1}}{\left(1-az^{-1}\right)^2}$ & $|z|>|a|$\\
+$\cos(\omega_0n)u[n]$ & $\dfrac{1-\cos\omega_0\,z^{-1}}{1-2\cos\omega_0\,z^{-1}+z^{-2}}$ & $|z|>1$\\
+$\sin(\omega_0n)u[n]$ & $\dfrac{\sin\omega_0\,z^{-1}}{1-2\cos\omega_0\,z^{-1}+z^{-2}}$ & $|z|>1$\\
+$r^n\cos(\omega_0n)u[n]$ & $\dfrac{1-r\cos\omega_0\,z^{-1}}{1-2r\cos\omega_0\,z^{-1}+r^2z^{-2}}$ & $|z|>r$\\
+$r^n\sin(\omega_0n)u[n]$ & $\dfrac{r\sin\omega_0\,z^{-1}}{1-2r\cos\omega_0\,z^{-1}+r^2z^{-2}}$ & $|z|>r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{C\quad 常用 DTFT 对}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$x[n]$ & $X(e^{j\omega})$\\
+\midrule
+$\delta[n]$ & $1$\\
+$1\ (-\infty<n<\infty)$ & $2\pi\sum\limits_{k}\delta(\omega-2\pi k)$\\
+$a^nu[n]$, $|a|<1$ & $\dfrac{1}{1-ae^{-j\omega}}$\\
+矩形窗 $R_N[n]$ & $e^{-j\omega\frac{N-1}{2}}\dfrac{\sin(N\omega/2)}{\sin(\omega/2)}$\\
+理想低通 $h_d[n]=\dfrac{\sin\omega_cn}{\pi n}$ & $H_d(e^{j\omega})=1\ (|\omega|\le\omega_c)$，其余 $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{D\quad DFT 与 FFT}
+
+\[
+X[k]=\sum_{n=0}^{N-1}x[n]W_N^{kn},\qquad
+x[n]=\frac1N\sum_{k=0}^{N-1}X[k]W_N^{-kn},\qquad
+W_N=e^{-j\frac{2\pi}{N}}
+\]
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+性质 & 表达式\\
+\midrule
+线性 & $ax_1[n]+bx_2[n]\leftrightarrow aX_1[k]+bX_2[k]$\\
+循环移位 & $x[(n-m)_N]\leftrightarrow W_N^{km}X[k]$\\
+循环卷积 & $x_1[n]\circledast x_2[n]\leftrightarrow X_1[k]X_2[k]$\\
+线性卷积可用 DFT & $\mathrm{DFT}$ 点数须 $N\ge L+M-1$\\
+共轭对称（实 $x$） & $X[k]=X^*[N-k]$，$X[0],X[N/2]\in\mathbb{R}$\\
+Parseval & $\sum_n|x[n]|^2=\frac1N\sum_k|X[k]|^2$\\
+用 DFT 算 IDFT & $\mathrm{IDFT}\{X\}=\frac1N\left[\mathrm{DFT}\{X^*\}\right]^*$\\
+FFT 运算量（基 2） & 复乘 $\frac N2\log_2N$，复加 $N\log_2N$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{E\quad 巴特沃斯模拟低通}
+
+\[
+\left|H_a(j\Omega)\right|^2=\frac{1}{1+\left(\Omega/\Omega_c\right)^{2N}},
+\qquad
+\alpha(\Omega)=10\lg\left[1+\left(\frac{\Omega}{\Omega_c}\right)^{2N}\right]\ \db
+\]
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+项目 & 公式\\
+\midrule
+阶数 & $N\ge\dfrac{\lg\left[\dfrac{10^{\alpha_s/10}-1}{10^{\alpha_p/10}-1}\right]}{2\lg\left(\Omega_s/\Omega_p\right)}$（向上取整）\\
+$\Omega_c$ 允许区间 & $\dfrac{\Omega_p}{\left(10^{\alpha_p/10}-1\right)^{1/2N}}\le\Omega_c\le\dfrac{\Omega_s}{\left(10^{\alpha_s/10}-1\right)^{1/2N}}$\\
+极点 & $s_k=\Omega_c\exp\left(j\pi\dfrac{2k+N+1}{2N}\right)$，$k=0,\dots,N-1$（恒在左半平面）\\
+$-3$ \db 点 & $\Omega=\Omega_c$，即 $\alpha=3.01$ \db；$\Omega=0$ 处 $|H|=1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+注：阶数公式本质就是“$\Omega_c$ 区间非空”的条件；求出的 $N$ 必须取整，再回报区间重算 $\Omega_c$。
+
+\subsection*{F\quad 切比雪夫 I 型（对比用）}
+
+\[
+\left|H_a(j\Omega)\right|^2=\frac{1}{1+\varepsilon^2T_N^2\!\left(\Omega/\Omega_p\right)},
+\qquad
+\varepsilon=\sqrt{10^{\alpha_p/10}-1}
+\]
+\[
+N\ge\frac{\cosh^{-1}\sqrt{\dfrac{10^{\alpha_s/10}-1}{10^{\alpha_p/10}-1}}}{\cosh^{-1}\left(\Omega_s/\Omega_p\right)}
+\]
+特点：通带等波纹，同指标下阶数比巴特沃斯低；$\Omega=0$ 处 $|H|=1$（$N$ 偶）或 $1/\sqrt{1+\varepsilon^2}$（$N$ 奇）。
+
+\subsection*{G\quad 两种数字化方法}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& 脉冲响应不变法 & 双线性变换法\\
+\midrule
+映射 & $h[n]=T\,h_a(nT)$ & $s=\dfrac2T\cdot\dfrac{1-z^{-1}}{1+z^{-1}}$\\
+频率关系 & $\omega=\Omega T$（线性） & $\omega=2\arctan\dfrac{\Omega T}{2}$（非线性，压缩）\\
+预畸变 & 不需要 & $\Omega=\dfrac2T\tan\dfrac{\omega}{2}$\\
+缺点 & \textbf{频谱混叠}，只宜低通/带通 & 频率轴畸变（须预畸变）\\
+适用 & 要求时域波形保真 & 要求幅频形状保真（最常用）\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{H\quad 窗函数表}
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+窗 & 主瓣宽 & 最高旁瓣 & 阻带最小衰减 & 过渡带 $\Delta\omega$\\
+\midrule
+矩形 & $4\pi/N$ & $-13$ \db & $-21$ \db & $1.8\pi/N$\\
+三角（Bartlett） & $8\pi/N$ & $-27$ \db & $-25$ \db & $6.1\pi/N$\\
+汉宁 Hanning & $8\pi/N$ & $-31$ \db & $-44$ \db & $6.2\pi/N$\\
+汉明 Hamming & $8\pi/N$ & $-41$ \db & $-53$ \db & $6.6\pi/N$\\
+布莱克曼 & $12\pi/N$ & $-57$ \db & $-74$ \db & $11\pi/N$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\[
+\begin{aligned}
+\text{汉宁}:\ & w[n]=0.5-0.5\cos\frac{2\pi n}{N-1}\\
+\text{汉明}:\ & w[n]=0.54-0.46\cos\frac{2\pi n}{N-1}\\
+\text{布莱克曼}:\ & w[n]=0.42-0.5\cos\frac{2\pi n}{N-1}+0.08\cos\frac{4\pi n}{N-1}
+\end{aligned}
+\qquad 0\le n\le N-1
+\]
+
+\textbf{窗法三步}：
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item 由阻带指标选窗；
+  \item $N\ge\dfrac{\text{过渡带系数}\cdot\pi}{\Delta\omega}$，取\textbf{奇数}（保证 \RI\ 型、$\alpha$ 为整数）；
+  \item $\omega_c=\dfrac{\omega_p+\omega_s}{2}$，$\alpha=\dfrac{N-1}{2}$，
+  \[
+  h[n]=\frac{\sin\left[\omega_c(n-\alpha)\right]}{\pi(n-\alpha)}\,w[n],
+  \qquad 0\le n\le N-1,\qquad h[\alpha]=\frac{\omega_c}{\pi}
+  \]
+\end{enumerate}
+
+\textbf{核心结论}：加大 $N$ 只让过渡带变窄，\textbf{不改善}阻带衰减；要更深的阻带必须换窗。
+
+\subsection*{I\quad 线性相位 FIR 四类}
+
+\begin{center}
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+类型 & 对称性 & $N$ 奇偶 & $A(0)$ & $A(\pi)$ & 适用\\
+\midrule
+\RI & 偶对称 & 奇 & $\ne0$ & $\ne0$ & 低通/高通/带通/带阻\\
+\RII & 偶对称 & 偶 & $\ne0$ & $0$ & 低通/带通（不能高通）\\
+III & 奇对称 & 奇 & $0$ & $0$ & 带通/微分器\\
+IV & 奇对称 & 偶 & $0$ & $\ne0$ & 高通/带通/微分器\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\[
+\tau_g=\frac{N-1}{2}\quad(\text{四类相同，恒为常数})
+\]
+零点分布必成组（实系数 + 线性相位）：$z_0,\ z_0^*,\ \dfrac1{z_0},\ \dfrac1{z_0^*}$；
+$z_0=\pm1$ 时退化为单点，$z_0$ 为实数时成对 $\left\{z_0,1/z_0\right\}$。
+
+\subsection*{J\quad 频率取样法}
+
+\[
+h[n]=\frac1N\sum_{k=0}^{N-1}H[k]e^{j\frac{2\pi}{N}kn}
+\quad\Longleftrightarrow\quad
+\text{时域等效为 }h[n]\text{ 的周期延拓（会混叠）}
+\]
+取样点 $\omega_k=2\pi k/N$；实序列须 $|H[k]|=|H[N-k]|$；
+不加过渡点则过渡带宽度约为 $2\pi/N$，加过渡点可压窄。
+
+\subsection*{K\quad 四种结构（$H=\frac{\sum b_kz^{-k}}{1+\sum a_kz^{-k}}$）}
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+结构 & 延时 & 乘法器 & 加法器 & 备注\\
+\midrule
+直接 \RI & $N+M$ & $N+M+1$ & $1\sim2$ & 两条独立延时链\\
+直接 \RII & $\max(N,M)$ & $N+M+1$ & $2$ & 典范型，延时最少\\
+转置 \RII & $\max(N,M)$ & $N+M+1$ & $N+M$ & 同函数，量化灵敏度低\\
+级联 & 各节之和 & — & — & 零极点可独立调整\\
+并联 & 各支路之和 & — & — & 极点独立，须先除多项式\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent 关键式：
+\begin{itemize}
+  \item 直接型：$y[n]=\sum\limits_{k=0}^{M}b_kx[n-k]-\sum\limits_{k=1}^{N}a_ky[n-k]$
+  \item 典范型：$w[n]=x[n]-\sum\limits_{k=1}^{N}a_kw[n-k]$，\quad $y[n]=\sum\limits_{k=0}^{M}b_kw[n-k]$
+  \item 级联型：$H(z)=\prod_i H_i(z)$；\quad 并联型：$H(z)=C+\sum\limits_i\dfrac{c_i}{1-p_iz^{-1}}$
+\end{itemize}
+
+\subsection*{L\quad 特殊滤波器}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+类型 & 传递函数\\
+\midrule
+二阶陷波器 & $K\dfrac{1-2\cos\omega_0z^{-1}+z^{-2}}{1-2r\cos\omega_0z^{-1}+r^2z^{-2}}$，$r=1-\dfrac{\pi B}{f_s}$\\
+ & $K=\dfrac{1-2r\cos\omega_0+r^2}{2-2\cos\omega_0}$（使 $|H(e^{j0})|=1$）\\
+一阶全通 & $\dfrac{z^{-1}-a^*}{1-az^{-1}}$，$|a|<1$，$|A(e^{j\omega})|\equiv1$\\
+二阶全通 & $\dfrac{a_2^*+a_1^*z^{-1}+z^{-2}}{1+a_1z^{-1}+a_2z^{-2}}$\\
+梳状滤波器 & 把 $z^{-1}$ 换成 $z^{-N}$（抑制 $f_0$ 的所有整数倍）\\
+最小相位系统 & 零点、极点全在单位圆内；逆系统 $1/H$ 也因果稳定\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{M\quad 五条判据一览}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+判据 & 条件 & 由谁决定\\
+\midrule
+稳定 & ROC 含单位圆（因果时：极点全在圆内） & \textbf{极点}\\
+因果 & ROC 为某圆外部；$H(\infty)$ 有限 & ROC 朝向\\
+最小相位 & 因果 + 稳定 + 零点全在圆内 & \textbf{零点}\\
+全通 & 零点与极点互为共轭倒数 & 零极点配对\\
+线性相位 & 极点全在原点 + 零点对 $z\mapsto1/z^*$ 封闭 & 零点分布\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{N\quad 常用数值}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$\sqrt2=1.4142$ & $\sqrt3=1.7321$ & $\pi=3.1416$ & $2\cos36^\circ=1.6180$\\
+$\lg2=0.3010$ & $\lg3=0.4771$ & $10\lg2=3.010\ \db$ & $20\lg2=6.021\ \db$\\
+$10\lg10=10\ \db$ & $20\lg10=20\ \db$ & $1/\sqrt2\to-3.01\ \db$ & $\cos45^\circ=0.7071$\\
+$\cos30^\circ=0.8660$ & $\cos60^\circ=0.5$ & $\cos36^\circ=0.8090$ & $\sin36^\circ=0.5878$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5em}
+\noindent\textbf{记忆顺序建议}：先记“抽样—DFT—FFT 运算量”（必考计算），
+再记“巴特沃斯阶数与 $\Omega_c$ 区间 + 双线性预畸变”（必考设计），
+最后记“窗函数表 + 四类线性相位 + 五条判据”（判断与选择题）。
+
+\end{document}

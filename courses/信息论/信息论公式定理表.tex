@@ -1,0 +1,437 @@
+\documentclass[11pt,a4paper,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\usepackage{amsmath,amssymb,bm,mathtools,geometry,enumitem,fancyhdr,hyperref}
+\geometry{left=20mm,right=18mm,top=18mm,bottom=18mm,headheight=14pt}
+\hypersetup{hidelinks}
+\linespread{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\allowdisplaybreaks
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 信息论公式定理表}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\D}[1]{\par\smallskip\noindent\textbf{定义#1}\quad}
+\newcommand{\T}[1]{\par\smallskip\noindent\textbf{定理#1}\quad}
+\newcommand{\Prop}[1]{\par\smallskip\noindent\textbf{性质#1}\quad}
+\newcommand{\C}[1]{\par\smallskip\noindent\textbf{推论#1}\quad}
+\newcommand{\chap}[1]{\par\medskip\noindent{\large\bfseries #1}\par\smallskip}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 信息论公式定理表}\\[4pt]
+{\small 按“定义—定理—性质”格式直接列出重点结论}
+\end{center}
+\vspace{-4pt}
+
+\chap{第一章 绪论}
+
+\D{1.1}（自信息）
+\[
+I(a_i)=\log_2\frac1{P(a_i)}=-\log_2P(a_i).
+\]
+
+\D{1.2}（信息量）
+\[
+\text{获得的信息量}=\text{收到消息前的不确定性}-\text{收到消息后的不确定性}.
+\]
+
+\T{1.1}（Jensen 不等式）若 \(f\) 为凸函数，则
+\[
+f\!\left(\sum_i p_ix_i\right)\le\sum_i p_if(x_i),\qquad \sum_i p_i=1.
+\]
+若 \(f\) 为凹函数，不等号反向；特别地 \(\log\) 为凹函数：
+\[
+\log_2\mathbb E[X]\ge\mathbb E[\log_2X].
+\]
+等号成立当且仅当 \(X\) 为常数（或 \(x_i\) 相等）。
+
+\chap{第二章 离散信源}
+
+\D{2.1}（信源熵）
+\[
+H(X)=-\sum_{i=1}^q p(x_i)\log_2p(x_i)=\mathbb E[I(X)].
+\]
+
+\D{2.2}（条件熵）
+\[
+H(Y|X)=-\sum_i\sum_jp(x_i,y_j)\log_2p(y_j|x_i).
+\]
+
+\D{2.3}（联合熵）
+\[
+H(XY)=-\sum_i\sum_jp(x_i,y_j)\log_2p(x_i,y_j).
+\]
+
+\T{2.1}（强可加性）
+\[
+H(XY)=H(X)+H(Y|X)=H(Y)+H(X|Y).
+\]
+
+\T{2.2}（条件熵不大于无条件熵）
+\[
+H(Y|X)\le H(Y),\qquad H(X|Y)\le H(X),
+\]
+等号成立当且仅当 \(X,Y\) 相互独立。
+
+\Prop{2.1}（熵的基本性质）
+\[
+H(X)\ge0,\qquad H(X)\le\log_2q,
+\]
+最大熵在等概分布 \(p_i=1/q\) 时取得；熵对概率矢量上凸、对称。
+
+\D{2.4}（\(N\) 次扩展信源）离散无记忆信源 \(X\) 的 \(N\) 次扩展：
+\[
+H(X^N)=NH(X).
+\]
+
+\D{2.5}（平均符号熵）
+\[
+H_N(X)=\frac1NH(X_1X_2\cdots X_N).
+\]
+
+\Prop{2.2}（平稳信源）
+\[
+H_N(X)\le H_{N-1}(X)\le\cdots\le H_1(X),
+\]
+且
+\[
+H_\infty=\lim_{N\to\infty}H_N(X)
+=\lim_{N\to\infty}H(X_N|X_1X_2\cdots X_{N-1}).
+\]
+
+\D{2.6}（马尔可夫信源）若
+\[
+P(X_{m+1}|X_1\cdots X_m)=P(X_{m+1}|X_m),
+\]
+则为 \(m\) 阶马尔可夫信源；状态 \(s_i\) 的极限概率 \(\pi_i\) 满足
+\[
+\pi_j=\sum_i\pi_iP_{ij},\qquad \sum_i\pi_i=1,
+\]
+信源熵
+\[
+H_\infty=\sum_i\pi_iH(X|s_i).
+\]
+
+\D{2.7}（信源冗余度）
+\[
+R=1-\frac{H(X)}{H_{\max}}=1-\frac{H(X)}{\log_2q}.
+\]
+
+\chap{第三章 离散信道及其容量}
+
+\D{3.1}（信道转移矩阵）
+\[
+P=[P(y_j|x_i)],\qquad \sum_jP(y_j|x_i)=1.
+\]
+
+\D{3.2}（平均互信息）
+\[
+I(X;Y)=\sum_i\sum_jp(x_i)p(y_j|x_i)
+\log_2\frac{p(y_j|x_i)}{p(y_j)}.
+\]
+
+\T{3.1}（互信息的等价形式）
+\[
+\begin{aligned}
+I(X;Y)&=H(X)-H(X|Y)=H(Y)-H(Y|X)\\
+&=H(X)+H(Y)-H(XY)\ge0.
+\end{aligned}
+\]
+
+\D{3.3}（信道容量）
+\[
+C=\max_{p(x)}I(X;Y).
+\]
+
+\T{3.2}（对称信道容量）若信道矩阵每行是同一组元素的排列，且各列和相等，则
+\[
+C=\log_2n-H(\text{一行}),
+\]
+达到容量的输入为等概分布。
+
+\T{3.3}（一般信道容量的 KKT 条件）最优输入分布 \(p_i^*\) 满足
+\[
+\begin{cases}
+I(X=x_i;Y)=C,&p_i^*>0,\\
+I(X=x_i;Y)\le C,&p_i^*=0,
+\end{cases}
+\]
+其中
+\[
+I(X=x_i;Y)=\sum_jP(y_j|x_i)\log_2\frac{P(y_j|x_i)}{P(y_j)}.
+\]
+
+\T{3.4}（数据处理不等式）若 \(X\to Y\to Z\) 构成马尔可夫链，则
+\[
+I(X;Z)\le I(X;Y).
+\]
+
+\D{3.4}（信道冗余度）
+\[
+R_c=C-I(X;Y)\quad\text{（绝对冗余）},\qquad
+\frac{C-I(X;Y)}C\quad\text{（相对冗余）}.
+\]
+
+\chap{第四章 波形信源及其信道}
+
+\D{4.1}（微分熵）
+\[
+h(X)=-\int_{-\infty}^{+\infty}p(x)\log_2p(x)\,dx.
+\]
+
+\T{4.1}（限峰值最大熵）若 \(a\le X\le b\)，则
+\[
+h_{\max}=\log_2(b-a),
+\]
+最大熵分布为 \([a,b]\) 上的均匀分布。若 \(|X|\le A\)，则
+\[
+h_{\max}=\log_2(2A).
+\]
+
+\T{4.2}（限平均功率最大熵）若 \(E[(X-m)^2]\le P\)，则
+\[
+h_{\max}=\frac12\log_2(2\pi eP),
+\]
+最大熵分布为高斯分布 \(N(m,P)\)。
+
+\T{4.3}（均值受限最大熵）若 \(X\ge0,\ E[X]\le\mu\)，则
+\[
+h_{\max}=\log_2(e\mu),
+\]
+最大熵分布为指数分布
+\[
+p(x)=\frac1\mu e^{-x/\mu},\qquad x\ge0.
+\]
+
+\T{4.4}（连续信源最大熵的拉普拉斯形式）若 \(E|X-m|\le M\)，则
+\[
+h_{\max}=\log_2(2eM),
+\]
+最大熵分布为拉普拉斯分布
+\[
+p(x)=\frac1{2M}e^{-|x-m|/M}.
+\]
+
+\D{4.2}（自由度）带宽为 \(F\) 的实带限信号每秒约有
+\[
+2F
+\]
+个自由度；单位时间最大信息量
+\[
+R_{\max}=2Fh_{\max}.
+\]
+
+\T{4.5}（高斯信道容量）
+\[
+C=B\log_2\left(1+\frac{S}{N}\right)
+=B\log_2\left(1+\frac{P}{n_0B}\right),
+\]
+其中 \(N=n_0B\)，\(S/N\) 为信噪功率比。
+
+\chap{第五章 无失真信源编码定理}
+
+\D{5.1}（奇异码与非奇异码）若不同信源符号对应不同码字，则为非奇异码；若有两个符号码字相同，则为奇异码。
+
+\D{5.2}（唯一可译码）任意码串只有一种拆分成码字的方式。
+
+\D{5.3}（即时码/前缀码）任何码字都不是其他码字的前缀；前缀码一定是唯一可译码，反之不成立。
+
+\D{5.4}（平均码长与编码效率）
+\[
+\bar L=\sum_{i=1}^qp_i l_i,\qquad
+\eta=\frac{H(X)}{\bar L\log_2r}.
+\]
+
+\T{5.1}（Kraft 不等式）\(r\) 元前缀码的码长满足
+\[
+\sum_{i=1}^qr^{-l_i}\le1.
+\]
+唯一可译码也满足该不等式（McMillan 不等式）。
+
+\T{5.2}（香农第一定理，变长形式）对离散无记忆信源 \(S\) 的 \(N\) 次扩展信源进行 \(r\) 元唯一可译变长编码，则
+\[
+\frac{H(S)}{\log_2r}\le\frac{\bar L_N}{N}
+<\frac{H(S)}{\log_2r}+\frac1N.
+\]
+当 \(N\to\infty\) 时，平均每个原符号的码长可任意接近 \(H(S)/\log_2r\)。
+
+\T{5.3}（定长编码定理）若对 \(N\) 次扩展信源用 \(K\) 个 \(r\) 元码元定长编码，则无失真编码所需信息率满足
+\[
+K\log_2r\ge H(X_1X_2\cdots X_N).
+\]
+对离散无记忆信源 \(H(X_1\cdots X_N)=NH(X)\)。
+
+\chap{第六章 有噪声信道编码定理}
+
+\D{6.1}（分组码）\((n,k)\) 线性分组码：码长 \(n\)，信息位数 \(k\)，码率
+\[
+R=\frac{k}{n}\quad\text{（码元/码元）},
+\qquad
+R_b=\frac{k}{n}\log_2r\quad\text{（bit/码元）}.
+\]
+
+\D{6.2}（最小汉明距离）
+\[
+d_{\min}=\min_{x\ne y}d(x,y).
+\]
+
+\T{6.1}（香农第二定理）对离散无记忆信道，容量为 \(C\)：
+\[
+R<C\Longrightarrow \exists\text{编码使 }P_E\to0;
+\]
+\[
+R>C\Longrightarrow \text{不可能使 }P_E\text{ 任意小}.
+\]
+
+\D{6.3}（纠错与检错能力）
+\[
+t=\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor
+\quad\text{（可纠 }t\text{ 个错）},
+\qquad
+e=d_{\min}-1\quad\text{（可检 }e\text{ 个错）}.
+\]
+
+\T{6.2}（费诺不等式）设信道输入 \(X\) 有 \(q\) 个符号，平均错误概率为 \(P_E\)，则
+\[
+H(X|Y)\le H_2(P_E)+P_E\log_2(q-1).
+\]
+从而
+\[
+P_E\ge\frac{H(X|Y)-1}{\log_2(q-1)}.
+\]
+
+\D{6.4}（线性分组码的生成矩阵与校验矩阵）
+\[
+c=uG,\qquad GH^T=0,
+\]
+接收字 \(r=c+e\) 的伴随式
+\[
+S=rH^T=eH^T.
+\]
+
+\chap{第七章 保真度准则下的信源编码}
+
+\D{7.1}（单符号失真度）信源符号 \(u_i\) 再现为 \(v_j\) 时的非负失真函数
+\[
+d(u_i,v_j)\ge0,
+\]
+排成失真矩阵 \(D=[d(u_i,v_j)]\)。
+
+\D{7.2}（平均失真度）
+\[
+\bar D=\sum_i\sum_jP(u_i)P(v_j|u_i)d(u_i,v_j)
+=\mathbb E[d(U,V)].
+\]
+\(N\) 次扩展：
+\[
+\bar D_N=\frac1N\sum_{k=1}^NE[d(U_k,V_k)].
+\]
+
+\D{7.3}（保真度准则与试验信道）若
+\[
+\bar D\le D,
+\]
+则称满足保真度准则；\(P(v_j|u_i)\) 称为试验信道。
+
+\D{7.4}（信息率失真函数）
+\[
+R(D)=\min_{P(v|u):\bar D\le D}I(U;V).
+\]
+
+\Prop{7.1}（\(R(D)\) 的性质）
+\[
+R(D)\text{ 是 }D\text{ 的非增、下凸、连续函数};
+\]
+\[
+R(D_{\max})=0,\qquad R(D_{\min})=R(0).
+\]
+在每行至少一个 0、每列至多一个 0 时，\(R(0)=H(U)\)。
+
+\D{7.5}（\(D_{\min}\) 与 \(D_{\max}\)）
+\[
+D_{\min}=\min_{i,j}d(u_i,v_j),
+\]
+\[
+D_{\max}=\min_{q(v)}\sum_up(u)\sum_vq(v)d(u,v)
+=\min_v\sum_up(u)d(u,v).
+\]
+
+\T{7.1}（二元对称信源汉明失真）
+\[
+R(D)=
+\begin{cases}
+1-H_2(D),&0\le D\le\frac12,\\
+0,&D\ge\frac12.
+\end{cases}
+\]
+
+\T{7.2}（香农第三定理）对任意允许失真 \(D\)，若 \(R>R(D)\)，则当码长足够长时，存在信源编码使平均失真不超过 \(D\)；若 \(R<R(D)\)，则不存在这样的编码。
+
+\T{7.3}（联合信源信道编码定理）
+\[
+H(X)<C\Longrightarrow\text{无失真可靠传输};
+\]
+\[
+R(D)<C\Longrightarrow\text{允许失真 }D\text{ 下可靠传输}.
+\]
+满足条件时，信源编码与信道编码可分开进行而不损失最优性。
+
+\chap{第八章 无失真的信源编码}
+
+\D{8.1}（香农码）将概率降序排列，令
+\[
+l_i=\left\lceil-\log_rp_i\right\rceil,\qquad
+P_i=\sum_{k<i}p_k,
+\]
+把 \(P_i\) 写成 \(r\) 进制小数，取前 \(l_i\) 位作为码字。
+
+\D{8.2}（费诺码）将概率降序排列，每次把当前组尽量等分成两组（或 \(r\) 组），上组赋 0、下组赋 1（或赋 \(0,1,\dots,r-1\)），递归直到每组只剩一个符号。
+
+\D{8.3}（霍夫曼码）二元时每次合并两个最小概率节点；\(r\) 元时每次合并 \(r\) 个最小概率节点。若 \(n\not\equiv1\pmod{r-1}\)，补概率为 0 的虚拟符号。合并时小概率分支取 0、大概率分支取 1。
+
+\T{8.1}（霍夫曼码最优性）在所有 \(r\) 元前缀码中，霍夫曼码的平均码长最短。
+
+\D{8.4}（游程编码）连续相同符号组成游程，记录游程长度（及符号）。二元无记忆信源中，0 游程长度
+\[
+P(L_0=l)=p_0^{l-1}p_1,\qquad E[L_0]=\frac1{p_1},
+\]
+\[
+H(L_0)=\frac{H_2(p_1)}{p_1};
+\]
+1 游程长度
+\[
+P(L_1=l)=p_1^{l-1}p_0,\qquad E[L_1]=\frac1{p_0},
+\]
+\[
+H(L_1)=\frac{H_2(p_0)}{p_0}.
+\]
+游程变换可逆，熵率不变，每个原符号的平均码长可逼近
+\[
+\frac{H(L)}{E[L]}=H(X).
+\]
+
+\D{8.5}（算术编码）当前区间 \([L,U)\)，符号 \(x\) 的概率为 \(p(x)\)，累加概率 \(F(x)\)：
+\[
+L'=L+(U-L)F(x),
+\]
+\[
+U'=L+(U-L)\bigl(F(x)+p(x)\bigr).
+\]
+消息 \(x_1x_2\cdots x_n\) 的最终区间长度为
+\[
+\prod_{i=1}^np(x_i),
+\]
+所需码长约
+\[
+\left\lceil-\log_2\prod_{i=1}^np(x_i)\right\rceil
+\]
+bit，平均码长可逼近信源熵。
+
+\end{document}

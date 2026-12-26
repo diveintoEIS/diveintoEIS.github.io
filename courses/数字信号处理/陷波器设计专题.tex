@@ -1,0 +1,390 @@
+﻿\documentclass[10pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta}
+\setlist{nosep,leftmargin=1.6em}
+
+\newcommand{\db}{\ensuremath{\mathrm{dB}}}
+
+\title{\textbf{数字陷波器设计专题}\\[4pt]\large 强化训练题 + 详解}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+%==================================================================
+\section*{一、题目}
+
+某生物电信号采集系统采样率 $f_s=500$ Hz，信号有效频带 $0.5\sim100$ Hz，
+但混入了 $50$ Hz 工频干扰。要求设计一个数字陷波器：
+\begin{enumerate}[label=(\arabic*)]
+  \item $50$ Hz 处完全抑制（理想情况 $|H(e^{j\omega_0})|=0$）；
+  \item $-3$ dB 陷波带宽 $B=10$ Hz（即 $45\sim55$ Hz 之间衰减不小于 $3$ dB）；
+  \item 直流增益 $|H(e^{j0})|=1$（保留缓变的有用成分）；
+  \item 因果、稳定，用\textbf{二阶 IIR}（延时单元最少）实现。
+\end{enumerate}
+求：$H(z)$、差分方程、直接 \uppercase\expandafter{\romannumeral2} 型结构、稳定性、
+幅频响应曲线，并讨论极点半径 $r$ 的作用。
+
+%==================================================================
+\section*{二、设计思路：三个部件各管一件事}
+
+二阶陷波器的通用形式是把\textbf{一对共轭零点放在单位圆上}、\textbf{一对共轭极点放在同一角度的半径 $r$ 处}：
+\[
+H(z)=K\frac{\left(1-e^{j\omega_0}z^{-1}\right)\left(1-e^{-j\omega_0}z^{-1}\right)}
+{\left(1-re^{j\omega_0}z^{-1}\right)\left(1-re^{-j\omega_0}z^{-1}\right)}
+=K\,\frac{1-2\cos\omega_0\,z^{-1}+z^{-2}}{1-2r\cos\omega_0\,z^{-1}+r^2z^{-2}}
+\]
+
+三个部件的分工非常清楚：
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+部件 & 位置 & 负责 \\
+\midrule
+零点 & $z=e^{\pm j\omega_0}$（单位圆上） & \textbf{陷波位置与深度}：该频率处 $|H|=0$ \\
+极点 & $z=re^{\pm j\omega_0}$（$r<1$） & \textbf{陷波宽度}：$r\to1$ 越尖锐、$r$ 越小越平缓 \\
+常数 $K$ & 全局增益 & \textbf{增益归一化}（如 $|H(e^{j0})|=1$）\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{为什么零点必须在单位圆上？} 因为 $|H(e^{j\omega})|$ 只取决于零点到点 $e^{j\omega}$（单位圆上）的距离。
+当零点恰好落在单位圆上的 $\omega_0$ 处时，该点到零点的距离为 $0$，才可能出现\textbf{严格}的陷波；
+若零点稍微离开单位圆（$|z_0|<1$），则 $|H|$ 在 $\omega_0$ 处只是很小而不为零。
+
+\textbf{为什么还要极点？} 只有一对单位圆上的零点时（即 3 抽头 FIR），陷波宽度由 $\omega_0$ 唯一决定、无法独立调节
+（见第七节对比）。在同角度放一对 $r<1$ 的极点，等于在零点旁边“顶”出一个尖峰，
+把过渡带压窄——这就是 IIR 陷波器能独立设定带宽的原因。
+
+%==================================================================
+\section*{三、分步计算}
+
+\subsection*{3.1 数字陷波频率与零点}
+
+\[
+\omega_0=2\pi\frac{f_0}{f_s}=2\pi\frac{50}{500}=0.2\pi\ \mathrm{rad}=36^\circ
+\]
+
+零点：
+\[
+z_{1,2}=e^{\pm j0.2\pi}=\cos36^\circ\pm j\sin36^\circ=0.8090\pm j0.5878
+\]
+
+由恒等式 $\left(1-e^{j\omega_0}z^{-1}\right)\left(1-e^{-j\omega_0}z^{-1}\right)=1-2\cos\omega_0\,z^{-1}+z^{-2}$，分子取
+\[
+1-2\cos(0.2\pi)z^{-1}+z^{-2}=1-1.6180\,z^{-1}+z^{-2}
+\]
+（$2\cos36^\circ=2\times0.809017=1.618034$，正是黄金比 $\varphi$。）
+
+\subsection*{3.2 由带宽定极点半径 $r$}
+
+二阶陷波器的 $-3$ dB 带宽（数字域）近似满足
+\[
+B_{-3\db}\approx\frac{f_s\left(1-r\right)}{\pi}\quad\text{(Hz)}
+\qquad\Longleftrightarrow\qquad
+\Delta\omega_{-3\db}\approx 2(1-r)\ \text{(rad)}
+\]
+推导思路：极点到单位圆的距离为 $1-r$，过渡带的陡度正比于该距离，
+故带宽正比于 $1-r$；再乘 $f_s/\pi$ 换成 Hz。
+
+代入 $B=10$ Hz：
+\[
+1-r=\frac{\pi B}{f_s}=\frac{10\pi}{500}=0.06283
+\quad\Longrightarrow\quad
+\boxed{r=0.93717}
+\]
+
+极点位置：
+\[
+z_{3,4}=re^{\pm j0.2\pi}=0.93717\left(0.8090\pm j0.5878\right)=0.7582\pm j0.5509,
+\qquad |z_{3,4}|=0.93717<1
+\]
+
+于是分母（注意系数为负）：
+\[
+1-2r\cos\omega_0\,z^{-1}+r^2z^{-2}=1-1.51637\,z^{-1}+0.87828\,z^{-2}
+\]
+其中 $2r\cos\omega_0=2\times0.93717\times0.809017=1.516370$，$r^2=0.878284$。
+
+\subsection*{3.3 增益归一化}
+
+令 $z=1$（即 $\omega=0$，直流），分子 $=1-2\cos\omega_0+1=2-2\cos\omega_0$，分母 $=1-2r\cos\omega_0+r^2$，故
+\[
+K=\frac{1-2r\cos\omega_0+r^2}{2-2\cos\omega_0}
+=\frac{1-1.516370+0.878284}{2-1.618034}
+=\frac{0.361914}{0.381966}
+=0.94750
+\]
+
+\subsection*{3.4 系统函数与差分方程}
+
+\[
+\boxed{H(z)=0.94750\;\frac{1-1.61803\,z^{-1}+z^{-2}}{1-1.51637\,z^{-1}+0.87828\,z^{-2}}}
+\]
+
+展开成分母在左、分子在右的常用形式（分子分母同除 $0.94750$ 不必，直接用 $a_k,b_k$）：
+\[
+y[n]-1.51637\,y[n-1]+0.87828\,y[n-2]
+=0.94750\left(x[n]-1.61803\,x[n-1]+x[n-2]\right)
+\]
+
+\subsection*{3.5 直接 \uppercase\expandafter{\romannumeral2} 型实现}
+
+引入中间变量 $w[n]$（反馈系数取 $-a_k$，注意符号）：
+\[
+\begin{cases}
+w[n]=x[n]+1.51637\,w[n-1]-0.87828\,w[n-2]\\[2pt]
+y[n]=0.94750\,w[n]-1.53308\,w[n-1]+0.94750\,w[n-2]
+\end{cases}
+\]
+（$-1.61803\times0.94750=-1.53308$）
+
+\begin{center}
+\begin{tikzpicture}[>=latex,font=\small]
+% 主链
+\node[circle,draw,inner sep=1.4pt] (sum) at (0,0) {$+$};
+\node[circle,fill,inner sep=1.4pt] (w0) at (1.2,0) {};
+\node[draw,minimum width=9mm,minimum height=6mm] (z1) at (2.7,0) {$z^{-1}$};
+\node[circle,fill,inner sep=1.4pt] (w1) at (4.1,0) {};
+\node[draw,minimum width=9mm,minimum height=6mm] (z2) at (5.6,0) {$z^{-1}$};
+\node[circle,fill,inner sep=1.4pt] (w2) at (7.0,0) {};
+\draw[->] (-1.7,0) node[left]{$x[n]$} -- (sum);
+\draw (sum) -- (w0);
+\draw[->] (w0) -- (z1);
+\draw[->] (z1) -- (w1);
+\draw[->] (w1) -- (z2);
+\draw[->] (z2) -- (w2);
+\node[above left=1pt,font=\scriptsize] at (w0) {$w[n]$};
+\node[above left=1pt,font=\scriptsize] at (w1) {$w[n-1]$};
+\node[above left=1pt,font=\scriptsize] at (w2) {$w[n-2]$};
+% 反馈
+\node[draw,minimum width=12mm,minimum height=5mm,font=\scriptsize] (a1) at (4.1,1.5) {$1.5164$};
+\node[draw,minimum width=12mm,minimum height=5mm,font=\scriptsize] (a2) at (7.0,2.8) {$0.8783$};
+\draw[->] (w1) -- (a1.south);
+\draw[->] (w2) -- (a2.south);
+\draw[->] (a1.north) -- (4.1,2.1) -- (0,2.1) -- (sum.north);
+\draw (a2.north) -- (7.0,3.4) -- (1.0,3.4) -- (1.0,2.1);
+\node[circle,fill,inner sep=1pt] at (1.0,2.1) {};
+% 前馈
+\node[draw,minimum width=13mm,minimum height=5mm,font=\scriptsize] (b0) at (1.2,-1.6) {$0.9475$};
+\node[draw,minimum width=14mm,minimum height=5mm,font=\scriptsize] (b1) at (4.1,-1.6) {$-1.5331$};
+\node[draw,minimum width=13mm,minimum height=5mm,font=\scriptsize] (b2) at (7.0,-1.6) {$0.9475$};
+\draw[->] (w0) -- (b0.north);
+\draw[->] (w1) -- (b1.north);
+\draw[->] (w2) -- (b2.north);
+\node[circle,draw,inner sep=1.4pt] (out) at (4.1,-2.9) {$+$};
+\draw[->] (b0.south) -- (1.2,-2.9) -- (out.west);
+\draw[->] (b1.south) -- (4.1,-2.9);
+\draw[->] (b2.south) -- (7.0,-2.9) -- (out.east);
+\draw[->] (out.south) -- (4.1,-3.6) node[right]{$y[n]$};
+\end{tikzpicture}
+\end{center}
+
+资源统计：\textbf{延时 $2$ 个}、乘法器 $5$ 个（$1.5164,\,0.8783,\,0.9475,\,1.5331,\,0.9475$）、加法器 $2$ 个。
+直接 \uppercase\expandafter{\romannumeral1} 型需要 $4$ 个延时，直接 \uppercase\expandafter{\romannumeral2} 型把两条链合并成一条，延时减少一半。
+
+%==================================================================
+\section*{四、稳定性与瞬态}
+
+\textbf{稳定性}：极点模 $r=0.93717<1$，全部在单位圆内，且系统因果，故 $\sum|h[n]|<\infty$，\textbf{BIBO 稳定}。
+（零点在单位圆上不影响稳定性，只决定陷波位置。）
+
+\textbf{瞬态}：极点贡献的项按 $r^n=(0.93717)^n$ 衰减，时间常数
+\[
+\frac{1}{1-r}=\frac{1}{0.06283}\approx15.9\ \text{个采样}\approx\frac{15.9}{500}\ \mathrm{s}\approx32\ \mathrm{ms}
+\]
+即干扰被抑制后约 $30$ ms 才完全建立稳态。$r$ 越接近 $1$，陷波越窄但瞬态越长——\textbf{带宽与响应速度是一对矛盾}。
+
+%==================================================================
+\section*{五、幅频响应}
+
+\subsection*{5.1 解析式}
+
+利用
+\[
+1-2\cos\omega_0e^{-j\omega}+e^{-j2\omega}=e^{-j\omega}\left(2\cos\omega-2\cos\omega_0\right)
+\]
+得分子模为 $2|\cos\omega-\cos\omega_0|$，故
+\[
+\left|H(e^{j\omega})\right|=\frac{2K\left|\cos\omega-\cos\omega_0\right|}
+{\left|1-2r\cos\omega_0e^{-j\omega}+r^2e^{-j2\omega}\right|}
+\]
+在 $\omega=\omega_0$ 处分子为零，$|H|=0$，陷波是\textbf{严格}的。
+
+\subsection*{5.2 数值表}
+
+\begin{center}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$f$/Hz & 0 & 20 & 40 & 45 & 48 & 50 & 55 & 100 & 250\\
+\midrule
+$|H|$/\db & $0.00$ & $-0.06$ & $-0.95$ & $\mathbf{-3.07}$ & $-8.77$ & $-\infty$ & $\mathbf{-3.07}$ & $+0.04$ & $+0.09$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+数值扫描得到真实的 $-3$ dB 交点：$44.92$ Hz 与 $55.07$ Hz，带宽 $B=10.15$ Hz，
+与指标 $10$ Hz 相差约 $1.5\%$，说明 $B\approx f_s(1-r)/\pi$ 这个窄带近似在本例（$B/f_s=2\%$）足够准确。
+
+\subsection*{5.3 幅频曲线}
+
+\begin{center}
+\begin{tikzpicture}[x=0.030cm,y=0.058cm]
+% 网格
+\foreach \y in {0,-10,-20,-30,-40,-50,-60}{
+  \draw[gray!30] (0,\y) -- (258,\y);
+  \node[left,font=\scriptsize] at (0,\y) {\y};
+}
+\foreach \x in {0,50,100,150,200,250}{
+  \draw[gray!30] (\x,-60) -- (\x,8);
+  \node[below,font=\scriptsize] at (\x,-60) {\x};
+}
+% 坐标轴
+\draw[->,thick] (0,-60) -- (0,12) node[above,font=\small]{$\db$};
+\draw[->,thick] (0,-60) -- (266,-60) node[right,font=\small]{$f/\mathrm{Hz}$};
+% 曲线
+\draw[very thick,blue!65!black] plot coordinates {
+(0,0.00) (2,0.00) (4,0.00) (6,0.00) (8,-0.01) (10,-0.01) (12,-0.02)
+(14,-0.02) (16,-0.03) (18,-0.04) (20,-0.06) (22,-0.08) (24,-0.10)
+(26,-0.12) (28,-0.16) (30,-0.21) (32,-0.27) (34,-0.35) (36,-0.48)
+(38,-0.66) (40,-0.95) (42,-1.43) (44,-2.33) (44.5,-2.67) (45,-3.07)
+(45.5,-3.57) (46,-4.18) (46.5,-4.94) (47,-5.90) (47.5,-7.14)
+(48,-8.77) (48.5,-11.01) (49,-14.34) (49.5,-20.24) (50,-58.00)
+(50.5,-20.24) (51,-14.34) (51.5,-11.01) (52,-8.77) (52.5,-7.13)
+(53,-5.90) (53.5,-4.94) (54,-4.18) (54.5,-3.57) (55,-3.07)
+(55.5,-2.66) (56,-2.33) (58,-1.43) (62,-0.66) (66,-0.35) (70,-0.20)
+(74,-0.11) (78,-0.06) (82,-0.03) (86,0.00) (90,0.01) (94,0.03)
+(98,0.04) (102,0.04) (106,0.05) (110,0.06) (114,0.06) (118,0.06)
+(122,0.07) (126,0.07) (130,0.07) (134,0.07) (138,0.07) (142,0.07)
+(146,0.08) (150,0.08) (154,0.08) (158,0.08) (162,0.08) (166,0.08)
+(170,0.08) (174,0.08) (178,0.08) (182,0.08) (186,0.08) (190,0.08)
+(194,0.08) (198,0.08) (202,0.08) (206,0.08) (210,0.08) (214,0.08)
+(218,0.08) (222,0.08) (226,0.08) (230,0.08) (234,0.09) (238,0.09)
+(242,0.09) (246,0.09) (250,0.09)
+};
+% -3 dB 参考线与标注
+\draw[red,dashed,thick] (0,-3.01) -- (258,-3.01) node[right,font=\scriptsize]{$-3\db$};
+\draw[red,dashed] (45,-60) -- (45,0);
+\draw[red,dashed] (55,-60) -- (55,0);
+\node[font=\scriptsize,fill=white,inner sep=1pt] at (75,-46) {带宽 $B\approx10$ Hz};
+\draw[<->,font=\scriptsize] (45,-50) -- (55,-50);
+\end{tikzpicture}
+\end{center}
+
+\noindent 曲线在 $50$ Hz 处深不见底（图上按 $-58$ dB 截断显示），
+两侧各有一段陡峭下降，$45/55$ Hz 恰在 $-3$ dB 上；其余频段增益基本贴近 $0$ dB。
+
+\subsection*{5.4 交叉验证}
+
+\begin{itemize}
+\item $H(e^{j0})=0.94750\times\dfrac{1-1.61803+1}{1-1.51637+0.87828}
+=0.94750\times\dfrac{0.38197}{0.36191}=1.0000$ \ \checkmark
+\item $H(e^{j\pi})=0.94750\times\dfrac{4}{3.39465}=1.0099$，即 $+0.09$ dB。
+\textbf{注意}：归一化只保证直流处为 $1$，其余频率增益会略微偏离（这里是抬高 $1\%$），
+这是二阶陷波器的固有性质，若要求全通带严格为 $1$，需改用全通--陷波混合结构。
+\end{itemize}
+
+%==================================================================
+\section*{六、$r$ 的作用（参数敏感性）}
+
+固定 $\omega_0=0.2\pi$，只改 $r$：
+
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$r$ & $0.80$ & $0.90$ & $0.93717$ & $0.95$ & $0.98$\\
+\midrule
+$B_{-3\db}$/Hz（近似） & $31.8$ & $15.9$ & $10.0$ & $8.0$ & $3.2$\\
+时间常数 $1/(1-r)$/采样 & $5$ & $10$ & $16$ & $20$ & $50$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+两条结论：
+\begin{enumerate}[label=(\arabic*)]
+  \item $r$ 越大，极点越靠近单位圆，零点与极点“夹”出来的带宽越窄，陷波越尖锐；
+  \item 但代价是瞬态拖长，且极点靠近单位圆后对系数量化更敏感——用定点实现时，
+  极点半径可能被“推”出单位圆造成不稳定。工程上 $r$ 一般不超过 $0.99$。
+\end{enumerate}
+
+%==================================================================
+\section*{七、与 FIR 陷波器对比（常考延伸）}
+
+只取分子（零点在单位圆上），得 3 抽头 FIR 陷波器：
+\[
+H_{FIR}(z)=\frac{1-2\cos\omega_0\,z^{-1}+z^{-2}}{2-2\cos\omega_0}
+\qquad\left(\text{归一化使 }H(1)=1\right)
+\]
+其幅频为
+\[
+\left|H_{FIR}(e^{j\omega})\right|=\frac{\left|\cos\omega-\cos\omega_0\right|}{1-\cos\omega_0}
+\]
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& 二阶 IIR 陷波器 & 3 抽头 FIR 陷波器\\
+\midrule
+零点 & 单位圆上 $e^{\pm j\omega_0}$ & 同左 \\
+极点 & $re^{\pm j\omega_0}$ & 仅原点 \\
+$-3$ dB 带宽 & \textbf{由 $r$ 独立设定}（本例 $10$ Hz） & \textbf{固定}，$B\approx39$ Hz；$45/55$ Hz 已达 $-14.7/-13.9$ dB \\
+相位 & 非线性，$50$ Hz 附近群延迟剧变 & \textbf{严格线性}，$\tau_g=1$ \\
+稳定性 & 稳定（极点全在圆内） & 绝对稳定 \\
+运算量 & 每点 $5$ 乘 $4$ 加 & 每点 $3$ 乘 $2$ 加 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent 计算 FIR 的 $-3$ dB 带宽：解 $\left|\cos\omega-\cos\omega_0\right|=(1-\cos\omega_0)/\sqrt2=0.1351$
+得 $\omega=0.3368$ 与 $0.8311$ rad，即 $f=26.8$ 与 $66.1$ Hz，带宽约 $39$ Hz——
+比要求的 $10$ Hz 宽 4 倍，\textbf{不满足指标}。
+这正是“FIR 不能独立控制过渡带、要窄带宽必须提高阶数或改用 IIR”的典型例证。
+
+%==================================================================
+\section*{八、通用设计公式（可直接背）}
+
+给定 $f_0$（陷波频率）、$B$（$-3$ dB 带宽，Hz）、$f_s$，要求 $|H(e^{j0})|=1$：
+
+\[
+\boxed{
+\begin{aligned}
+\omega_0&=2\pi\frac{f_0}{f_s}, \qquad r=1-\frac{\pi B}{f_s}\\[2pt]
+H(z)&=K\,\frac{1-2\cos\omega_0\,z^{-1}+z^{-2}}{1-2r\cos\omega_0\,z^{-1}+r^2z^{-2}},
+\qquad K=\frac{1-2r\cos\omega_0+r^2}{2-2\cos\omega_0}
+\end{aligned}}
+\]
+
+特例：
+\begin{itemize}
+  \item $\omega_0=0$（抑制直流）$\Rightarrow H(z)=K\dfrac{1-z^{-1}}{1-rz^{-1}}$，退化为一阶；
+  \item $\omega_0=\pi$（抑制奈奎斯特）$\Rightarrow H(z)=K\dfrac{1+z^{-1}}{1+rz^{-1}}$，同样是一阶；
+  \item 阶跃的“梳状”陷波（同时抑制 $f_0$ 的整数倍）$\Rightarrow$ 把 $z^{-1}$ 换成 $z^{-N}$。
+\end{itemize}
+
+%==================================================================
+\section*{九、易错点}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{$\omega_0$ 忘记归一化}：直接写 $\omega_0=2\pi f_0$（那是模拟角频率），
+        或写成 $\omega_0=f_0/f_s$（漏 $2\pi$）。必须 $2\pi f_0/f_s$。
+  \item \textbf{极点半径取反}：写成 $\rho>1$ 或把 $r$ 与 $1/r$ 弄混。极点必须在\textbf{圆内}（$r<1$）才因果稳定。
+  \item \textbf{归一化点选错}：用 $z=0$ 或 $\omega=\omega_0$（那里增益本来就是 $0$）求 $K$。必须用 $z=1$（直流）。
+  \item \textbf{符号错误}：分母系数 $a_1=-2r\cos\omega_0$（负值），写成差分方程移到左边变号，
+        $y[n]-1.51637y[n-1]+\cdots$；直接 \uppercase\expandafter{\romannumeral2} 型的反馈系数取 $-a_1=+1.51637$。
+  \item \textbf{带宽量纲混用}：$B=10$ Hz 是 Hz，而 $\Delta\omega$ 是 rad/sample，
+        换算关系 $\Delta\omega=2\pi B/f_s$，两者相差 $2\pi$，代入错会差 6 倍。
+  \item \textbf{以为零点必须精确在单位圆上}：数学上如此，但定点实现时系数量化使零点稍离圆，
+        陷波深度被限制（一般 $40\sim60$ dB），不可能做到真“无穷深”。
+  \item \textbf{混淆“陷波深”与“带宽窄”}：两者分别由零点（圆上）和极点（半径）控制，
+        调 $r$ 只改带宽、不改陷波深度。
+\end{enumerate}
+
+\end{document}

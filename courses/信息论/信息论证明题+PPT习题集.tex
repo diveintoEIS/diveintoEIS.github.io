@@ -1,0 +1,480 @@
+\documentclass[12pt,a4paper,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,geometry,array,booktabs,enumitem}
+\geometry{left=25mm,right=25mm,top=24mm,bottom=24mm}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\linespread{1.18}
+\setlength{\emergencystretch}{4em}\sloppy
+\setlist{nosep,leftmargin=2.4em}
+\allowdisplaybreaks
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\Large\bfseries 信息论证明题 + PPT 习题集}
+\end{center}
+\vspace{6pt}
+
+\section*{一、证明题}
+\begin{enumerate}[label=\arabic*.,leftmargin=2.4em,itemsep=9pt,topsep=3pt]
+
+\item 设离散信源 $X$ 有 $q$ 个符号，概率为 $p_1,p_2,\dots,p_q$。证明熵的极值性：
+\[
+H(X)\le \log_2 q,
+\]
+且等号当且仅当 $p_1=\cdots=p_q=1/q$ 时成立。
+
+\textbf{证明：} 由 $\sum_i p_i=1$，
+\[
+H(X)-\log_2 q=\sum_i p_i\log_2\frac{1}{p_iq}
+\le \log_2\sum_i p_i\frac{1}{p_iq}
+=\log_2 1=0,
+\]
+其中使用了 $\log$ 的凹性和 Jensen 不等式。故 $H(X)\le\log_2 q$。等号成立当且仅当 $p_iq$ 为常数，即 $p_i=1/q$。
+
+\item 证明条件熵不大于熵：$H(X|Y)\le H(X)$，并说明等号成立的条件。
+
+\textbf{证明：}
+\[
+H(X|Y)-H(X)=\sum_{x,y}p(x,y)\log_2\frac{p(x)}{p(x|y)}
+\le \log_2\sum_{x,y}p(x,y)\frac{p(x)}{p(x|y)}.
+\]
+由 $p(x,y)=p(y)p(x|y)$，右边求和为
+\[
+\sum_y p(y)\sum_x p(x)=1,
+\]
+故 $\log_2 1=0$，即 $H(X|Y)\le H(X)$。等号成立当且仅当 $p(x|y)=p(x)$（几乎处处），即 $X,Y$ 独立。同理 $H(Y|X)\le H(Y)$。
+
+\item 证明链式法则 $H(XY)=H(X)+H(Y|X)$，并推出次可加性
+\[
+H(X_1X_2\cdots X_N)\le \sum_{i=1}^N H(X_i).
+\]
+
+\textbf{证明：}
+\[
+\begin{aligned}
+H(XY)&=-\sum_{x,y}p(x,y)\log_2p(x,y)\\
+&=-\sum_{x,y}p(x,y)\bigl[\log_2p(x)+\log_2p(y|x)\bigr]\\
+&=H(X)+H(Y|X).
+\end{aligned}
+\]
+对 $N$ 个变量反复使用链式法则：
+\[
+H(X_1\cdots X_N)=\sum_{i=1}^N H(X_i|X_1\cdots X_{i-1}).
+\]
+又条件熵不大于熵，$H(X_i|X_1\cdots X_{i-1})\le H(X_i)$，故次可加性成立。
+
+\item 设离散无记忆信源 $X$ 的 $N$ 次扩展信源为 $X^N$。证明
+\[
+H(X^N)=N H(X).
+\]
+
+\textbf{证明：} 设 $p(x^N)=\prod_{k=1}^N p(x_k)$，则
+\[
+\begin{aligned}
+H(X^N)&=-\sum_{x^N}p(x^N)\log_2p(x^N)
+=-\sum_{x^N}p(x^N)\sum_{k=1}^N\log_2p(x_k)\\
+&=\sum_{k=1}^N\left[-\sum_{x_k}p(x_k)\log_2p(x_k)\right]
+\prod_{j\ne k}\sum_{x_j}p(x_j)
+=N H(X).
+\end{aligned}
+\]
+
+\item 证明平均互信息的凸性：
+（1）固定信道 $P(y|x)$ 时，$I(X;Y)$ 是输入分布 $P(x)$ 的凹函数（上凸）；
+（2）固定信源 $P(x)$ 时，$I(X;Y)$ 是信道转移概率 $P(y|x)$ 的凸函数（下凸）。
+
+\textbf{证明：}
+（1）$I(X;Y)=H(Y)-H(Y|X)$。固定信道时，$p(y)=\sum_xp(x)P(y|x)$ 是 $p(x)$ 的线性函数，而 $H(Y)$ 是 $p(y)$ 的凹函数，故 $H(Y)$ 是 $p(x)$ 的凹函数；$H(Y|X)=\sum_xp(x)H(Y|X=x)$ 是 $p(x)$ 的线性函数。凹函数减线性函数仍为凹函数，故 $I$ 关于 $P(x)$ 上凸。
+
+（2）固定 $P(x)$，记第 $x$ 行信道分布为 $P_x=(P(y|x))_y$，输出分布为 $p_y=\sum_xp(x)P(y|x)$。则
+\[
+I(X;Y)=\sum_xp(x)D(P_x\|p_y),
+\]
+其中 $D$ 为相对熵。相对熵 $D(P\|Q)$ 关于 $(P,Q)$ 联合凸，而 $P_x$ 和 $p_y$ 都是信道矩阵 $P(y|x)$ 的线性函数，故每个 $D(P_x\|p_y)$ 关于信道矩阵凸；非负加权和仍为凸函数，故 $I$ 关于 $P(y|x)$ 下凸。
+
+\item 设 $X\to Y\to Z$ 构成马尔可夫链，即 $P(z|x,y)=P(z|y)$。证明数据处理不等式
+\[
+I(X;Z)\le I(X;Y).
+\]
+
+\textbf{证明：} 由马尔可夫性，$X\perp Z|Y$，故 $I(X;Z|Y)=0$。于是
+\[
+I(X;Y,Z)=I(X;Y)+I(X;Z|Y)=I(X;Y).
+\]
+另一方面，
+\[
+I(X;Y,Z)=I(X;Z)+I(X;Y|Z)\ge I(X;Z),
+\]
+因为条件互信息非负。故 $I(X;Z)\le I(X;Y)$。
+
+\item 设 $U^L$ 为离散无记忆信源的长度 $L$ 序列，熵为 $H(U)$。定义 $\epsilon$ 典型集
+\[
+A_\epsilon^{(L)}(U)=\left\{u^L:\left|-\frac1L\log_2p(u^L)-H(U)\right|\le\epsilon\right\}.
+\]
+证明典型序列性质：
+\[
+2^{-L(H(U)+\epsilon)}\le p(u^L)\le 2^{-L(H(U)-\epsilon)},\qquad
+(1-\epsilon)2^{L(H(U)-\epsilon)}\le |A_\epsilon^{(L)}(U)|\le 2^{L(H(U)+\epsilon)}.
+\]
+
+\textbf{证明：} 若 $u^L\in A_\epsilon^{(L)}(U)$，则
+\[
+H(U)-\epsilon\le-\frac1L\log_2p(u^L)\le H(U)+\epsilon,
+\]
+整理即得 $2^{-L(H+\epsilon)}\le p(u^L)\le2^{-L(H-\epsilon)}$。
+
+由概率归一性，
+\[
+1=\sum_{u^L}p(u^L)\ge\sum_{A_\epsilon}p(u^L)
+\ge |A_\epsilon|2^{-L(H+\epsilon)},
+\]
+故 $|A_\epsilon|\le2^{L(H+\epsilon)}$。
+
+又由渐近等分性，$P(A_\epsilon)\ge1-\epsilon$（当 $L$ 足够大），而
+\[
+P(A_\epsilon)=\sum_{A_\epsilon}p(u^L)\le |A_\epsilon|2^{-L(H-\epsilon)},
+\]
+故 $|A_\epsilon|\ge(1-\epsilon)2^{L(H-\epsilon)}$。
+
+\item 证明 Kraft-McMillan 不等式：$m$ 元异字头码的码长 $k_1,\dots,k_n$ 满足
+\[
+\sum_{i=1}^n m^{-k_i}\le1;
+\]
+反之，若正整数 $k_i$ 满足该不等式，则存在码长为 $k_i$ 的 $m$ 元异字头码。
+
+\textbf{证明：} 设 $K=\max_i k_i$，构造深度为 $K$ 的满 $m$ 叉树。异字头码的码字对应节点互不为祖先、后代，展开到深度 $K$ 时占据的叶子集合两两不交。码长为 $k_i$ 的码字占据 $m^{K-k_i}$ 个叶子，故
+\[
+\sum_i m^{K-k_i}\le m^K\Longrightarrow \sum_i m^{-k_i}\le1.
+\]
+反之，设 $\sum_i m^{-k_i}\le1$，将码长排序 $k_1\le\cdots\le k_n$。选第 $i$ 个码字时，前 $i-1$ 个码字在深度 $k_i$ 处占 $\sum_{j<i}m^{k_i-k_j}$ 个节点，剩余可用节点数为
+\[
+m^{k_i}\left(1-\sum_{j<i}m^{-k_j}\right)\ge m^{k_i}\cdot m^{-k_i}=1.
+\]
+故总能在深度 $k_i$ 处找到可用节点作为第 $i$ 个码字，并删去其后代；依次构造即得异字头码。
+
+\item 证明香农变长编码定理（变长编码定理）：对熵为 $H(S)$ 的离散无记忆信源，用 $r$ 元码符号集编码，存在唯一可译码使平均码长满足
+\[
+\frac{H(S)}{\log_2 r}\le \bar L<1+\frac{H(S)}{\log_2 r}.
+\]
+
+\textbf{证明：} 下界：对任意满足 Kraft 不等式的唯一可译码，
+\[
+\begin{aligned}
+H(S)-\bar L\log_2r
+&=\sum_i p_i\log_2\frac{r^{-l_i}}{p_i}
+\le\log_2\sum_i p_i\frac{r^{-l_i}}{p_i}\\
+&=\log_2\sum_i r^{-l_i}\le\log_2 1=0,
+\end{aligned}
+\]
+故 $\bar L\ge H(S)/\log_2r$。
+
+上界：取 $l_i=\lceil\log_r(1/p_i)\rceil$，则
+\[
+\sum_i r^{-l_i}\le\sum_i r^{-\log_r(1/p_i)}=\sum_i p_i=1,
+\]
+满足 Kraft 不等式，故存在码长为 $l_i$ 的异字头码。其平均码长
+\[
+\bar L=\sum_i p_il_i\le\sum_i p_i\left(\log_r\frac1{p_i}+1\right)
+=\frac{H(S)}{\log_2r}+1.
+\]
+
+\item 证明费诺不等式：设输入 $X$ 有 $r$ 个符号，译码器由 $Y$ 给出估计 $\hat X(Y)$，平均错误概率 $P_E=P(X\ne\hat X(Y))$，则
+\[
+H(X|Y)\le H_2(P_E)+P_E\log_2(r-1).
+\]
+
+\textbf{证明：} 令 $E=\mathbf 1\{X\ne\hat X(Y)\}$，则 $P(E=1)=P_E$，$H(E)=H_2(P_E)$，且 $H(E|X,Y)=0$。于是
+\[
+\begin{aligned}
+H(X|Y)&\le H(X,E|Y)=H(E|Y)+H(X|E,Y)\\
+&\le H(E)+P(E=1)H(X|E=1,Y)+P(E=0)H(X|E=0,Y).
+\end{aligned}
+\]
+$E=0$ 时 $X=\hat X(Y)$ 由 $Y$ 确定，故 $H(X|E=0,Y)=0$；$E=1$ 时 $X\ne\hat X(Y)$，$X$ 至多有 $r-1$ 种可能，故 $H(X|E=1,Y)\le\log_2(r-1)$。代入得
+\[
+H(X|Y)\le H_2(P_E)+P_E\log_2(r-1).
+\]
+
+\item 证明离散对称信道的信道容量为
+\[
+C=\log_2 n-H(\bar p,\underbrace{\tfrac{p}{n-1},\dots,\tfrac{p}{n-1}}_{n-1}),
+\]
+其中 $n$ 为输入输出符号数，$\bar p=1-p$。
+
+\textbf{证明：} 对称信道每一行都是同一组概率的排列，故
+\[
+H(Y|X)=\sum_xp(x)H(Y|X=x)=H(\bar p,\tfrac{p}{n-1},\dots,\tfrac{p}{n-1}),
+\]
+与输入分布无关。又 $H(Y)\le\log_2n$。当输入等概时，由对称性（各列和相等）输出也等概，$H(Y)=\log_2n$。因此
+\[
+C=\max_{p(x)}[H(Y)-H(Y|X)]
+=\log_2n-H(\bar p,\tfrac{p}{n-1},\dots,\tfrac{p}{n-1}).
+\]
+
+\item 证明高斯加性信道容量公式：若 $Y=X+N$，$N\sim\mathcal N(0,\sigma^2)$，信号平均功率 $P$，则
+\[
+C=\frac12\log_2\left(1+\frac{P}{\sigma^2}\right).
+\]
+并由此写出带宽为 $W$、噪声单边功率谱密度为 $N_0$ 的限带高斯信道容量。
+
+\textbf{证明：} 先证方差为 $\sigma^2$ 的连续随机变量中，高斯分布微分熵最大。设 $g(x)$ 为同方差高斯密度，则
+\[
+0\le D(p\|g)=\int p(x)\log_2\frac{p(x)}{g(x)}\,\mathrm dx
+=-h(X)+\frac12\log_2(2\pi e\sigma^2),
+\]
+故 $h(X)\le\frac12\log_2(2\pi e\sigma^2)$，等号当且仅当 $X$ 为高斯分布。对噪声 $N$，
+\[
+h(N)=\frac12\log_2(2\pi e\sigma^2).
+\]
+于是
+\[
+I(X;Y)=h(Y)-h(Y|X)=h(Y)-h(N)
+\le\frac12\log_2(2\pi e(P+\sigma^2))-\frac12\log_2(2\pi e\sigma^2)
+=\frac12\log_2\left(1+\frac{P}{\sigma^2}\right),
+\]
+当 $X$ 取高斯分布时等号成立。
+
+限带信道带宽为 $W$ 时，每秒有 $2W$ 个自由度，噪声功率 $N=N_0W$，故
+\[
+C=W\log_2\left(1+\frac{P}{N_0W}\right)\ \text{bit/s}.
+\]
+
+\item 证明有噪信道编码逆定理：若信息传输率 $R>C$，则无论码长 $n$ 多长，总找不到一种编码使平均错误概率任意小。
+
+\textbf{证明：} 设码书有 $M=2^{nR}$ 个码字，码字等概，则 $H(X^n)=nR$。由 $I(X^n;Y^n)\le nC$，
+\[
+H(X^n|Y^n)=H(X^n)-I(X^n;Y^n)\ge nR-nC=n(R-C).
+\]
+又由费诺不等式，
+\[
+H(X^n|Y^n)\le H_2(P_E)+P_E\log_2(M-1)\le1+P_E nR.
+\]
+故
+\[
+n(R-C)\le1+P_E nR
+\Longrightarrow
+P_E\ge\frac{R-C}{R}-\frac1{nR}
+=1-\frac{C}{R}-\frac1{nR}.
+\]
+当 $R>C$ 时，令 $n\to\infty$，得 $P_E\ge1-C/R>0$，不可能趋于 0。
+
+\item 证明等长信源编码定理（香农第一定理的等长形式）：设离散无记忆信源熵为 $H(S)$，用 $r$ 元码对长度 $N$ 的序列作等长编码，码长为 $l$。若
+\[
+\frac{l}{N}\ge\frac{H(S)+\epsilon}{\log_2r},
+\]
+则当 $N$ 足够大时，译码错误概率可任意小；反之，若
+\[
+\frac{l}{N}<\frac{H(S)-\epsilon}{\log_2r},
+\]
+则不存在使错误概率任意小的编码。
+
+\textbf{证明：} 由典型集性质，$|A_\epsilon^{(N)}|\le2^{N(H(S)+\epsilon)}$，且 $P(A_\epsilon^{(N)})\ge1-\epsilon$（$N$ 足够大）。取
+\[
+r^l\ge2^{N(H(S)+\epsilon)},
+\]
+即可给每个典型序列分配不同码字；非典型序列统一编为某个固定码字。接收端收到该固定码字时判为“非典型”，故译码错误只可能发生在非典型序列上：
+\[
+P_E\le P(\text{非典型})\le\epsilon\to0.
+\]
+反之，若 $r^l<2^{N(H(S)-\epsilon)}$，典型序列数约为 $2^{NH(S)}$，而可用码字数不足，无法把典型序列一一区分；由典型集概率趋于 1，必有不可忽略的错误概率，故不能实现任意小错误概率。
+
+\item 证明香农第一定理的变长形式（$N$ 次扩展形式）：设 $S^N$ 为离散无记忆信源 $S$ 的 $N$ 次扩展，用 $r$ 元码对 $S^N$ 编码，平均码长为 $\bar L_N$，则
+\[
+\frac{H(S)}{\log_2 r}\le\frac{\bar L_N}{N}<\frac{H(S)}{\log_2 r}+\frac1N.
+\]
+
+\textbf{证明：} 由离散无记忆信源的扩展性质，
+\[
+H(S^N)=N H(S).
+\]
+对扩展信源 $S^N$ 直接应用第 9 题的变长编码定理：
+\[
+\frac{H(S^N)}{\log_2 r}\le\bar L_N<1+\frac{H(S^N)}{\log_2 r}.
+\]
+代入 $H(S^N)=NH(S)$，得
+\[
+\frac{NH(S)}{\log_2 r}\le\bar L_N<1+\frac{NH(S)}{\log_2 r}.
+\]
+两边同除以 $N$：
+\[
+\frac{H(S)}{\log_2 r}\le\frac{\bar L_N}{N}<\frac{H(S)}{\log_2 r}+\frac1N.
+\]
+当 $N\to\infty$ 时，$\bar L_N/N\to H(S)/\log_2 r$，即平均每个信源符号的码长可任意接近信源熵对应的极限。
+
+\end{enumerate}
+
+\section*{二、PPT 习题}
+\begin{enumerate}[label=\arabic*.,leftmargin=2.4em,itemsep=9pt,topsep=3pt]
+
+\item 信源
+\[
+\begin{bmatrix}S\\P(S)\end{bmatrix}=
+\begin{bmatrix}s_1&s_2\\\frac34&\frac14\end{bmatrix},
+\]
+采用等长二元编码，要求编码效率 $\eta=0.96$，允许译码错误概率 $P_E\le10^{-5}$，求所需的信源序列长度 $N$。
+
+\textbf{解：} 信源熵
+\[
+H(S)=-\frac34\log_2\frac34-\frac14\log_2\frac14\approx0.8113\ \text{bit/符号}.
+\]
+自信息方差
+\[
+D[I(S)]=\sum_ip_i(\log_2p_i)^2-[H(S)]^2
+\approx0.4715.
+\]
+由 $\epsilon=\dfrac{1-\eta}{\eta}H(S)$ 及 $N\ge\dfrac{D[I(S)]}{\epsilon^2}\dfrac1{P_E}$，代入 $\eta=0.96$、$P_E=10^{-5}$：
+\[
+\epsilon=\frac{0.04}{0.96}\times0.8113\approx0.0338,
+\]
+\[
+N\ge\frac{0.4715}{0.0338^2\times10^{-5}}\approx4.13\times10^7.
+\]
+
+\item 对以下 4 个符号的 4 种码，判断哪些是奇异码、非奇异码、唯一可译码、即时码：
+\begin{center}
+\small
+\begin{tabular}{cccccc}
+\toprule
+消息 & 概率 & 码1 & 码2 & 码3 & 码4\\
+\midrule
+$x_1$ & 1/2 & 0 & 0 & 1 & 1\\
+$x_2$ & 1/4 & 11 & 10 & 10 & 01\\
+$x_3$ & 1/8 & 00 & 00 & 100 & 001\\
+$x_4$ & 1/8 & 11 & 01 & 1000 & 0001\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{解：}
+码1：$x_2,x_4$ 都是“11”，有相同码字，是奇异码，不是唯一可译码。
+码2：码字互不相同，是非奇异码；但存在歧义，如
+\[
+x_4x_3x_1=01|00|0=01000,\qquad x_1x_2x_3=0|10|00=01000,
+\]
+故不是唯一可译码。
+码3：码字为 $1,10,100,1000$，是逗点码（以 0 结尾），唯一可译，但不是即时码，需要等到下一个“1”才能确定码字结束。
+码4：码字为 $1,01,001,0001$，任何码字都不是另一个码字的前缀，是即时码（异字头码），当然也是唯一可译码。
+
+\item 现有码 $C=\{0,10,1100,1110,1011,1101\}$，判断 $C$ 是否唯一可译。
+
+\textbf{解：} 用 Sardinas-Patterson 算法。最短码字“0”不是其他码字的前缀，无尾随后缀；“10”是“1011”的前缀，得尾随后缀
+\[
+S_1=\{11\}.
+\]
+“11”是 $1100,1110,1101$ 的前缀，得
+\[
+S_2=\{00,10,01\}.
+\]
+由于 $10\in C$，尾随后缀集合中出现码字，故 $C$ 不是唯一可译码。事实上存在具体歧义：
+\[
+(10)(1110)=101110=(1011)(10).
+\]
+
+\item 信源有 6 个消息，概率为 $1/2,1/4,1/16,1/16,1/16,1/16$，给出码 A--F：
+\begin{center}
+\small
+\begin{tabular}{cccccccc}
+\toprule
+消息 & $P(a_i)$ & A & B & C & D & E & F\\
+\midrule
+$a_1$ & 1/2 & 000 & 0 & 0 & 0 & 0 & 0\\
+$a_2$ & 1/4 & 001 & 01 & 10 & 10 & 10 & 100\\
+$a_3$ & 1/16 & 010 & 011 & 110 & 110 & 1100 & 101\\
+$a_4$ & 1/16 & 011 & 0111 & 1110 & 1110 & 1101 & 110\\
+$a_5$ & 1/16 & 100 & 01111 & 11110 & 1011 & 1110 & 111\\
+$a_6$ & 1/16 & 101 & 011111 & 111110 & 1101 & 1111 & 011\\
+\bottomrule
+\end{tabular}
+\end{center}
+（1）哪些是唯一可译码？（2）哪些是非延长码（即时码）？（3）求所有唯一可译码的平均码长。
+
+\textbf{解：}
+（1）唯一可译码：A、B、C、E。D 有歧义 $(10)(110)=(1011)(0)=10110$；F 有歧义 $(0)(110)=(011)(0)=0110$，故 D、F 不是唯一可译码。
+（2）即时码：A、C、E。B 中“0”是“01”等码字的前缀，不是即时码。
+（3）平均码长：
+\[
+\bar L_A=3,\qquad
+\bar L_B=\bar L_C=\frac12\times1+\frac14\times2+\frac1{16}(3+4+5+6)=2.125,
+\]
+\[
+\bar L_E=\frac12\times1+\frac14\times2+\frac1{16}\times4\times4=2.0.
+\]
+
+\item 设单符号信源
+\[
+\begin{bmatrix}X\\P(X)\end{bmatrix}=
+\begin{bmatrix}x_1&x_2&x_3&x_4&x_5&x_6&x_7&x_8\\
+0.4&0.18&0.10&0.10&0.07&0.06&0.05&0.04\end{bmatrix}.
+\]
+若进行二元编码，要求编码效率大于 $90\%$，求信源序列长度 $N$。
+
+\textbf{解：} 信源熵
+\[
+H(S)=-\sum_ip_i\log_2p_i\approx2.55\ \text{bit/符号}.
+\]
+二元变长编码效率下界
+\[
+\eta>\frac{H(S)}{H(S)+1/N}.
+\]
+令其大于 $0.9$：
+\[
+\frac{2.55}{2.55+1/N}>0.9
+\Longrightarrow \frac1N<2.55\left(\frac1{0.9}-1\right)\approx0.2833
+\Longrightarrow N>3.53.
+\]
+故取 $N=4$。
+
+\item 假设输入 $a_i$ 等概，信道矩阵
+\[
+P=\begin{bmatrix}
+0.5&0.3&0.2\\
+0.2&0.3&0.5\\
+0.3&0.3&0.4
+\end{bmatrix}.
+\]
+按最大似然准则确定译码函数，并求平均错误概率 $P_E$。
+
+\textbf{解：} 对每个输出列选最大转移概率：
+\[
+F(b_1)=a_1,\qquad F(b_2)=a_3\ (\text{三行均为 }0.3,\text{任选}),\qquad F(b_3)=a_2.
+\]
+输入等概，故
+\[
+P_E=1-\frac13\sum_j\max_iP(b_j|a_i)
+=1-\frac13(0.5+0.3+0.5)
+=\frac{1.7}{3}\approx0.5667.
+\]
+
+\item 取 $M=4$，$n=5$，码字按如下规则选取：
+\[
+a_{i3}=a_{i1}\oplus a_{i2},\qquad
+a_{i4}=a_{i1},\qquad
+a_{i5}=a_{i1}\oplus a_{i2}.
+\]
+（1）写出 4 个码字；（2）求码率 $R$；（3）求最小距离 $d_{\min}$，并说明能纠正和检测几位错误。
+
+\textbf{解：} 输入 $(a_{i1},a_{i2})\in\{00,01,10,11\}$，得码书
+\[
+C=\{00000,\ 01101,\ 10111,\ 11010\}.
+\]
+（1）如上。
+（2）$M=4,n=5$，
+\[
+R=\frac{\log_2M}{n}=\frac25=0.4\ \text{bit/码符号}.
+\]
+（3）两两汉明距离最小为 $d_{\min}=3$。故可纠正
+\[
+t=\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor=1
+\]
+位错误，可检测
+\[
+e=d_{\min}-1=2
+\]
+位错误；不能纠正 2 位错误（$d_{\min}=3$ 只保证纠 1 位或检 2 位）。
+
+\end{enumerate}
+\end{document}
