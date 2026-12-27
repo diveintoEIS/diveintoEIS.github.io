@@ -156,12 +156,13 @@ a:hover{text-decoration:underline}
 .sidebar a{display:block;color:#fff;font-size:15px;padding:3px 0 3px 2px;line-height:1.35}
 .sidebar a:hover{text-decoration:underline}
 .sidebar a.on{font-weight:700}
-.sidebar details.other{margin-top:8px}
-.sidebar details.other > summary{list-style:none;cursor:pointer;font-size:15px;padding:3px 0 3px 2px;line-height:1.35;display:flex;align-items:center;gap:6px;user-select:none}
-.sidebar details.other > summary::-webkit-details-marker{display:none}
-.sidebar details.other > summary .ar{display:inline-block;font-size:13px;line-height:1;transition:transform .18s ease}
-.sidebar details.other[open] > summary .ar{transform:rotate(90deg)}
-.sidebar details.other .other-list{padding-left:14px;display:flex;flex-direction:column}
+.sidebar details.grp{margin-top:8px}
+.sidebar details.grp:first-child{margin-top:0}
+.sidebar details.grp > summary{list-style:none;cursor:pointer;font-size:15px;padding:3px 0 3px 2px;line-height:1.35;display:flex;align-items:center;gap:6px;user-select:none}
+.sidebar details.grp > summary::-webkit-details-marker{display:none}
+.sidebar details.grp > summary .ar{display:inline-block;font-size:13px;line-height:1;transition:transform .18s ease}
+.sidebar details.grp[open] > summary .ar{transform:rotate(90deg)}
+.sidebar details.grp .grp-list{padding-left:14px;display:flex;flex-direction:column}
 .side-foot{margin-top:auto;padding-top:32px;display:flex;align-items:center;justify-content:space-between}
 .side-foot a{display:inline-flex;align-items:center;padding:0;font-size:14px}
 .side-foot .gh{color:#fff;opacity:.85}
@@ -424,12 +425,16 @@ def main():
             cls = ' class="on"' if c["name"] == cur else ""
             a = f'<a href="{prefix}c/{c["id"]}/index.html"{cls}>{esc(c["name"])}</a>'
             (others if is_other(c["name"]) else normal).append((c, a))
+        normal_links = "".join(a for _, a in normal)
         other_links = "".join(a for _, a in others)
         open_attr = " open" if any(c["name"] == cur for c, _ in others) else ""
-        nav = "".join(a for _, a in normal)
+        nav = ""
+        if normal_links:
+            nav += ('<details class="grp" open><summary>\u4e13\u4e1a\u8bfe<span class="ar">\u25B8</span></summary>'
+                    '<div class="grp-list">%s</div></details>' % normal_links)
         if other_links:
-            nav += ('<details class="other"%s><summary>\u5176\u4ed6<span class="ar">\u25B8</span></summary>'
-                    '<div class="other-list">%s</div></details>' % (open_attr, other_links))
+            nav += ('<details class="grp"%s><summary>\u5176\u4ed6<span class="ar">\u25B8</span></summary>'
+                    '<div class="grp-list">%s</div></details>' % (open_attr, other_links))
         return (SIDEBAR.replace("__HOME__", f"{prefix}index.html")
                 .replace("__NAV__", nav)
                 .replace("__PREFIX__", prefix))
