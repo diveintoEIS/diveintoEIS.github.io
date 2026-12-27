@@ -136,17 +136,19 @@ STYLE = r"""
 @font-face{font-family:'PT Sans';font-style:normal;font-weight:400;font-display:swap;src:url(__ROOT__assets/fonts/ptsans-400.woff2) format('woff2')}
 @font-face{font-family:'PT Sans';font-style:normal;font-weight:700;font-display:swap;src:url(__ROOT__assets/fonts/ptsans-700.woff2) format('woff2')}
 @font-face{font-family:'Heldane';font-style:normal;font-weight:300 400;font-display:swap;src:url(__ROOT__assets/fonts/HeldaneTextRegular.otf) format('opentype')}
-:root{--cardinal:#8c1515;--ink:#2e2d29;--muted:#646464;--line:#d9d9d9;--wash:#f4f4f4;--link:#1750a0}
+:root{--topbar:82px;--cardinal:#8c1515;--ink:#2e2d29;--muted:#646464;--line:#d9d9d9;--wash:#f4f4f4;--link:#1750a0}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:#fff;color:var(--ink);font-family:"Heldane","PT Sans","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 .sidebar{position:fixed;top:0;left:0;bottom:0;width:20%;background:var(--cardinal);color:#fff;padding:24px 30px;overflow-y:auto;display:flex;flex-direction:column}
-.sidebar .brand{display:block;line-height:0;text-align:right}
+.topbar{position:fixed;top:0;left:20%;right:0;height:var(--topbar);background:var(--cardinal);z-index:6}
+.divider{position:fixed;top:0;bottom:0;left:20%;width:1px;background:#fff;z-index:7;pointer-events:none}
+.sidebar .brand{display:block;line-height:0;padding:0}
 .sidebar .brand:hover{text-decoration:none;color:#fff}
-.sidebar .brand img{display:inline-block;height:36px;width:auto;vertical-align:top}
-.search{margin:22px -30px 0}
+.sidebar .brand img{display:block;height:36px;width:auto;margin-left:auto}
+.search{margin:calc(var(--topbar) - 60px) -30px 0}
 .search input{display:block;width:100%;border:0;border-radius:0;-webkit-appearance:none;appearance:none;background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.4;padding:9px 30px;outline:none;margin:0}
 .search input::placeholder{color:#8a8a8a}
 .search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
@@ -165,7 +167,7 @@ a:hover{text-decoration:underline}
 .side-foot .gh{color:#fff;opacity:.85}
 .side-foot .gh:hover{opacity:1;text-decoration:none}
 .side-foot .gh svg{width:22px;height:22px;fill:currentColor;display:block}
-.main{margin-left:20%;padding:26px 40px 70px}
+.main{margin-left:20%;padding:calc(var(--topbar) + 26px) 40px 70px}
 h1{font-family:"Heldane","FangSong","仿宋",STFangsong,serif;font-size:31px;font-weight:700;text-align:right;margin:0 0 18px}
 .content{position:relative;margin-top:34px}
 .content-body{transition:opacity .25s ease}
@@ -209,7 +211,7 @@ h1.sub{font-size:31px;margin:40px 0 18px}
 .qr-block{position:fixed;right:40px;bottom:30px;text-align:right;z-index:5}
 .qr-block h1.sub{margin:0 0 10px}
 .qr-block img{display:block;width:170px;height:auto;margin-left:auto}
-@media(max-width:760px){.sidebar{position:static;width:auto;bottom:auto}.main{margin-left:0;padding:20px 16px 50px}.content{margin-top:0}.qr-block{position:static;margin-top:36px}}
+@media(max-width:760px){.sidebar{position:static;width:auto;bottom:auto}.topbar{position:static;height:56px}.divider{display:none}.main{margin-left:0;padding:20px 16px 50px}.content{margin-top:0}.qr-block{position:static;margin-top:36px}}
 """
 
 SIDEBAR = r"""<aside class="sidebar">
@@ -217,7 +219,8 @@ SIDEBAR = r"""<aside class="sidebar">
 <div class="search"><input id="q" type="search" placeholder="搜索课程…" autocomplete="off" spellcheck="false" aria-label="搜索课程"></div>
 <nav>__NAV__</nav>
 <div class="side-foot"><a href="__PREFIX__friends.html">友链</a><a class="gh" href="https://github.com/diveintoEIS/diveintoEIS.github.io" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
-</aside>"""
+</aside>
+<div class="divider"></div>"""
 
 SEARCH_RESULTS = r"""<div class="search-results" id="search-results" aria-live="polite"><div class="sr-meta-head" id="sr-meta"></div><div id="sr-list"></div></div>"""
 
@@ -256,6 +259,7 @@ HOME = r"""<!DOCTYPE html>
 <title>DiveIntoEIS</title><style>__STYLE__</style></head><body data-root="">
 __SIDEBAR__
 <main class="main">
+<div class="topbar"></div>
 <h1>课程</h1>
 <div class="content" id="content">
 <div class="content-body" id="content-body">
@@ -274,6 +278,7 @@ COURSE = r"""<!DOCTYPE html>
 <title>__CNAME__</title><style>__STYLE__</style></head><body data-root="../../">
 __SIDEBAR__
 <main class="main">
+<div class="topbar"></div>
 <h1>__CNAME__</h1>
 <div class="content" id="content">
 <div class="content-body" id="content-body">
@@ -291,6 +296,7 @@ FRIENDS = r"""<!DOCTYPE html>
 <title>友链 - DiveIntoEIS</title><style>__STYLE__</style></head><body data-root="">
 __SIDEBAR__
 <main class="main">
+<div class="topbar"></div>
 <h1>友链</h1>
 <div class="content" id="content">
 <div class="content-body" id="content-body">
