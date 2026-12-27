@@ -99,7 +99,8 @@ def main():
                                  % (REPO, release_id, page))
         if status != 200 or not assets:
             break
-        done |= {a["name"] for a in assets}
+        # 只把真正上传完成的 asset 视为已完成；state=starter 的占位仍会 404，需重传
+        done |= {a["name"] for a in assets if a.get("state") == "uploaded"}
         page += 1
     todo = [r for r in rows if r["asset"] not in done]
     todo.sort(key=lambda x: x["size"])
